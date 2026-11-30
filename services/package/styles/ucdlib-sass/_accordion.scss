@@ -1,0 +1,48 @@
+//------------------------------------
+//  Accordion
+//------------------------------------
+
+// Fixes a bug in campus's accordion styles in force-contrast sections, as in _collapse.scss:
+// campus's accordion content (sass/4_component/_accordion.scss) is a light box with dark text, but in a
+// .layout-section--force-contrast section the section's light colors still reach it, through
+// :where(.layout-section--force-contrast) a and --forced-contrast-heading-*. On dark sections, that's white text on the light box.
+//
+// Resetting the section's variables gives the content its normal light-background colors.
+// It targets cork-accordion as well as campus's markup, because cork-accordion's items are in its shadow DOM,
+// so its slotted content isn't inside a light DOM .accordion__item.
+// The FAQ style has no box, so it keeps the section's colors on purpose and is left out.
+// :where() keeps these rules as weak as a bare `a`: class-styled links (e.g. .btn) still win,
+// and the link rules only beat the section's link rule by coming after it.
+
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) {
+  --forced-contrast: initial;
+  --forced-contrast-heading-primary: initial;
+  --forced-contrast-heading-secondary: initial;
+  --forced-scheme: initial;
+  --forced-scheme-contrast: initial;
+}
+
+// Without --forced-contrast, the section's link rule falls back to inheriting the content's black text,
+// so restore the base link colors
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) a {
+  color: var(--brand-primary-80);
+}
+
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) a:hover {
+  color: var(--tahoe);
+}
+
+// Hides cork-accordion's content until the element is registered, so it doesn't show expanded and then jump shut.
+// Content is every second child, not counting children that never render (as the element skips them), except after a title
+// with data-open. Titles stay visible.
+// Visually hidden rather than display: none, so screen readers can still reach the content if the element's JS never loads.
+
+cork-accordion:not(:defined) > :nth-child(even of :not(script, style, template, link)):not([data-open] + *) {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}

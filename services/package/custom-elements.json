@@ -4,19 +4,50 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
+      "path": "package/elements/cork-accordion/cork-accordion.js",
       "declarations": [
         {
           "kind": "class",
-          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
-          "name": "CorkBrandingBar",
+          "description": "An item of a cork-accordion: a title and content pair from its light DOM.\nA component that displays a list of titles that each show and hide their content, rendered as accessible details/summary accordions, e.g. for FAQs.",
+          "name": "CorkAccordion",
           "slots": [
             {
-              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
-              "name": "site-logo"
+              "description": "Alternating title and content elements, e.g. divs: the first child is the first title, the second its content, and so on. Each pair is one item, numbered from 0. With an odd number of children, the last title has no content and isn't shown. script, style, template and link children are skipped, so they don't count as titles or content. Add data-open to a title to open its item: on the first render it starts open; added or removed later, it opens or closes the item. Titles are rendered inside a summary, which acts as a button, so don't put links or other interactive content in them.",
+              "name": ""
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "toggleItem",
+              "parameters": [
+                {
+                  "name": "index",
+                  "description": "The item's number, from 0, counting each title and content pair as one item.\nIndexes with no item are ignored.",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "open",
+                  "description": "True to open the item, false to close it. Default: the opposite of its current state.",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Opens or closes an item."
+            },
+            {
+              "kind": "method",
+              "name": "expandAll",
+              "description": "Opens every item."
+            },
+            {
+              "kind": "method",
+              "name": "collapseAll",
+              "description": "Closes every item."
+            },
             {
               "kind": "method",
               "name": "define",
@@ -24,8 +55,8 @@
               "parameters": [
                 {
                   "name": "tagName",
-                  "default": "'cork-branding-bar'",
-                  "description": "Tag name to register. Default: 'cork-branding-bar'",
+                  "default": "'cork-accordion'",
+                  "description": "Tag name to register. Default: 'cork-accordion'",
                   "type": {
                     "text": "string"
                   }
@@ -35,93 +66,66 @@
             },
             {
               "kind": "field",
-              "name": "noSiteLogo",
+              "name": "faq",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "attribute": "no-site-logo"
+              "description": "Uses Q/A FAQ style. Attribute: faq.",
+              "attribute": "faq"
             },
             {
               "kind": "field",
-              "name": "siteName",
+              "name": "hideExpandAll",
               "privacy": "public",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "attribute": "site-name"
+              "default": "false",
+              "description": "Hides the Expand All / Collapse All buttons, which are otherwise shown above the items when there are two or more. Attribute: hide-expand-all.",
+              "attribute": "hide-expand-all"
             },
             {
               "kind": "field",
-              "name": "siteUrl",
-              "privacy": "public",
+              "name": "mutationObserver",
+              "default": "new MutationObserverController( this, { childList: true, subtree: true, attributes: true, attributeFilter: [OPEN_ATTRIBUTE] }, this._onMutation.bind(this) )"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-accordion-toggle",
               "type": {
-                "text": "string"
+                "text": "CustomEvent"
               },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "attribute": "site-url"
+              "description": "Fired when a title click opens or closes an item. Not fired for changes from code. detail: index (the item's number), open (whether it's now open), title and content (its light DOM elements). Bubbles and is composed."
             },
             {
-              "kind": "field",
-              "name": "slogan",
-              "privacy": "public",
+              "name": "cork-accordion-toggle-all",
               "type": {
-                "text": "string"
+                "text": "CustomEvent"
               },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "attribute": "slogan"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+              "description": "Fired when the Expand All or Collapse All button is clicked. Not fired for changes from code. detail.open: true for Expand All, false for Collapse All. Bubbles and is composed."
             }
           ],
           "attributes": [
             {
-              "name": "no-site-logo",
+              "name": "faq",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "fieldName": "noSiteLogo"
+              "description": "Uses Q/A FAQ style. Attribute: faq.",
+              "fieldName": "faq"
             },
             {
-              "name": "site-name",
+              "name": "hide-expand-all",
               "type": {
-                "text": "string"
+                "text": "boolean"
               },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "fieldName": "siteName"
-            },
-            {
-              "name": "site-url",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "fieldName": "siteUrl"
-            },
-            {
-              "name": "slogan",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "fieldName": "slogan"
+              "default": "false",
+              "description": "Hides the Expand All / Collapse All buttons, which are otherwise shown above the items when there are two or more. Attribute: hide-expand-all.",
+              "fieldName": "hideExpandAll"
             }
           ],
           "superclass": {
@@ -129,7 +133,7 @@
             "package": "lit"
           },
           "customElement": true,
-          "tagName": "cork-branding-bar"
+          "tagName": "cork-accordion"
         }
       ],
       "exports": [
@@ -137,135 +141,16 @@
           "kind": "js",
           "name": "default",
           "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+            "name": "CorkAccordion",
+            "module": "package/elements/cork-accordion/cork-accordion.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "cork-branding-bar",
+          "name": "cork-accordion",
           "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-markdown/cork-markdown.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
-          "name": "CorkMarkdown",
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-markdown'",
-                  "description": "Tag name to register. Default: 'cork-markdown'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "markdown",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "attribute": "markdown"
-            },
-            {
-              "kind": "field",
-              "name": "markedOptions",
-              "privacy": "public",
-              "type": {
-                "text": "Object|Object[]"
-              },
-              "default": "{}",
-              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
-            },
-            {
-              "kind": "field",
-              "name": "headingIdPrefix",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "attribute": "heading-id-prefix"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "markdown",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "fieldName": "markdown"
-            },
-            {
-              "name": "heading-id-prefix",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "fieldName": "headingIdPrefix"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "MainDomElementMixin",
-              "package": "@ucd-lib/cork-theme/utils/mixins"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-markdown"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-markdown",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
+            "name": "CorkAccordion",
+            "module": "package/elements/cork-accordion/cork-accordion.js"
           }
         }
       ]
@@ -614,6 +499,155 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
+          "name": "CorkBrandingBar",
+          "slots": [
+            {
+              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
+              "name": "site-logo"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-branding-bar'",
+                  "description": "Tag name to register. Default: 'cork-branding-bar'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "noSiteLogo",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "attribute": "no-site-logo"
+            },
+            {
+              "kind": "field",
+              "name": "siteName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "attribute": "site-name"
+            },
+            {
+              "kind": "field",
+              "name": "siteUrl",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "attribute": "site-url"
+            },
+            {
+              "kind": "field",
+              "name": "slogan",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "attribute": "slogan"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "no-site-logo",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "fieldName": "noSiteLogo"
+            },
+            {
+              "name": "site-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "fieldName": "siteName"
+            },
+            {
+              "name": "site-url",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "fieldName": "siteUrl"
+            },
+            {
+              "name": "slogan",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "fieldName": "slogan"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-branding-bar"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-branding-bar",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-collapse/cork-collapse.js",
       "declarations": [
         {
@@ -718,6 +752,125 @@
           "declaration": {
             "name": "CorkCollapse",
             "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-markdown/cork-markdown.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
+          "name": "CorkMarkdown",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-markdown'",
+                  "description": "Tag name to register. Default: 'cork-markdown'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "markdown",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "attribute": "markdown"
+            },
+            {
+              "kind": "field",
+              "name": "markedOptions",
+              "privacy": "public",
+              "type": {
+                "text": "Object|Object[]"
+              },
+              "default": "{}",
+              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "headingIdPrefix",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "attribute": "heading-id-prefix"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "fieldName": "markdown"
+            },
+            {
+              "name": "heading-id-prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "fieldName": "headingIdPrefix"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-markdown"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-markdown",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
           }
         }
       ]
@@ -1955,6 +2108,126 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
+          "name": "CorkPrimaryNav",
+          "slots": [
+            {
+              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-primary-nav'",
+                  "description": "Tag name to register. Default: 'cork-primary-nav'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-primary-nav"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-primary-nav",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-quick-links/cork-quick-links.js",
       "declarations": [
         {
@@ -2199,126 +2472,6 @@
           "declaration": {
             "name": "CorkSearchCommon",
             "module": "package/elements/cork-search-common/cork-search-common.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
-          "name": "CorkPrimaryNav",
-          "slots": [
-            {
-              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-primary-nav'",
-                  "description": "Tag name to register. Default: 'cork-primary-nav'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-primary-nav"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-primary-nav",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
           }
         }
       ]

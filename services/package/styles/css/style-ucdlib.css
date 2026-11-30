@@ -11598,6 +11598,32 @@ cork-collapse:not(:defined):not([open]) > :not(h1, h2, h3, h4, h5, h6, [data-hea
   border: 0 !important;
 }
 
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) {
+  --forced-contrast: initial;
+  --forced-contrast-heading-primary: initial;
+  --forced-contrast-heading-secondary: initial;
+  --forced-scheme: initial;
+  --forced-scheme-contrast: initial;
+}
+
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) a {
+  color: var(--brand-primary-80);
+}
+
+:where(.accordion:not(.accordion--faq) > .accordion__item, cork-accordion:not([faq])) a:hover {
+  color: var(--tahoe);
+}
+
+cork-accordion:not(:defined) > :nth-child(even of :not(script, style, template, link)):not([data-open] + *) {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
 .focal-link__icon {
   --cork-icon-size: 2rem;
 }

@@ -7,6 +7,7 @@ or `docs jsdoc <name>` for one page.
 
 ## Elements
 
+- [cork-accordion](elements/cork-accordion.md): A component that displays a list of titles that each show and hide their content, rendered as accessible details/summary accordions, e.g.
 - [cork-branding-bar](elements/cork-branding-bar.md): The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage.
 - [cork-collapse](elements/cork-collapse.md): A box with a title bar that shows and hides its content.
 - [cork-header](elements/cork-header.md): The primary site header component that accepts various slotted header components and controls their visibility in the nav tray.

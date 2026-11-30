@@ -2,8 +2,28 @@
 
 - [Upsteam SASS](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/redesign/)
 - [Patternlab](http://dev.webstyleguide.ucdavis.edu/redesign/)
+- [skills](https://www.skills.sh/)
+- [cloudflare skills example](https://github.com/cloudflare/security-audit-skill/tree/main)
 
 ## Local Development
+
+### Starting Local Dev Environment
+
+todo: init local dev script.
+
+The local development environment is managed via a single docker compose service, which runs the web application along with all CLI scripts. First, start this service:
+
+```bash
+cd ./devops/compose/cork-theme-local-dev
+docker compose up -d
+```
+
+Now, you can:
+- Start/restart web app with `./devops/cmds/start-app.sh`
+- Watch client asset bundler with `./devops/cmds/watch-client.sh`
+- Run npm commands in the container with `./devops/cmds/run-npm.sh`, e.g. `./devops/cmds/run-npm.sh install`. Install packages this way, not on your machine: the container keeps its own `node_modules`, separate from the host's.
+
+  There is a single `services/package.json` for both the published `@ucd-lib/cork-theme` package and the local tooling (docs site, CLI, build). Only packages the published code needs at runtime go in `dependencies`, since apps that install cork-theme get those too. Everything else is a dev dependency: install it with `--save-dev`, e.g. `./devops/cmds/run-npm.sh install --save-dev some-package`.
 
 ### Merging Campus (IET) Styles
 

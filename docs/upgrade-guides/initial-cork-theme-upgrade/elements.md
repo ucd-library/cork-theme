@@ -34,6 +34,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-subnav` | `cork-nav-sub`. See [cork-nav-sub](#cork-nav-sub). |
 | (new) | `cork-nav-tabs`. See [cork-nav-tabs](#cork-nav-tabs). |
 | `ucd-theme-pagination` | `cork-pager`. See [cork-pager](#cork-pager). |
+| `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
@@ -213,6 +214,69 @@ See the [reference](../../reference/elements/cork-nav-tabs.md) for every propert
 With no link options set, page items were `<a>` elements with no `href`. They're now `<button>` elements, styled like the links, so they're reachable by keyboard without a `tabindex`. The button styles are in `@ucd-lib/cork-theme/styles/js/ucdlib-sass/_pager-buttons.css.js` and `style-ucdlib.css`, for use outside the element.
 
 See the [reference](../../reference/elements/cork-pager.md) for every property.
+
+## cork-accordion
+
+`ucd-theme-list-accordion` is replaced by `cork-accordion`. Its children still alternate title and content, but it now renders campus's new accordion: a native `<details>`/`<summary>` per item, rather than the legacy `list--accordion` and `list--faq` lists. It also adds campus's new Expand All / Collapse All buttons.
+
+### Steps
+
+1. Find the old element:
+
+   ```
+   grep -rn "ucd-theme-list-accordion" src
+   ```
+
+2. Change the import:
+
+   ```js
+   // Before
+   import '@ucd-lib/theme-elements/brand/ucd-theme-list-accordion/ucd-theme-list-accordion.js';
+
+   // After
+   import '@ucd-lib/cork-theme/elements/cork-accordion';
+   ```
+
+3. Rename the tag, and change `list-style="faq"` to `faq` (drop `list-style="accordion"`: it's the default). The children must be an even number of alternating title and content elements. Use `div`s rather than the old examples' `li`s, which aren't valid outside a list:
+
+   ```html
+   <!-- Before -->
+   <ucd-theme-list-accordion list-style="faq">
+     <li>How far away is the Sun?</li>
+     <li>Really far.</li>
+   </ucd-theme-list-accordion>
+
+   <!-- After -->
+   <cork-accordion faq>
+     <div>How far away is the Sun?</div>
+     <div>Really far.</div>
+   </cork-accordion>
+   ```
+
+4. If the accordion shouldn't show Expand All / Collapse All, add `hide-expand-all`. They're new, and show by default when there are two or more items.
+
+5. Replace calls to `toggleItemVisiblity()` and `itemIsExpanded()`, and listen for `cork-accordion-toggle` instead of `item-toggle` (see the changes below).
+
+6. Make sure the app loads `style-ucdlib.css` (see [Stylesheets](stylesheets.md)). The element needs it for link colors in its content inside force-contrast layout sections, and to hide closed content before the element is registered.
+
+### Changes
+
+| Old | New |
+| --- | --- |
+| `list-style="faq"` | `faq`. `list-style="accordion"` is dropped: it's the default. Other values used to fall back to the accordion style. |
+| (new) Expand All / Collapse All | Shown above the items when there are two or more. `hide-expand-all` hides them. Clicks fire `cork-accordion-toggle-all`, with `detail.open`. |
+| Children | Still alternate title and content, and must be an even number: an unpaired last title is no longer shown. |
+| Rendered markup | Campus's new `.accordion` (`accordion--faq` for the FAQ style), with a native `<details>`/`<summary>` per item, instead of `list--accordion` and `list--faq`. Titles are summaries: focusable, toggled with Enter or Space, and announced with their expanded state. Before, they were `li`s with `tabindex`, and only Enter worked. Don't put links in titles. |
+| (new) `data-open` | On a title, opens its item: at first without animating, and later by adding or removing it. Before, items always started closed. |
+| `toggleItemVisiblity(index, isPairIndex, dispatchEvent)` | `toggleItem(index, open)`. `index` is always the pair index (the item's number, from 0). `open` forces a state; leave it out to toggle. It never fires events. |
+| `itemIsExpanded(index, isPairIndex)` | Removed. |
+| (new) `expandAll()`, `collapseAll()` | Open or close every item from code. |
+| `item-toggle` | `cork-accordion-toggle`, fired on title clicks only. `detail.isExpanded` is now `detail.open`, and `detail.listItemPairIndex` is now `detail.index`. `detail.title` and `detail.content` are the light DOM elements. `listItemIndex` and `message` are removed. |
+| `role` property | Removed. |
+| Content in force-contrast layout sections | Links and headings in the content keep their normal colors. Campus's own accordion turns them white on its light box in dark sections; `style-ucdlib.css` now fixes that for campus's markup and `cork-accordion` alike. The FAQ style still takes the section's colors, as campus's does. |
+| Animation | Campus's CSS-only animation, in browsers that support `::details-content` and `interpolate-size`; others open and close instantly. It's turned off with `prefers-reduced-motion`. |
+
+See the [reference](../../reference/elements/cork-accordion.md) for every property.
 
 ## cork-collapse
 

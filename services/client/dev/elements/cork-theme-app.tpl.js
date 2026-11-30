@@ -31,7 +31,7 @@ function renderHeader(){
   <cork-header>
     <cork-primary-nav>
       <ul>
-        <li><a>Quick Start</a></li>
+        <li><a>Get Started</a></li>
         <li>
           <a href="/elements">Elements</a>
           <span data-nav='description'>A collection of branded web components to drop into any site.</span>
@@ -60,8 +60,9 @@ function renderHeader(){
             </li>
             <li>
               Content Visibility
-              <span data-nav='description'>Components for controlling content visibility, including pages and collapses.</span>
+              <span data-nav='description'>Components for controlling content visibility, including pages, accordions and collapses.</span>
               <ul>
+                <li><a href='/elements/cork-accordion'>Accordion</a></li>
                 <li><a href='/elements/cork-collapse'>Collapse</a></li>
                 <li><a href='/elements/cork-pages'>Pages</a></li>
               </ul>
@@ -89,5 +90,6 @@ function renderHeader(){
       <a href="#">Other Stuff</a>
     </cork-quick-links>
     <cork-branding-bar slogan="Cork Theme"></cork-branding-bar>
-  </cork-header>`;
+  </cork-header>
+  `;
 }
