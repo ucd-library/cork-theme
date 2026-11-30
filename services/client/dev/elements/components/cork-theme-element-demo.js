@@ -1,10 +1,14 @@
 import { ApiDemoBase } from '@api-viewer/demo/lib/base.js';
 import { setTemplates } from '@api-viewer/common/lib/templates.js';
 import { getKnobs, getCustomKnobs } from '@api-viewer/demo/lib/ui/knobs.js';
+import { categoryBrands } from '@ucd-lib/cork-theme/styles/colors.js';
 import { render, styles } from "./cork-theme-element-demo.tpl.js";
 
 // Field types that get a property knob. Fields of any other type (objects, arrays) that have an attribute get an attribute knob instead.
 const KNOB_TYPES = ['boolean', 'string', 'number'];
+
+// Prefix of campus's category brand classes, e.g. category-brand--rec-pool
+const CATEGORY_BRAND_PREFIX = 'category-brand--';
 
 // Campus section backgrounds the demo can be shown on: the layout-section--<name> classes, with layout-section--force-contrast
 const SECTION_BACKGROUNDS = [
@@ -24,6 +28,8 @@ const SECTION_BACKGROUNDS = [
  * The theme's CSS is included in the shadow root, so demo markup is styled as it would be on a page.
  * With backgroundMenu, a Background menu above the demo shows the element inside a campus section background (layout-section--<name>
  * with layout-section--force-contrast), which passes --forced-contrast and related custom properties down to it, as a real section would.
+ * With categoryBrandMenu, a Category Brand menu puts a campus category brand class (category-brand--<name>) on the demo element.
+ * It edits the demo's markup, so the class shows in the snippet, and the menu follows a brand class added through Edit as HTML.
  *
  * @property {String} markup - Starting markup for the demo: the element itself, with its attributes and children.
  * @property {String[]} hiddenKnobs - Names of properties to leave out of the knobs, on top of those without an attribute.
@@ -31,6 +37,8 @@ const SECTION_BACKGROUNDS = [
  * @property {String} background - CSS background of the area the demo element is rendered in, e.g. 'var(--ucd-blue)' for an element
  * that sits on a blue header. Default: '', the theme's white.
  * @property {Boolean} backgroundMenu - Shows the Background menu of campus section backgrounds above the demo. Default: false
+ * @property {Boolean} categoryBrandMenu - Shows the Category Brand menu above the demo, for elements that take a category brand class.
+ * Disabled while editing the markup. Default: false
  * @property {Object} manifest - The Custom Elements Manifest. From api-viewer's ManifestMixin.
  * @property {Array} only - Tag names to include from the manifest. From api-viewer's ManifestMixin.
  * @property {String} selected - Tag name of the element to demo. From api-viewer's ManifestMixin.
@@ -43,6 +51,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
       hiddenKnobs: {type: Array, attribute: false},
       background: {type: String},
       backgroundMenu: {type: Boolean},
+      categoryBrandMenu: {type: Boolean},
       _editing: {state: true},
       _draft: {state: true},
       _error: {state: true},
@@ -66,6 +75,8 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     this.backgroundMenu = false;
     this._sectionBackground = '';
     this.sectionBackgrounds = SECTION_BACKGROUNDS;
+    this.categoryBrandMenu = false;
+    this.categoryBrands = Object.values(categoryBrands);
     this._appliedMarkup = '';
     this._hostAttributes = [];
 
@@ -384,6 +395,37 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     e.stopPropagation();
     this._sectionBackground = e.target.value;
     this._applySectionBackground();
+  }
+
+  /**
+   * @method _getCategoryBrand
+   * @description Gets the category brand in the demo markup's class attribute, e.g. 'rec-pool' for category-brand--rec-pool.
+   * Read from the markup, not the element, so classes the element adds to itself are ignored.
+   * @returns {String} The brand id, or '' if there's none.
+   */
+  _getCategoryBrand() {
+    const classes = (this._hostAttributes.find(attr => attr.name === 'class')?.value || '').split(/\s+/);
+    const brandClass = classes.find(c => c.startsWith(CATEGORY_BRAND_PREFIX));
+    return brandClass ? brandClass.slice(CATEGORY_BRAND_PREFIX.length) : '';
+  }
+
+  /**
+   * @method _onCategoryBrandChange
+   * @description Called when the Category Brand menu changes. Replaces the category brand class in the demo markup,
+   * starting from the current snippet so knob values are kept, and rebuilds the demo element.
+   * @param {Event} e - The select's change event.
+   */
+  _onCategoryBrandChange(e) {
+    e.stopPropagation();
+    const parsed = document.createElement('template');
+    parsed.innerHTML = this.getSnippetText();
+    const el = parsed.content.firstElementChild;
+    if ( !el ) return;
+    el.classList.remove(...Array.from(el.classList).filter(c => c.startsWith(CATEGORY_BRAND_PREFIX)));
+    if ( e.target.value ) el.classList.add(CATEGORY_BRAND_PREFIX + e.target.value);
+    if ( !el.classList.length ) el.removeAttribute('class');
+    this._applyMarkup(el.outerHTML);
+    this.requestUpdate();
   }
 
   /**

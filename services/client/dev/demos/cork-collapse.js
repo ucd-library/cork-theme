@@ -1,6 +1,7 @@
 import '@ucd-lib/cork-theme/elements/cork-collapse';
 
 export const backgroundMenu = true;
+export const categoryBrandMenu = true;
 
 // Starting markup for the cork-collapse demo
 export default `

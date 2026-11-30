@@ -1,4 +1,5 @@
 import { html, css, unsafeCSS } from 'lit';
+import { live } from 'lit/directives/live.js';
 import { ApiDemoBase } from '@api-viewer/demo/lib/base.js';
 import sharedStyles from '@api-viewer/common/lib/shared-styles.js';
 import demoStyles from '@api-viewer/demo/lib/styles.js';
@@ -117,14 +118,32 @@ export function styles() {
       display: flex;
       gap: .5rem;
     }
-    .background-menu {
+    .demo-menus {
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
+      gap: .5rem 1rem;
       margin-bottom: .5rem;
     }
-    .background-menu select {
+    .demo-menus label {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .demo-menus select {
       width: auto;
       margin: 0;
+    }
+    /* One menu per line on small screens, each full width */
+    @media (max-width: 767px) {
+      .demo-menus {
+        flex-direction: column;
+      }
+      .demo-menus select {
+        width: 100%;
+      }
     }
     [part='markup-snippet'] {
       background: var(--black-10);
@@ -154,7 +173,7 @@ export function styles() {
 
 export function render() {
   return html`
-    ${this.backgroundMenu ? renderBackgroundMenu.call(this) : ''}
+    ${this.backgroundMenu || this.categoryBrandMenu ? renderDemoMenus.call(this) : ''}
     <div class="demo-frame">
       ${ApiDemoBase.prototype.render.call(this)}
       ${this.selected ? renderMarkupPanel.call(this) : ''}
@@ -163,21 +182,41 @@ export function render() {
 }
 
 /**
- * @description Renders the Background menu of campus section backgrounds, shown above the demo with backgroundMenu.
+ * @description Renders the menus above the demo: the Background menu of campus section backgrounds, with backgroundMenu,
+ * and the Category Brand menu of campus category brand classes, with categoryBrandMenu.
  * @returns {TemplateResult}
  */
-function renderBackgroundMenu() {
+function renderDemoMenus() {
+  const brand = this._getCategoryBrand();
   return html`
-    <div class="background-menu">
-      <select
-        aria-label="Demo background"
-        .value=${this._sectionBackground}
-        @change=${this._onSectionBackgroundChange}>
-        <option value="">Default background</option>
-        ${this.sectionBackgrounds.map(name => html`
-          <option value=${name} ?selected=${name === this._sectionBackground}>${name.replace(/-/g, ' ')}</option>
-        `)}
-      </select>
+    <div class="demo-menus">
+      ${this.backgroundMenu ? html`
+        <label>
+          Background
+          <select
+            .value=${this._sectionBackground}
+            @change=${this._onSectionBackgroundChange}>
+            <option value="">Default</option>
+            ${this.sectionBackgrounds.map(name => html`
+              <option value=${name} ?selected=${name === this._sectionBackground}>${name.replace(/-/g, ' ')}</option>
+            `)}
+          </select>
+        </label>
+      ` : ''}
+      ${this.categoryBrandMenu ? html`
+        <label>
+          Category Brand
+          <select
+            ?disabled=${this._editing}
+            .value=${live(brand)}
+            @change=${this._onCategoryBrandChange}>
+            <option value="">None</option>
+            ${this.categoryBrands.map(b => html`
+              <option value=${b.id} ?selected=${b.id === brand}>${b.title}</option>
+            `)}
+          </select>
+        </label>
+      ` : ''}
     </div>
   `;
 }

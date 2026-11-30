@@ -35,6 +35,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | (new) | `cork-nav-tabs`. See [cork-nav-tabs](#cork-nav-tabs). |
 | `ucd-theme-pagination` | `cork-pager`. See [cork-pager](#cork-pager). |
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
+| `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
@@ -277,6 +278,57 @@ See the [reference](../../reference/elements/cork-pager.md) for every property.
 | Animation | Campus's CSS-only animation, in browsers that support `::details-content` and `interpolate-size`; others open and close instantly. It's turned off with `prefers-reduced-motion`. |
 
 See the [reference](../../reference/elements/cork-accordion.md) for every property.
+
+## cork-brand-textbox
+
+`ucd-theme-brand-textbox` is replaced by `cork-brand-textbox`. It's still campus's brand textbox: a box in a brand color, which can optionally collapse to a slim bar.
+
+### Steps
+
+1. Find the old element:
+
+   ```
+   grep -rn "ucd-theme-brand-textbox" src
+   ```
+
+2. Change the import:
+
+   ```js
+   // Before
+   import '@ucd-lib/theme-elements/brand/ucd-theme-brand-textbox/ucd-theme-brand-textbox.js';
+
+   // After
+   import '@ucd-lib/cork-theme/elements/cork-brand-textbox';
+   ```
+
+3. Change the tag name, and move `brand-color` to a brand class on the element. If the box is collapsible, consider a `button-label` that describes it:
+
+   ```html
+   <!-- Before -->
+   <ucd-theme-brand-textbox brand-color="rec-pool" collapsible>
+     <p>Shields Library is closed on Monday.</p>
+   </ucd-theme-brand-textbox>
+
+   <!-- After -->
+   <cork-brand-textbox class="category-brand--rec-pool" collapsible button-label="Closure notice">
+     <p>Shields Library is closed on Monday.</p>
+   </cork-brand-textbox>
+   ```
+
+4. Make sure the app loads `style-ucdlib.css` (see [Stylesheets](stylesheets.md)). The element needs it for brand classes and its content's colors, for the spacing after the content's last element, and to style the box before the element is registered.
+
+### Changes
+
+| Old | New |
+| --- | --- |
+| `brand-color` | Removed. Put the brand class on the element itself, e.g. `class="category-brand--rec-pool"`. |
+| `collapsible`, `collapsed` | Unchanged. `collapsed` is still reflected, and still only has an effect with `collapsible`. |
+| `category-brand__background` on each child | The element adds the class to itself instead, and puts it back if the `class` attribute is overwritten. Campus's brand colors now reach every element in the content, including direct children like a heading or blockquote, which the old element missed. |
+| Blockquote color | No longer hard-coded white. It follows the brand's contrast color, and is white in the default blue box. |
+| Collapse button | Comes before the content, so screen readers reach it first. It has `aria-expanded` and `aria-controls`, and a short name from the new `button-label` attribute (default "Message") in place of "Toggle this message area open and closed." It has no `title` tooltip, and has a focus outline. |
+| (new) | `cork-brand-textbox-toggle` event (`detail.collapsed`), fired on button clicks only. |
+
+See the [reference](../../reference/elements/cork-brand-textbox.md) for every property.
 
 ## cork-collapse
 

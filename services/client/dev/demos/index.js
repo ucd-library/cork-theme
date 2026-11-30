@@ -2,9 +2,11 @@
  * @file Demo modules for the element demos on each element's page, keyed by tag name.
  * Each module's default export is the demo's starting markup. It can also export hiddenKnobs, an array of property names
  * to leave out of the demo's knobs, background, a CSS background for the demo area, e.g. 'var(--ucd-blue)',
- * and backgroundMenu, true to show a menu of campus section backgrounds above the demo, for elements that adapt to them. Each module imports its element, and any elements its markup uses, so they're defined before the demo renders.
+ * backgroundMenu, true to show a menu of campus section backgrounds above the demo, for elements that adapt to them,
+ * and categoryBrandMenu, true to show a menu of campus category brand classes to put on the element, for elements that support them. Each module imports its element, and any elements its markup uses, so they're defined before the demo renders.
  */
 import * as corkAccordion from './cork-accordion.js';
+import * as corkBrandTextbox from './cork-brand-textbox.js';
 import * as corkBrandingBar from './cork-branding-bar.js';
 import * as corkCollapse from './cork-collapse.js';
 import * as corkHeader from './cork-header.js';
@@ -23,6 +25,7 @@ import * as corkSearchTray from './cork-search-tray.js';
 
 export default {
   'cork-accordion': corkAccordion,
+  'cork-brand-textbox': corkBrandTextbox,
   'cork-branding-bar': corkBrandingBar,
   'cork-collapse': corkCollapse,
   'cork-header': corkHeader,

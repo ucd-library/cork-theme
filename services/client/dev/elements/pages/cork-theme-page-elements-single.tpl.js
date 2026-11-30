@@ -56,7 +56,8 @@ function renderDemo(){
       .markup=${demo.default}
       .hiddenKnobs=${demo.hiddenKnobs || []}
       background=${demo.background || ''}
-      .backgroundMenu=${!!demo.backgroundMenu}>
+      .backgroundMenu=${!!demo.backgroundMenu}
+      .categoryBrandMenu=${!!demo.categoryBrandMenu}>
     </cork-theme-element-demo>
   `;
 }

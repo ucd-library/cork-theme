@@ -133,7 +133,9 @@ export function render() {
         </div>
         <div class="l-second">
           <h2 class="heading--weighted-underline"><span class='heading--weighted--weighted'>Get Started</span></h2>
-          <cork-markdown .markdown=${GET_STARTED} .markedOptions=${highlightExtension}></cork-markdown>
+          <div class='u-space-mb'>
+            <cork-markdown .markdown=${GET_STARTED} .markedOptions=${highlightExtension}></cork-markdown>
+          </div>
           <a href="#" class="btn btn--primary btn--round">More Information</a>
         </div>
       </div>

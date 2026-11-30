@@ -150,4 +150,14 @@ The analyzer's own plugins are extended with ours, which read this package's pat
 
 Each element page on the docs site starts with a live demo: the element, knobs for its properties, an events log, and its HTML, which can be edited and applied. The demo is `cork-theme-element-demo` (`services/client/dev/elements/components/`), built on [api-viewer](https://api-viewer.open-wc.org/)'s `@api-viewer/demo` and driven by `custom-elements.json`, so re-run `docs cem` after changing an element's API.
 
-The starting markup for each demo is in `services/client/dev/demos/`, one module per element. Each imports the elements its markup uses, and is listed in `demos/index.js`. An element with no demo module gets no demo. Only `boolean`, `string` and `number` properties get knobs. Object and array properties, such as `ctl`, are left out. A demo module can leave out more by exporting `hiddenKnobs`, an array of property names, e.g. `cork-markdown` hides `markdown`, which its script fills. It can also export `background`, a CSS background for the demo area, using brand variables, e.g. `cork-primary-nav` uses `var(--ucd-blue)`.
+The starting markup for each demo is in `services/client/dev/demos/`, one module per element. Each imports the elements its markup uses, and is listed in `demos/index.js`. An element with no demo module gets no demo. Only `boolean`, `string` and `number` properties get knobs. Object and array properties, such as `ctl`, are left out.
+
+A demo module can export:
+
+| Export | Type | Description | Example |
+| --- | --- | --- | --- |
+| `default` | `String` | Required. The demo's starting markup: the element, with its attributes and children. | Every demo |
+| `hiddenKnobs` | `String[]` | Property names to leave out of the knobs, on top of those left out automatically. | `cork-markdown` hides `markdown`, which its script fills |
+| `background` | `String` | A CSS background for the demo area, using brand variables, for elements that sit on a colored background. | `cork-primary-nav` uses `var(--ucd-blue)` |
+| `backgroundMenu` | `Boolean` | Shows a Background menu above the demo, which puts the element in a campus section background (`layout-section--<name>` with `layout-section--force-contrast`). For elements that adapt to sections. | `cork-collapse` |
+| `categoryBrandMenu` | `Boolean` | Shows a Category Brand menu above the demo, which adds a campus category brand class (`category-brand--<name>`) to the element's markup. For elements that support brand classes. | `cork-brand-textbox` |

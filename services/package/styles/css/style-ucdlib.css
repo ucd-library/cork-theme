@@ -11624,6 +11624,27 @@ cork-accordion:not(:defined) > :nth-child(even of :not(script, style, template, 
   border: 0 !important;
 }
 
+cork-brand-textbox *:last-child {
+  margin-bottom: 0;
+}
+
+cork-brand-textbox:not(:defined) {
+  display: block;
+  padding: 1rem;
+  background-color: var(--category-brand, var(--brand-primary-80));
+  color: var(--category-brand-contrast-color, var(--white));
+}
+
+cork-brand-textbox:not(:defined)[collapsible][collapsed] > * {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
 .focal-link__icon {
   --cork-icon-size: 2rem;
 }

@@ -60,9 +60,10 @@ function renderHeader(){
             </li>
             <li>
               Content Visibility
-              <span data-nav='description'>Components for controlling content visibility, including pages, accordions and collapses.</span>
+              <span data-nav='description'>Components for controlling content visibility, including pages, accordions, collapses and brand textboxes.</span>
               <ul>
                 <li><a href='/elements/cork-accordion'>Accordion</a></li>
+                <li><a href='/elements/cork-brand-textbox'>Brand Textbox</a></li>
                 <li><a href='/elements/cork-collapse'>Collapse</a></li>
                 <li><a href='/elements/cork-pages'>Pages</a></li>
               </ul>

@@ -1,0 +1,32 @@
+//------------------------------------
+//  Brand Textbox
+//------------------------------------
+
+// Campus's .brand-textbox *:last-child rule, which removes the bottom margin of the content's last elements,
+// for cork-brand-textbox's slotted content. It can't be done from the shadow DOM: a light DOM rule like p's margin beats ::slotted().
+
+cork-brand-textbox *:last-child {
+  margin-bottom: 0;
+}
+
+// Styles cork-brand-textbox until the element is registered, so it doesn't flash unstyled, then jump into its box.
+// Until then, the element hasn't added category-brand__background to itself, so this gives it campus's .brand-textbox
+// background, text color and padding directly. Content of a box that starts collapsed is visually hidden, rather than
+// display: none, so screen readers can still reach it if the element's JS never loads.
+
+cork-brand-textbox:not(:defined) {
+  display: block;
+  padding: 1rem;
+  background-color: var(--category-brand, var(--brand-primary-80));
+  color: var(--category-brand-contrast-color, var(--white));
+}
+
+cork-brand-textbox:not(:defined)[collapsible][collapsed] > * {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
