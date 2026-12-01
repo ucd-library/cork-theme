@@ -4,6 +4,16 @@
 
 Each entry records one sync of campus's `source/sass`, `source/images`, `source/fonts` into `services/package/styles` on the `upstream-styles` branch. Newest first.
 
+## 2026-12-01: campus redesign (a29baf09)
+
+- Upstream commit: `a29baf096c8d0e97e50fc8c5e7a39fa22b7764bb`
+- Previous upstream commit: `06b4d78`
+- Files: 2 modified, 0 added, 0 renamed, 0 deleted
+
+### Campus commits
+
+- 2026-10-28 SITEFARM-4173 hide ucdavis logos but show on the homesite
+
 ## 2026-11-17: campus redesign (06b4d780)
 
 - Upstream commit: `06b4d780375bff085f21753fdf5835e020135157`
