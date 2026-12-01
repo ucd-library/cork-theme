@@ -11645,6 +11645,31 @@ cork-brand-textbox:not(:defined)[collapsible][collapsed] > * {
   border: 0 !important;
 }
 
+cork-flip-fact a,
+cork-flip-fact a:visited {
+  color: var(--category-brand, var(--white));
+  text-decoration: underline;
+}
+
+cork-flip-fact a:hover {
+  text-decoration: none;
+}
+
+cork-flip-fact:not(:defined) {
+  display: block;
+  aspect-ratio: 1/1;
+}
+
+cork-flip-fact:not(:defined) > * {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
 .focal-link__icon {
   --cork-icon-size: 2rem;
 }

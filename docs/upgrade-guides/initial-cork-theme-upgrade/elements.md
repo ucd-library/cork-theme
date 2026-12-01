@@ -37,6 +37,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
+| (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
 
@@ -384,6 +385,25 @@ See the [reference](../../reference/elements/cork-brand-textbox.md) for every pr
 | Animation | Uses campus's `slide-element` library, which respects `prefers-reduced-motion`. |
 
 See the [reference](../../reference/elements/cork-collapse.md) for every property.
+
+## cork-flip-fact
+
+New, with no old equivalent. It renders campus's flip fact (the `flip-fact` component): a square card with a stat and icon on the front, that flips to show a heading and content on the back.
+
+```html
+<cork-flip-fact class="category-brand--rec-pool" stat="5 million" label="Books and Journals" back-label="Our Collections">
+  <cork-icon icon="fas.book"></cork-icon>
+  <p>Find print and online titles in <a href="/search">the library catalog</a>.</p>
+</cork-flip-fact>
+```
+
+- The icon can be a `cork-icon`, a `ucdlib-icon` or a Font Awesome icon (e.g. `<i class="fa-solid fa-book"></i>`), as a direct child. The element puts it in the `icon` slot, and a copy of it on the back. To show a different icon on the back, give it `slot="back-icon"`. `plain-icon` drops the gold (or category brand) icon color.
+- The text can be set with the `stat`, `label` and `back-label` attributes, or with slots of the same names (e.g. `<span slot="stat">5 million</span>`). A slot's text, without its markup, sets the property and wins over the attribute.
+- Campus's markup makes the whole card a button. Here, the control is a real button in the corner, with `aria-expanded` and a name made from the back label (e.g. "More about Our Collections", or set `button-label`). A click anywhere else on the card still flips it, except on a link or when selecting text. The face that's turned away is `inert`, so the back's content can hold links.
+- `flipped` (reflected) is whether the back is showing. `cork-flip-fact-toggle` fires when the user flips it.
+- With a category brand class, campus gives both faces the same colors: the brand color's contrast as the background, and the brand color as the text.
+
+See the [reference](../../reference/elements/cork-flip-fact.md) for every property, slot and CSS part.
 
 ## cork-pages
 

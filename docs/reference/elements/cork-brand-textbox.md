@@ -2,7 +2,7 @@
 
 # cork-brand-textbox
 
-A box with a brand color background, optionally with a button that collapses it to a slim bar.
+A box with a brand color background, with an optional button that collapses it to a slim bar.
 
 The box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class="category-brand--rec-pool". This requires the theme's global stylesheet be loaded.
 
@@ -62,7 +62,7 @@ import CorkBrandTextbox from '@ucd-lib/cork-theme/elements/cork-brand-textbox/co
 </cork-brand-textbox>
 ```
 
-**Collapsible, starting collapsed, with a button name**
+**Collapsible, starting collapsed, with a custom button name for screen readers**
 
 ```html
 <cork-brand-textbox collapsible collapsed button-label="Closure notice">

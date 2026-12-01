@@ -7,7 +7,7 @@ import '../css/index.js';
 import { Registry, LitCorkUtils, Mixin } from '@ucd-lib/cork-app-utils';
 import { MainDomElementMixin } from '@ucd-lib/cork-theme/utils/mixins';
 
-// theme elements
+// theme elements for site functionality
 import '@ucd-lib/cork-theme/elements/cork-header';
 import '@ucd-lib/cork-theme/elements/cork-quick-links';
 import '@ucd-lib/cork-theme/elements/cork-primary-nav';
@@ -28,6 +28,10 @@ import './pages/cork-theme-page-home.js';
 
 // icon elements and model
 import '@ucd-lib/cork-icon';
+
+// Font Awesome's SVG+JS mode, for demos with Font Awesome icon markup.
+import '@fortawesome/fontawesome-free/js/fontawesome.js';
+import '@fortawesome/fontawesome-free/js/solid.js';
 
 // cork models
 import '../lib/cork/models/AppStateModel.js';

@@ -285,13 +285,14 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
    * @method _onRendered
    * @description Called when api-demo has rendered the demo element. Fills the attribute knobs from the element's attributes,
    * which api-demo only does for property knobs, and watches the element's attributes to keep the knobs in sync.
-   * Then hides the Source tab and redraws the snippet.
+   * Then renders its Font Awesome icons, hides the Source tab and redraws the snippet.
    * @param {CustomEvent} e - api-demo's rendered event. detail.component is the demo element.
    */
   async _onRendered(e) {
     const layout = this.getLayout();
     const component = e.detail?.component;
     this._attributeObserver.disconnect();
+    if ( component ) this._renderFontAwesome(component);
     if ( layout && component ) {
       this._attributeObserver.observe(component, { attributes: true });
       this._addLayoutController(layout);
@@ -306,6 +307,26 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     this._applySectionBackground();
     this._hideSourceTab();
     this.requestUpdate();
+  }
+
+  /**
+   * @method _renderFontAwesome
+   * @description Replaces Font Awesome icon markup (e.g. <i class="fa-solid fa-book">) in the demo element with SVGs.
+   * The docs site loads Font Awesome's SVG+JS mode, which only watches the document, so it misses the demo, which is in this element's shadow root.
+   * For the same reason, Font Awesome's own styles for its SVGs (e.g. their 1em height) are added to the shadow root, once.
+   * Waits for the element's first update, so icons it moves or copies itself (e.g. cork-flip-fact's back icon) are included.
+   * @param {HTMLElement} component - The demo element.
+   */
+  async _renderFontAwesome(component) {
+    const fa = window.FontAwesome?.dom;
+    if ( !fa?.i2svg ) return;
+    if ( !this._fontAwesomeSheet && fa.css ) {
+      this._fontAwesomeSheet = new CSSStyleSheet();
+      this._fontAwesomeSheet.replaceSync(fa.css());
+      this.renderRoot.adoptedStyleSheets = [...this.renderRoot.adoptedStyleSheets, this._fontAwesomeSheet];
+    }
+    await component.updateComplete;
+    fa.i2svg({ node: component });
   }
 
   /**

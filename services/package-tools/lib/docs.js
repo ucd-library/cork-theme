@@ -408,7 +408,7 @@ class Docs {
    * @classdesc and the untagged description become the description, and @examples becomes @example.
    * @class, @method, @function and @type are ignored; names come from the code.
    * @param {Object} block - A comment-parser block.
-   * @returns {Object} description, params, returns, properties, slots, events, examples (see _parseExample), typedef, and private.
+   * @returns {Object} description, params, returns, properties, slots, cssParts, events, examples (see _parseExample), typedef, and private.
    */
   _normalizeDoc(block) {
     const doc = {
@@ -417,6 +417,7 @@ class Docs {
       returns: null,
       properties: [],
       slots: [],
+      cssParts: [],
       events: [],
       examples: [],
       typedef: null,
@@ -432,6 +433,7 @@ class Docs {
       else if ( name === 'param' ) doc.params.push(entry);
       else if ( name === 'property' ) doc.properties.push(entry);
       else if ( name === 'slot' ) doc.slots.push({ ...entry, name: entry.name === '-' ? '' : entry.name });
+      else if ( name === 'csspart' ) doc.cssParts.push(entry);
       else if ( name === 'event' || name === 'fires' ) doc.events.push(entry);
       else if ( name === 'returns' || name === 'return' ) doc.returns = { type: tag.type, description: this._stripDash(this._tagText(tag)) };
       else if ( name === 'typedef' ) doc.typedef = { name: tag.name, type: tag.type };
@@ -670,6 +672,10 @@ class Docs {
     if ( doc.slots.length ) {
       out.push(`${sections} Slots`, '');
       out.push(...this._table(['Name', 'Description'], doc.slots.map(s => [s.name ? this._code(s.name) : '(default)', s.description])));
+    }
+    if ( doc.cssParts.length ) {
+      out.push(`${sections} CSS Parts`, '');
+      out.push(...this._table(['Name', 'Description'], doc.cssParts.map(p => [this._code(p.name), p.description])));
     }
     if ( doc.events.length ) {
       out.push(`${sections} Events`, '');

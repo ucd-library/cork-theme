@@ -1,0 +1,34 @@
+//------------------------------------
+//  Flip Fact
+//------------------------------------
+
+// Links in cork-flip-fact's back content. They're slotted, so the global link color reaches them, which is the same blue
+// as the back face. This gives them the back's text color, as campus does for the back's own text.
+
+cork-flip-fact a,
+cork-flip-fact a:visited {
+  color: var(--category-brand, var(--white));
+  text-decoration: underline;
+}
+
+cork-flip-fact a:hover {
+  text-decoration: none;
+}
+
+// Holds cork-flip-fact's square until the element is registered, so the page doesn't jump, with its content visually
+// hidden, rather than display: none, so screen readers can still reach it if the element's JS never loads.
+
+cork-flip-fact:not(:defined) {
+  display: block;
+  aspect-ratio: 1 / 1;
+}
+
+cork-flip-fact:not(:defined) > * {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}

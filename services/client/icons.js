@@ -4,7 +4,7 @@ export default [
     aliases: ['fas'], 
     preload: [
       'plug-circle-exclamation', 'box-open', 'laptop-code', 'robot', 'layer-group',
-      'code', 'toolbox', 'puzzle-piece'
+      'code', 'toolbox', 'puzzle-piece', 'book'
     ]
   }, 
   {

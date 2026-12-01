@@ -68,6 +68,13 @@ function renderHeader(){
                 <li><a href='/elements/cork-pages'>Pages</a></li>
               </ul>
             </li>
+            <li>
+              Other Components
+              <ul>
+                <li><a href='/elements/cork-flip-fact'>Flip Fact</a></li>
+                <li><a href='/elements/cork-markdown'>Markdown Renderer</a></li>
+              </ul>
+            </li>
           </ul>
         </li>
         <li><a>Styles</a></li>
