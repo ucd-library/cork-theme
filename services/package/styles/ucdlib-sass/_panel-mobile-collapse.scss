@@ -1,0 +1,40 @@
+//------------------------------------
+//  Panel Mobile Collapse
+//------------------------------------
+
+@use "../sass/0_tools" as *;
+
+// The toggle button cork-panel-mobile-collapse puts in its title on narrow screens. Campus's panel--mobile-collapse
+// (sass/4_component/_panel.scss) makes the title itself the toggle, with role="button"; the element uses a real button
+// inside the title instead, so it keeps its heading role. The button fills the title's bar, taking campus's padding,
+// so the whole bar is clickable, and it gets campus's hover and focus color.
+
+@media (max-width: $media-medium-max) {
+  cork-panel-mobile-collapse .panel__title:has(> .panel__toggle) {
+    padding: 0;
+  }
+
+  cork-panel-mobile-collapse .panel__toggle {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: $spacer--small $spacer;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: inherit;
+    transition: background-color $transition-time ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--brand-primary-80);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: -4px;
+    }
+  }
+}

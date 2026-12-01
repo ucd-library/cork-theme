@@ -21,6 +21,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-nav-tabs](elements/cork-nav-tabs.md): A row of navigation tabs, for moving between related pages or views, e.g.
 - [cork-pager](elements/cork-pager.md): A pager for navigating through pages of results.
 - [cork-pages](elements/cork-pages.md): Shows one of its children at a time, and hides the rest.
+- [cork-panel-mobile-collapse](elements/cork-panel-mobile-collapse.md): A campus panel whose content collapses behind its title on screens narrower than 992px.
 - [cork-primary-nav](elements/cork-primary-nav.md): The site's main menu.
 - [cork-quick-links](elements/cork-quick-links.md): A quick links menu component: a short list of links/buttons outside of the main navigation.
 - [cork-search-common](elements/cork-search-common.md): A list of common searches, shown below the search form in the cork-header's search tray.

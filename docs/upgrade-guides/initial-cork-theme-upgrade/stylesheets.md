@@ -30,4 +30,5 @@ Update the import or copy path of each stylesheet the app uses:
 - `style-ucdlib.css` has rules for `cork-brand-textbox`: campus's removal of the bottom margin after the content's last element, which can't reach slotted content from inside the element, and the box's color and padding before the element is registered, with collapsed content hidden.
 - `style-ucdlib.css` has rules for `cork-flip-fact`: links in the back's content take the back's text color (otherwise they're the same blue as the back), and the card keeps its square, with its content hidden, until the element is registered.
 - `style-ucdlib.css` has rules for `cork-nav-footer`: campus's border between collapsed footer navs, which can't reach from one element's shadow DOM to the next, and white, unbulleted links until the element is registered.
+- `style-ucdlib.css` has rules for `cork-panel-mobile-collapse`: the toggle button it puts in the title on narrow screens fills campus's title bar, with campus's hover color and a focus outline.
 - Campus's redesign also renamed and removed some CSS classes. Those changes will be documented separately.

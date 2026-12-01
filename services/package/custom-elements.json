@@ -267,140 +267,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
-          "name": "CorkBrandTextbox",
-          "slots": [
-            {
-              "description": "The box's content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-brand-textbox'",
-                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "attribute": "collapsible"
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "buttonLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "attribute": "button-label"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-brand-textbox-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "class"
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "fieldName": "collapsible"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "fieldName": "collapsed"
-            },
-            {
-              "name": "button-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "fieldName": "buttonLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-brand-textbox"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-brand-textbox",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
       "declarations": [
         {
@@ -544,6 +410,140 @@
           "declaration": {
             "name": "CorkBrandingBar",
             "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
+          "name": "CorkBrandTextbox",
+          "slots": [
+            {
+              "description": "The box's content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-brand-textbox'",
+                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "attribute": "collapsible"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "attribute": "button-label"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-brand-textbox-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "class"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "button-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "fieldName": "buttonLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-brand-textbox"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-brand-textbox",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
           }
         }
       ]
@@ -2456,126 +2456,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
-          "name": "CorkPrimaryNav",
-          "slots": [
-            {
-              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-primary-nav'",
-                  "description": "Tag name to register. Default: 'cork-primary-nav'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-primary-nav"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-primary-nav",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-pages/cork-pages.js",
       "declarations": [
         {
@@ -2765,6 +2645,234 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-panel-mobile-collapse/cork-panel-mobile-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A campus panel whose content collapses behind its title on screens narrower than 992px. On wider screens it's an ordinary panel.\n\nUnlike most cork-theme elements, it has no shadow DOM, so every panel modifier class works on it, e.g. panel--intro\n\nWhen collapsed, the title's contents are moved into a button, which shows and hides the content. On wide screens they're moved back.",
+          "name": "CorkPanelMobileCollapse",
+          "slots": [
+            {
+              "description": "Title and content, as direct children. Not an actual slot: the element has no shadow DOM. The title is the first child with the 'panel__title' class, or else the first h1-h6. The content is the element right after the title: wrap content of more than one element, e.g. in a section.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-panel-mobile-collapse'",
+                  "description": "Tag name to register. Default: 'cork-panel-mobile-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when the panel is collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 992px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mediumUp: new MediaQueryController(this, mediaQueries.mediumUp), mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-panel-mobile-collapse-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the title button opens or closes the panel. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "class"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when the panel is collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 992px. Attribute: open (reflected).",
+              "fieldName": "open"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "ReactiveElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-panel-mobile-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPanelMobileCollapse",
+            "module": "package/elements/cork-panel-mobile-collapse/cork-panel-mobile-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-panel-mobile-collapse",
+          "declaration": {
+            "name": "CorkPanelMobileCollapse",
+            "module": "package/elements/cork-panel-mobile-collapse/cork-panel-mobile-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
+          "name": "CorkPrimaryNav",
+          "slots": [
+            {
+              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-primary-nav'",
+                  "description": "Tag name to register. Default: 'cork-primary-nav'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-primary-nav"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-primary-nav",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-quick-links/cork-quick-links.js",
       "declarations": [
         {
@@ -2914,6 +3022,118 @@
           "declaration": {
             "name": "CorkQuickLinks",
             "module": "package/elements/cork-quick-links/cork-quick-links.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-search-tray/cork-search-tray.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lays out the cork-header's search tray when it has more than just a search form. Add it as a child of the {@link cork-header } element.",
+          "name": "CorkSearchTray",
+          "slots": [
+            {
+              "description": "Search form. A child {@link cork-search-form} is assigned here automatically.",
+              "name": "form"
+            },
+            {
+              "description": "Common searches, shown below the form. A child {@link cork-search-common} is assigned here automatically.",
+              "name": "common"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "opts",
+                  "description": "Focus options, passed on to the child's focus().",
+                  "type": {
+                    "text": "Object"
+                  }
+                }
+              ],
+              "description": "Focuses the form, or else the common searches. Called by cork-header when it opens the tray.\nThe children are slotted, so delegatesFocus on this element wouldn't reliably reach their controls."
+            },
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Passes the call on to each child that has the method,\ne.g. so the form clears its input."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-search-tray'",
+                  "description": "Tag name to register. Default: 'cork-search-tray'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Search'",
+              "description": "Label for the tray, e.g. in the header's nav tray bar. Default: 'Search'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Search'",
+              "description": "Label for the tray, e.g. in the header's nav tray bar. Default: 'Search'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-search-tray"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSearchTray",
+            "module": "package/elements/cork-search-tray/cork-search-tray.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-search-tray",
+          "declaration": {
+            "name": "CorkSearchTray",
+            "module": "package/elements/cork-search-tray/cork-search-tray.js"
           }
         }
       ]
@@ -3319,118 +3539,6 @@
           "declaration": {
             "name": "CorkSearchForm",
             "module": "package/elements/cork-search-form/cork-search-form.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-search-tray/cork-search-tray.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Lays out the cork-header's search tray when it has more than just a search form. Add it as a child of the {@link cork-header } element.",
-          "name": "CorkSearchTray",
-          "slots": [
-            {
-              "description": "Search form. A child {@link cork-search-form} is assigned here automatically.",
-              "name": "form"
-            },
-            {
-              "description": "Common searches, shown below the form. A child {@link cork-search-common} is assigned here automatically.",
-              "name": "common"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "focus",
-              "parameters": [
-                {
-                  "name": "opts",
-                  "description": "Focus options, passed on to the child's focus().",
-                  "type": {
-                    "text": "Object"
-                  }
-                }
-              ],
-              "description": "Focuses the form, or else the common searches. Called by cork-header when it opens the tray.\nThe children are slotted, so delegatesFocus on this element wouldn't reliably reach their controls."
-            },
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Passes the call on to each child that has the method,\ne.g. so the form clears its input."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-search-tray'",
-                  "description": "Tag name to register. Default: 'cork-search-tray'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Search'",
-              "description": "Label for the tray, e.g. in the header's nav tray bar. Default: 'Search'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Search'",
-              "description": "Label for the tray, e.g. in the header's nav tray bar. Default: 'Search'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-search-tray"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkSearchTray",
-            "module": "package/elements/cork-search-tray/cork-search-tray.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-search-tray",
-          "declaration": {
-            "name": "CorkSearchTray",
-            "module": "package/elements/cork-search-tray/cork-search-tray.js"
           }
         }
       ]

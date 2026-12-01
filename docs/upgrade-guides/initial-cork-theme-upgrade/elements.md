@@ -40,6 +40,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
 | (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
+| (new) | `cork-panel-mobile-collapse`. See [cork-panel-mobile-collapse](#cork-panel-mobile-collapse). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
 
 ## cork-nav-sub
@@ -478,6 +479,28 @@ See the [reference](../../reference/elements/cork-flip-fact.md) for every proper
 | `console.warn` when nothing matches | Removed. Every child is hidden, as before. |
 
 See the [reference](../../reference/elements/cork-pages.md) for every attribute.
+
+## cork-panel-mobile-collapse
+
+New, with no old equivalent. It replaces campus's `panel--mobile-collapse` script: a panel whose content collapses behind its title on screens narrower than 992px. On wider screens it's an ordinary panel.
+
+To move from campus's markup, rename the `div`. Campus's classes can stay, or be left out, since the element adds them:
+
+```html
+<cork-panel-mobile-collapse class="o-box">
+  <h2>Library Hours</h2>
+  <section>
+    <p>Shields Library is open 7:30am to midnight on weekdays.</p>
+  </section>
+</cork-panel-mobile-collapse>
+```
+
+- It has no shadow DOM, so every campus panel class works on it, such as `o-box` (on the element or an ancestor), `panel--flush`, or `panel--intro`. It adds `panel` and `panel--mobile-collapse` to itself, and `panel__title` and `panel__content` to its title and content.
+- The title is the first child with `panel__title` (e.g. a `div` that shouldn't be a heading), or else the first `h1`–`h6`. The content is the element right after it.
+- When collapsed, the title's contents move into a `<button>` with `aria-expanded`, rather than campus's `role="button"` on the title, so the title stays a heading. They move back on wide screens. The nodes themselves are moved, so a title rendered by a Lit template keeps updating.
+- `open` (reflected) is whether the content is showing, and `cork-panel-mobile-collapse-toggle` fires when the user opens or closes it.
+
+See the [reference](../../reference/elements/cork-panel-mobile-collapse.md) for every property.
 
 ## cork-markdown
 

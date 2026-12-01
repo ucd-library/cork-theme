@@ -11722,6 +11722,31 @@ cork-nav-footer:not(:defined) :is(h1, h2, h3, h4, h5, h6, [data-heading]) {
   color: var(--white);
 }
 
+@media (max-width: 991px) {
+  cork-panel-mobile-collapse .panel__title:has(> .panel__toggle) {
+    padding: 0;
+  }
+  cork-panel-mobile-collapse .panel__toggle {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: inherit;
+    transition: background-color 0.3s ease-in-out;
+  }
+  cork-panel-mobile-collapse .panel__toggle:hover, cork-panel-mobile-collapse .panel__toggle:focus-visible {
+    background-color: var(--brand-primary-80);
+  }
+  cork-panel-mobile-collapse .panel__toggle:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: -4px;
+  }
+}
 .focal-link__icon {
   --cork-icon-size: 2rem;
 }
