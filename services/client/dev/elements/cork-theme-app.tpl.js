@@ -50,8 +50,9 @@ function renderHeader(){
             </li>
             <li>
               Other Navigation
-              <span data-nav='description'>Other navigation components, including tabs, submenus and pagers.</span>
+              <span data-nav='description'>Other navigation components, including tabs, submenus, footer menus and pagers.</span>
               <ul>
+                <li><a href='/elements/cork-nav-footer'>Footer Nav</a></li>
                 <li><a href='/elements/cork-nav-sub'>Submenu</a></li>
                 <li><a href='/elements/cork-nav-sub-popover'>Submenu Popover</a></li>
                 <li><a href='/elements/cork-nav-tabs'>Tabs</a></li>

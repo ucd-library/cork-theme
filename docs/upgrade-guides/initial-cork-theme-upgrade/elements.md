@@ -33,6 +33,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucdlib-branding-bar` | `cork-branding-bar`. See [Header](header.md#branding-bar). |
 | `ucd-theme-subnav` | `cork-nav-sub`. See [cork-nav-sub](#cork-nav-sub). |
 | (new) | `cork-nav-tabs`. See [cork-nav-tabs](#cork-nav-tabs). |
+| (new) | `cork-nav-footer`. See [cork-nav-footer](#cork-nav-footer). |
 | `ucd-theme-pagination` | `cork-pager`. See [cork-pager](#cork-pager). |
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
@@ -157,6 +158,26 @@ New, with no old equivalent. It renders campus's navigation tabs (the `tabs` com
 - The tabs are a `<nav>` of links or buttons, not an ARIA tablist, since they don't switch panels on the page. The active one gets `aria-current`. Label the nav with `nav-aria-label` (default 'Tabs').
 
 See the [reference](../../reference/elements/cork-nav-tabs.md) for every property.
+
+## cork-nav-footer
+
+New, with no old equivalent. It renders campus's footer navigation (the `nav-footer` component): an optional title and a flat list of links, for the footer's blue background. It takes the same light DOM as the other menu elements (see [Nav Markup](nav-markup.md)), with the title as an `h1`–`h6` or `[data-heading]`, as in `cork-nav-sub`. Only top-level items are shown.
+
+```html
+<cork-nav-footer>
+  <h2>Using the Library</h2>
+  <ul>
+    <li><a href="/hours">Hours</a></li>
+    <li><a href="/borrow">Borrowing</a></li>
+  </ul>
+</cork-nav-footer>
+```
+
+- Below 768px wide (the window's width, as campus does), a footer nav with a title collapses: the title becomes a button with `aria-expanded` that slides the links open and closed, and Escape closes it. `open` (reflected) is whether it's open, and `cork-nav-footer-toggle` fires when the user opens or closes it.
+- It doesn't collapse without a title, with a title that has campus's `visually-hidden` (or `u-hidden--visually`) class, or with `no-collapse`.
+- The nav is labelled with `nav-aria-label`, or the title's text, or 'Footer'.
+
+See the [reference](../../reference/elements/cork-nav-footer.md) for every property.
 
 ## cork-pager
 

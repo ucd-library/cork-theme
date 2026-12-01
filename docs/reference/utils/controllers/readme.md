@@ -15,6 +15,7 @@ this.ctl = { nav: new controllers.NavController(this) };
 
 - [AppStateController](AppStateController.md): Lit controller that calls back on @ucd-lib/cork-app-state's app-state-update event, if it exists.
 - [HeadingController](HeadingController.md): Lit controller that parses a heading in the host's light DOM, for the host element to render in its shadow DOM.
+- [MediaQueryController](MediaQueryController.md): Lit controller that tracks whether a CSS media query matches, e.g.
 - [MutationObserverController](MutationObserverController.md): Lit controller that attaches a MutationObserver to an element
 - [NavController](NavController.md): Lit controller that parses menu markup in the host's light DOM into navItems, for the host element to render in its shadow DOM.
 - [PageWidthController](PageWidthController.md): Sets the theme's page width CSS custom property (--page-width), and keeps it current as the window resizes.

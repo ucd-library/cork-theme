@@ -1,0 +1,19 @@
+//------------------------------------
+//  Breakpoints
+//------------------------------------
+
+// Not a stylesheet. `package-tools styles breakpoints` compiles this and reads the output to build styles/breakpoints.js
+// from campus's breakpoints, so the JS stays in step with _variables.scss.
+
+@use "sass:meta";
+@use "sass:string";
+@use "../sass/variables";
+
+// Every breakpoint variable, without the -max ones, e.g. --media-narrow: 768px
+:root {
+  @each $name, $value in meta.module-variables("variables") {
+    @if string.index($name, "media-") == 1 and not string.index($name, "-max") {
+      --#{$name}: #{$value};
+    }
+  }
+}

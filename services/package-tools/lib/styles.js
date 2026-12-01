@@ -58,6 +58,7 @@ const LIT_SKIP_FILES = [
   'ucdlib-sass/style-ucdlib.scss',
   'ucdlib-sass/css-properties.scss',
   'ucdlib-sass/colors.scss',
+  'ucdlib-sass/breakpoints.scss',
   'ucdlib-sass/_config.scss'
 ];
 
@@ -76,6 +77,7 @@ class Styles {
     await this.campusCss(opts);
     await this.ucdlibCss(opts);
     await this.colors(opts);
+    await this.breakpoints(opts);
     await this.lit(opts);
     await this.imageProperties(opts);
     await this.fontFaces(opts);
@@ -282,6 +284,39 @@ ${fontFaces.join('\n')}
     }).join('\n\n');
 
     await this._write('colors.js', js, { command: 'colors', source: `${source} (sass/_variables.scss)` });
+  }
+
+  /**
+   * @description Builds styles/breakpoints.js, campus's breakpoints as JS, from ucdlib-sass/breakpoints.scss,
+   * which emits each $media-* width in sass/_variables.scss (not the -max ones).
+   * Exports breakpoints, the widths in px keyed by name (e.g. narrow: 768), and mediaQueries, a min-width query for each,
+   * named as campus's JS names them (e.g. narrowUp: '(min-width: 768px)'), for matchMedia and MediaQueryController.
+   * @param {Object} opts - Command options (none yet).
+   * @returns {Promise<void>}
+   */
+  async breakpoints(opts={}) {
+    const source = 'ucdlib-sass/breakpoints.scss';
+    const root = postcss.parse(this._compile(source));
+
+    const breakpoints = {};
+    root.walkDecls(decl => {
+      const px = decl.value.match(/^(\d+)px$/);
+      if ( !px ) throw new Error(`Breakpoint ${decl.prop} is not in px: ${decl.value}`);
+      breakpoints[decl.prop.replace(/^--media-/, '')] = Number(px[1]);
+    });
+    if ( !Object.keys(breakpoints).length ) throw new Error('No $media-* breakpoints found in sass/_variables.scss');
+
+    const sorted = Object.entries(breakpoints).sort((a, b) => a[1] - b[1]);
+    const mediaQueries = Object.fromEntries(sorted.map(([name, px]) => [`${name}Up`, `(min-width: ${px}px)`]));
+
+    // One entry per line, so diffs show exactly which breakpoints changed
+    const toJs = (name, entries) => {
+      const lines = Object.entries(entries).map(([key, value]) => `  ${key}: ${JSON.stringify(value)}`);
+      return `export const ${name} = {\n${lines.join(',\n')}\n};`;
+    };
+    const js = [toJs('breakpoints', Object.fromEntries(sorted)), toJs('mediaQueries', mediaQueries)].join('\n\n');
+
+    await this._write('breakpoints.js', js, { command: 'breakpoints', source: `${source} (sass/_variables.scss)` });
   }
 
   /**

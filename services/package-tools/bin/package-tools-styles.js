@@ -29,6 +29,11 @@ program
   .action(styles.colors.bind(styles));
 
 program
+  .command('breakpoints')
+  .description('Build styles/breakpoints.js, the campus breakpoints and their min-width media queries, from sass/_variables.scss')
+  .action(styles.breakpoints.bind(styles));
+
+program
   .command('lit')
   .description('Build a Lit css.js module in styles/js/ for each Sass partial')
   .action(styles.lit.bind(styles));

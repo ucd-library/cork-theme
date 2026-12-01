@@ -12,6 +12,7 @@
 
 import AppStateController from './AppStateController.js';
 import HeadingController from './HeadingController.js';
+import MediaQueryController from './MediaQueryController.js';
 import MutationObserverController from './MutationObserverController.js'
 import NavController from './NavController.js';
 import PageWidthController from './PageWidthController.js';
@@ -21,6 +22,7 @@ import ScriptPropsController from './ScriptPropsController.js';
 export {
   AppStateController,
   HeadingController,
+  MediaQueryController,
   MutationObserverController,
   NavController,
   PageWidthController,

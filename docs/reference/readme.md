@@ -14,6 +14,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-flip-fact](elements/cork-flip-fact.md): A square card with a stat and icon on the front, that flips to show more about it on the back.
 - [cork-header](elements/cork-header.md): The primary site header component that accepts various slotted header components and controls their visibility in the nav tray.
 - [cork-markdown](elements/cork-markdown.md): Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.
+- [cork-nav-footer](elements/cork-nav-footer.md): A footer menu: a flat list of links, with an optional title above it, for the page footer's blue background.
 - [cork-nav-lite](elements/cork-nav-lite.md): A single-level main menu, shown inline in the cork-header bar.
 - [cork-nav-sub](elements/cork-nav-sub.md): A sub menu, rendered as a drill-down, with an optional title above it.
 - [cork-nav-sub-popover](elements/cork-nav-sub-popover.md): A sub menu in a popover: a full-width button that opens a tray with the title and drill-down of a [`CorkNavSub`](elements/cork-nav-sub.md).
@@ -32,6 +33,7 @@ or `docs jsdoc <name>` for one page.
 - [controllers](utils/controllers/readme.md)
   - [AppStateController](utils/controllers/AppStateController.md): Lit controller that calls back on @ucd-lib/cork-app-state's app-state-update event, if it exists.
   - [HeadingController](utils/controllers/HeadingController.md): Lit controller that parses a heading in the host's light DOM, for the host element to render in its shadow DOM.
+  - [MediaQueryController](utils/controllers/MediaQueryController.md): Lit controller that tracks whether a CSS media query matches, e.g.
   - [MutationObserverController](utils/controllers/MutationObserverController.md): Lit controller that attaches a MutationObserver to an element
   - [NavController](utils/controllers/NavController.md): Lit controller that parses menu markup in the host's light DOM into navItems, for the host element to render in its shadow DOM.
   - [PageWidthController](utils/controllers/PageWidthController.md): Sets the theme's page width CSS custom property (--page-width), and keeps it current as the window resizes.

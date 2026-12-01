@@ -143,6 +143,26 @@ this.ctl = { scriptProps: new ScriptPropsController(this) };
 - Last write wins: the script overrides defaults and attributes when the element connects, and later attribute or property changes override the script. Removing a key from the JSON doesn't change its property back.
 - `setProps(obj)` applies an object with the same checks.
 
+## MediaQueryController
+
+New. It tracks whether a CSS media query matches, with `window.matchMedia`, and re-renders its host when that changes. It replaces hand-written `matchMedia` or `resize` listeners in elements.
+
+```js
+import { MediaQueryController } from '@ucd-lib/cork-theme/utils/controllers';
+import { mediaQueries } from '@ucd-lib/cork-theme/styles/breakpoints.js';
+
+// constructor
+this.ctl = { narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) };
+
+// render, willUpdate, etc.
+const isMobile = !this.ctl.narrowUp.matches;
+```
+
+- `styles/breakpoints.js` is also new, generated from campus's Sass like `colors.js`. It exports `breakpoints`, campus's widths in px (e.g. `narrow: 768`), and `mediaQueries`, a min-width query for each, named as campus's JS names them (e.g. `narrowUp`).
+- Any media query works, not just widths, e.g. `new MediaQueryController(this, '(prefers-reduced-motion: reduce)')`.
+- `onChange` is called with the new value when it changes: `new MediaQueryController(this, query, { onChange: matches => ... })`.
+- Media queries describe the window, not an element. For an element's own width, use `@container` queries in its styles.
+
 ## PageWidthController
 
 Sets `--page-width` (the page width minus any scrollbar), which the theme's `--full-width` and layout classes such as `l-full-width` are derived from.

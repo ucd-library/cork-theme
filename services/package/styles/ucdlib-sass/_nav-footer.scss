@@ -1,0 +1,45 @@
+//------------------------------------
+//  Footer Navigation
+//------------------------------------
+
+// Campus's border between collapsed footer navs (.nav-footer--collapse + .nav-footer--collapse), for cork-nav-footer.
+// The elements are siblings in the light DOM, which their shadow DOM can't see, so each marks itself with data-collapsible while collapsed.
+
+cork-nav-footer[data-collapsible] + cork-nav-footer[data-collapsible] {
+  border-top: 1px solid color-mix(in srgb, var(--brand-primary-80) 90%, transparent);
+}
+
+// Styles cork-nav-footer's links until the element is registered, so the footer doesn't flash a bulleted list of blue links.
+
+cork-nav-footer:not(:defined) {
+  display: block;
+  color: var(--white);
+}
+
+cork-nav-footer:not(:defined) :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+cork-nav-footer:not(:defined) li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+cork-nav-footer:not(:defined) li::before {
+  content: none;
+}
+
+cork-nav-footer:not(:defined) a {
+  display: block;
+  padding: .5rem 0;
+  color: var(--white);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+cork-nav-footer:not(:defined) :is(h1, h2, h3, h4, h5, h6, [data-heading]) {
+  color: var(--white);
+}
