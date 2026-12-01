@@ -68,6 +68,15 @@ export default css`
 }
 .header__university {
   margin-right: auto;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s;
+}
+.sticky-header--is-fixed .header__university {
+  visibility: hidden;
+  opacity: 0;
+}
+.sticky-header--is-fixed .header--homesite .header__university {
+  visibility: visible;
+  opacity: 1;
 }
 .header__university a {
   display: flex;

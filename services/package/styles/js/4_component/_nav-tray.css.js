@@ -51,6 +51,12 @@ body:has(.nav-tray[open]:not([data-nav-tray-type=quicklinks])) {
 .nav-tray__inner {
   padding-top: var(--nav-tray-top-offset);
 }
+.nav-tray__logo {
+  visibility: hidden;
+}
+.header--homesite .nav-tray__logo {
+  visibility: visible;
+}
 .nav-tray__logo a {
   display: flex;
 }
