@@ -57,7 +57,14 @@ body:has(.nav-tray[open]:not([data-nav-tray-type="quicklinks"])) {
     padding-top: var(--nav-tray-top-offset);
   }
 
+  // Hidden by default, but shown on the UC Davis home site.
   &__logo {
+    visibility: hidden;
+
+    .header--homesite & {
+      visibility: visible;
+    }
+
     a {
       display: flex;
     }

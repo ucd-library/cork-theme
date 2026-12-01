@@ -55,6 +55,19 @@
 
   &__university {
     margin-right: auto;
+    transition: opacity .2s ease-in-out, visibility .2s;
+
+    // Hide when the header is fixed.
+    .sticky-header--is-fixed & {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    // Show on the UC Davis home site even when the header is fixed.
+    .sticky-header--is-fixed .header--homesite & {
+      visibility: visible;
+      opacity: 1;
+    }
 
     // Fix weird vertical alignment due to being inline.
     a {
