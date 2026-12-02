@@ -26,14 +26,6 @@ The box is UC Davis blue by default. To alter its color, add a category brand cl
 | --- | --- |
 | `cork-brand-textbox-toggle` | Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed. |
 
-## Methods
-
-### static get observedAttributes
-
-Adds class to Lit's observed attributes, so the background class can be restored if it's overwritten.
-
-**Returns:** `String[]`
-
 ## Examples
 
 **Import**

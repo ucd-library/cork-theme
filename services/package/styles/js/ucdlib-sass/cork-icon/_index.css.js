@@ -9,4 +9,42 @@ export default css`
 .focal-link__icon {
   --cork-icon-size: 2rem;
 }
+
+.site-credits__logo cork-icon {
+  --cork-icon-size: 8rem;
+}
+
+.social-follow a:hover cork-icon, .social-follow a:focus-visible cork-icon {
+  background-color: #13639e;
+  color: #fff;
+}
+.footer .social-follow a:hover cork-icon, .footer .social-follow a:focus-visible cork-icon {
+  --cork-icon-rotate: 10deg;
+  background-color: #fff;
+  color: #13639e;
+}
+.layout-section--wonder-blue .social-follow a:hover cork-icon, .layout-section--wonder-blue .social-follow a:focus-visible cork-icon {
+  background-color: #14447a;
+}
+.social-follow cork-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 1.375rem;
+  background: var(--forced-contrast, #022851);
+  --cork-icon-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forced-scheme-contrast, #fff);
+  transition: all, 0.2s ease-in-out;
+}
+:where(.footer) .social-follow cork-icon {
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 1.125em;
+  background: #93bfe1;
+  --cork-icon-size: 1.25em;
+  color: #144478;
+  font-size: 0.85rem;
+}
 `;

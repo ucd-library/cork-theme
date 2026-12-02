@@ -37,6 +37,8 @@ const SECTION_BACKGROUNDS = [
  * @property {String} background - CSS background of the area the demo element is rendered in, e.g. 'var(--ucd-blue)' for an element
  * that sits on a blue header. Default: '', the theme's white.
  * @property {Boolean} backgroundMenu - Shows the Background menu of campus section backgrounds above the demo. Default: false
+ * @property {String} outputClass - Space-separated classes for the area the demo element is rendered in, for elements that rely on a campus wrapper's styles,
+ * e.g. 'footer' for cork-footer-collapse. The area then has no background of its own. Default: ''
  * @property {Boolean} categoryBrandMenu - Shows the Category Brand menu above the demo, for elements that take a category brand class.
  * Disabled while editing the markup. Default: false
  * @property {Object} manifest - The Custom Elements Manifest. From api-viewer's ManifestMixin.
@@ -51,6 +53,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
       hiddenKnobs: {type: Array, attribute: false},
       background: {type: String},
       backgroundMenu: {type: Boolean},
+      outputClass: {type: String, attribute: 'output-class'},
       categoryBrandMenu: {type: Boolean},
       _editing: {state: true},
       _draft: {state: true},
@@ -73,6 +76,8 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     this._draft = '';
     this._error = '';
     this.backgroundMenu = false;
+    this.outputClass = '';
+    this._appliedOutputClasses = [];
     this._sectionBackground = '';
     this.sectionBackgrounds = SECTION_BACKGROUNDS;
     this.categoryBrandMenu = false;
@@ -122,6 +127,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
       if ( this.background ) this.style.setProperty('--cork-demo-output-background', this.background);
       else this.style.removeProperty('--cork-demo-output-background');
     }
+    if ( props.has('outputClass') ) this._applyOutputClass();
     if ( props.has('backgroundMenu') && !this.backgroundMenu ) {
       this._sectionBackground = '';
       this._applySectionBackground();
@@ -305,6 +311,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     }
     await layout?.updateComplete;
     this._applySectionBackground();
+    this._applyOutputClass();
     this._hideSourceTab();
     this.requestUpdate();
   }
@@ -391,6 +398,20 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     if ( !input ) return;
     if ( input.type === 'checkbox' ) input.checked = Boolean(value);
     else input.value = value == null ? '' : String(value);
+  }
+
+  /**
+   * @method _applyOutputClass
+   * @description Puts the outputClass classes on api-demo's output area, the demo element's parent, replacing those from before.
+   * Also adds demo-output--custom, which drops the area's own background, so a wrapper class like footer can set it.
+   */
+  _applyOutputClass() {
+    const output = this.getLayout()?.querySelector('[part="demo-output"]');
+    if ( !output ) return;
+    output.classList.remove(...this._appliedOutputClasses);
+    const classes = (this.outputClass || '').split(/\s+/).filter(Boolean);
+    this._appliedOutputClasses = classes.length ? [...classes, 'demo-output--custom'] : [];
+    output.classList.add(...this._appliedOutputClasses);
   }
 
   /**

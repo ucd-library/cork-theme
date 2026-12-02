@@ -47,7 +47,7 @@ let contentCount = 0;
  *   </section>
  * </cork-panel-mobile-collapse>
  *
- * @example <caption>From campus's markup: rename the div. Campus's classes can stay</caption>
+ * @example <caption>From campus's markup: rename the div. Panel modifier classes can stay</caption>
  * <!-- Before -->
  * <div class="panel panel--mobile-collapse panel--intro">
  *   <h2 class="panel__title">Library Hours</h2>

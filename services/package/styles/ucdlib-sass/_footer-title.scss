@@ -1,0 +1,20 @@
+//------------------------------------
+//  Footer Title
+//------------------------------------
+
+@use "../sass/0_tools" as *;
+
+// Campus's footer heading styles (the .footer :where(h1, ...) block in sass/4_component/_footer.scss), for the title
+// cork-footer-collapse and cork-nav-footer render in their shadow DOM, which campus's .footer rule can't reach.
+// Not part of style-ucdlib.css: the elements import its css.js module. Keep in step with campus's block.
+
+.nav-footer__title {
+  @include heading--invert();
+  margin-bottom: $spacer--small;
+  font-size: 1.5rem;
+  font-weight: $font-weight--bold;
+
+  @media (min-width: $media-narrow) {
+    font-size: 1.5rem;
+  }
+}

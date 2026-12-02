@@ -6,7 +6,7 @@
 import { css } from 'lit';
 
 export default css`
-cork-nav-footer[data-collapsible] + cork-nav-footer[data-collapsible] {
+:is(cork-nav-footer, cork-footer-collapse)[data-collapsible] + :is(cork-nav-footer, cork-footer-collapse)[data-collapsible] {
   border-top: 1px solid color-mix(in srgb, var(--brand-primary-80) 90%, transparent);
 }
 

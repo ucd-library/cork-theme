@@ -49,7 +49,7 @@ export function styles() {
       padding: 1rem;
     }
     /* set from the background property, unless a campus section background is chosen */
-    [part='demo-output']:not(.layout-section--force-contrast) {
+    [part='demo-output']:not(.layout-section--force-contrast, .demo-output--custom) {
       background: var(--cork-demo-output-background, var(--white));
     }
     /* the slots column is always hidden (each demo has a slot template), so the properties column gets the full width */

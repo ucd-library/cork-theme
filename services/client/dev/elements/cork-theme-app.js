@@ -17,6 +17,8 @@ import '@ucd-lib/cork-theme/elements/cork-search-tray';
 import '@ucd-lib/cork-theme/elements/cork-search-common';
 import '@ucd-lib/cork-theme/elements/cork-branding-bar';
 import '@ucd-lib/cork-theme/elements/cork-pages';
+import '@ucd-lib/cork-theme/elements/cork-nav-footer';
+import '@ucd-lib/cork-theme/elements/cork-footer-collapse';
 
 // page elements
 import './pages/cork-theme-page-elements.js';

@@ -1,0 +1,6 @@
+// The library signature logo in the footer's site credits, as a cork-icon, e.g.
+// <div class="site-credits__logo"><a href="…"><cork-icon icon="ucdlib-core.ucdlib-signature" auto-height></cork-icon></a></div>
+
+.site-credits__logo cork-icon {
+  --cork-icon-size: 8rem;
+}

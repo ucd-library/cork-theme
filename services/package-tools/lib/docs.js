@@ -30,8 +30,9 @@ const ELEMENT_LIFECYCLE = [
 // Lit reactive controller lifecycle callbacks, left out of Methods for any class
 const CONTROLLER_LIFECYCLE = ['hostConnected', 'hostDisconnected', 'hostUpdate', 'hostUpdated'];
 
-// Static members left out of Methods: custom element registration, which every element has, and Lit's shadow root options
-const STATIC_EXCLUDED = ['define', 'shadowRootOptions'];
+// Static members left out of Methods: custom element registration, which every element has, Lit's shadow root options,
+// and the custom element's observed attributes, which the browser reads (e.g. when an element also watches class)
+const STATIC_EXCLUDED = ['define', 'shadowRootOptions', 'observedAttributes'];
 
 // Util folders that get a page per source file, plus an index page, instead of one page for the whole folder
 const SPLIT_UTILS = ['controllers'];
@@ -75,7 +76,7 @@ class Docs {
    * @description Builds markdown reference pages from the JSDoc in package/elements and package/utils, into docs/reference.
    * One page per element, and one per util folder, except the folders in SPLIT_UTILS, which get a page per source file and an index page.
    * Only the public API is documented: members starting with _, blocks tagged @private,
-   * lifecycle callbacks (see ELEMENT_LIFECYCLE and CONTROLLER_LIFECYCLE), static define() and shadowRootOptions (see STATIC_EXCLUDED), and top-level functions that aren't exported are left out.
+   * lifecycle callbacks (see ELEMENT_LIFECYCLE and CONTROLLER_LIFECYCLE), static define(), shadowRootOptions and observedAttributes (see STATIC_EXCLUDED), and top-level functions that aren't exported are left out.
    * The indexes (docs/reference/readme.md, and each split folder's readme.md) are always rebuilt from every source.
    * @param {String[]} names - Pages to build: element names (e.g. 'cork-header'), util folders (e.g. 'controllers', which for a split folder
    * builds all of its pages), or a split folder's files (e.g. 'NavController'). Empty builds all, and first clears the old pages.

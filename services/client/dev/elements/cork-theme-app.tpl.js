@@ -2,7 +2,7 @@ import { html, css } from 'lit';
 
 export function styles() {
   const elementStyles = css`
-    :host {
+    cork-theme-app {
       display: block;
     }
   `;
@@ -13,7 +13,6 @@ export function styles() {
 export function render() { 
 return html`
   ${renderHeader.call(this)}
-
   <main class="l-main">
     <cork-pages selected=${this.page} attr-for-selected='page-id' fallback-selection='home'>
       <cork-theme-page-home page-id="home"></cork-theme-page-home>
@@ -24,6 +23,7 @@ return html`
       <cork-theme-page-controllers-single page-id="controllers-single"></cork-theme-page-controllers-single>
     </cork-pages>
   </main>
+  ${renderFooter.call(this)}
 `;}
 
 function renderHeader(){
@@ -50,7 +50,7 @@ function renderHeader(){
             </li>
             <li>
               Other Navigation
-              <span data-nav='description'>Other navigation components, including tabs, submenus, footer menus and pagers.</span>
+              <span data-nav='description'>Other navigation components, including tabs, submenus, footer menus and collapses, and pagers.</span>
               <ul>
                 <li><a href='/elements/cork-nav-footer'>Footer Nav</a></li>
                 <li><a href='/elements/cork-nav-sub'>Submenu</a></li>
@@ -68,6 +68,7 @@ function renderHeader(){
                 <li><a href='/elements/cork-collapse'>Collapse</a></li>
                 <li><a href='/elements/cork-pages'>Pages</a></li>
                 <li><a href='/elements/cork-panel-mobile-collapse'>Panel Mobile Collapse</a></li>
+                <li><a href='/elements/cork-footer-collapse'>Footer Collapse</a></li>
               </ul>
             </li>
             <li>
@@ -101,5 +102,73 @@ function renderHeader(){
     </cork-quick-links>
     <cork-branding-bar slogan="Cork Theme"></cork-branding-bar>
   </cork-header>
+  `;
+}
+
+function renderFooter(){
+  return html`
+    <footer class="footer dark-background">
+      <div class="footer__container">
+        <div class="footer__flex">
+          <cork-nav-footer>
+            <h2>Locations</h2>
+            <ul>
+              <li><a href="https://library.ucdavis.edu/location/peter-j-shields-library/">Peter J. Shields Library</a></li>
+              <li><a href="https://library.ucdavis.edu/location/blaisdell-medical-library/">Blaisdell Medical Library</a></li>
+              <li><a href="https://law.ucdavis.edu/library">Mabie Law Library</a></li>
+              <li><a href="https://library.ucdavis.edu/archives-and-special-collections/">Archives and Special Collections</a></li>
+              <li><a href="https://datalab.ucdavis.edu/">DataLab</a></li>
+            </ul>
+          </cork-nav-footer>
+          <cork-footer-collapse>
+            <h2>Support The Library</h2>
+            <div>
+              <p>Make a gift to support students, faculty, and researchers.</p>
+              <p>
+                <a href="https://give.ucdavis.edu/ULIB" class="btn btn--primary">Give</a>
+              </p>
+              <p>
+                <a href="https://library.ucdavis.edu/tag/donor-spotlights/">Read Our Donor Spotlights</a>
+              </p>
+            </div>
+          </cork-footer-collapse>
+        </div>
+        <div class="footer__primary">
+          <div class="site-credits">
+            <div class="site-credits__logo">
+              <a href="https://library.ucdavis.edu" aria-label="UC Davis Library homepage">
+                <cork-icon icon="ucdlib-core.ucdlib-signature" auto-height></cork-icon>
+              </a>
+            </div>
+            <p>UC Davis Library<br>100 NW Quad<br>University of California, Davis<br>Davis, CA 95616</p>
+            <p><a href="tel:530-752-8792">530-752-8792</a></p>
+            <p><a href="https://library.ucdavis.edu/directory/library-services/">Contact Us</a></p>
+          </div>
+          <div class="social-follow">
+            <ul>
+              <li><a aria-label="Facebook" href='https://www.facebook.com/UCDavisLibrary/'><cork-icon icon="fab.facebook"></cork-icon></a></li>
+              <li><a aria-label="Blue Sky" href='https://bsky.app/profile/ucdavislibrary.bsky.social'><cork-icon icon="fab.bluesky"></cork-icon></a></li>
+              <li><a aria-label="Instagram" href='https://www.instagram.com/ucdavislibrary/'><cork-icon icon="fab.instagram"></cork-icon></a></li>
+              <li><a aria-label="YouTube" href='https://www.youtube.com/channel/UCRjjo_jpHml_Z3_5ctYq1lA'><cork-icon icon="fab.youtube"></cork-icon></a></li>
+              <li><a aria-label="LinkedIn" href='https://www.linkedin.com/showcase/uc-davis-library'><cork-icon icon="fab.linkedin"></cork-icon></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="uc-footer">
+          <p><a href="https://www.ucdavis.edu/">University of California, Davis</a>, One Shields Avenue, Davis, CA 95616 | 530-752-1011</p>
+          <ul class="uc-footer__list">
+            <li><a href="https://library.ucdavis.edu/directory/library-services/">Questions or comments?</a></li>
+            <li><a href="http://ucdavis.edu/help/privacy-accessibility.html">Privacy &amp; Accessibility</a></li>
+            <li><a href="https://diversity.ucdavis.edu/principles-community">Principles of Community</a></li>
+            <li><a href="https://www.universityofcalifornia.edu/">University of California</a></li>
+          </ul>
+          <ul class="uc-footer__list">
+            <li>Last site update: XYZ</li>
+            <li>Version: XYZ</li>
+            <li>Copyright © The Regents of the University of California, Davis campus. All rights reserved.</li>
+          </ul>
+        </div>
+    </footer>
   `;
 }

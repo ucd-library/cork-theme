@@ -34,6 +34,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-subnav` | `cork-nav-sub`. See [cork-nav-sub](#cork-nav-sub). |
 | (new) | `cork-nav-tabs`. See [cork-nav-tabs](#cork-nav-tabs). |
 | (new) | `cork-nav-footer`. See [cork-nav-footer](#cork-nav-footer). |
+| (new) | `cork-footer-collapse`. See [cork-footer-collapse](#cork-footer-collapse). |
 | `ucd-theme-pagination` | `cork-pager`. See [cork-pager](#cork-pager). |
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
@@ -177,8 +178,29 @@ New, with no old equivalent. It renders campus's footer navigation (the `nav-foo
 - Below 768px wide (the window's width, as campus does), a footer nav with a title collapses: the title becomes a button with `aria-expanded` that slides the links open and closed, and Escape closes it. `open` (reflected) is whether it's open, and `cork-nav-footer-toggle` fires when the user opens or closes it.
 - It doesn't collapse without a title, with a title that has campus's `visually-hidden` (or `u-hidden--visually`) class, or with `no-collapse`.
 - The nav is labelled with `nav-aria-label`, or the title's text, or 'Footer'.
+- The collapse is shared with `cork-footer-collapse`, which `cork-nav-footer` extends.
 
 See the [reference](../../reference/elements/cork-nav-footer.md) for every property.
+
+## cork-footer-collapse
+
+New, with no old equivalent. A cross between `cork-nav-footer` and `cork-collapse`: footer content that isn't a menu of links, such as contact details, with an optional title, that collapses on narrow screens exactly like `cork-nav-footer`. Its content is slotted, so anything goes.
+
+```html
+<footer class="footer">
+  <cork-footer-collapse>
+    <h2>Contact Us</h2>
+    <p>Shields Library<br>100 NW Quad<br>Davis, CA 95616</p>
+    <p><a href="/ask">Ask a Librarian</a></p>
+  </cork-footer-collapse>
+</footer>
+```
+
+- The title is an `h1`–`h6` or `[data-heading]`, as in `cork-collapse`. The rest is the content.
+- Below 768px, with a title, it collapses: the title becomes a button with `aria-expanded`, the content slides, and Escape closes it. It doesn't collapse without a title, with a visually hidden title, or with `no-collapse`. `open` (reflected) is whether it's open, and `cork-footer-collapse-toggle` fires when the user opens or closes it.
+- The content's text, link and heading colors come from campus's `.footer` wrapper, as for any footer content. For a collapse outside the footer, use `cork-collapse`.
+
+See the [reference](../../reference/elements/cork-footer-collapse.md) for every property.
 
 ## cork-pager
 

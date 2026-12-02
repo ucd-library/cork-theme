@@ -26,14 +26,6 @@ When collapsed, the title's contents are moved into a button, which shows and hi
 | --- | --- |
 | `cork-panel-mobile-collapse-toggle` | Fired when the title button opens or closes the panel. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed. |
 
-## Methods
-
-### static get observedAttributes
-
-Adds class to the observed attributes, so the panel classes can be restored if they're overwritten.
-
-**Returns:** `String[]`
-
 ## Examples
 
 **Import**
@@ -67,7 +59,7 @@ import CorkPanelMobileCollapse from '@ucd-lib/cork-theme/elements/cork-panel-mob
 </cork-panel-mobile-collapse>
 ```
 
-**From campus's markup: rename the div. Campus's classes can stay**
+**From campus's markup: rename the div. Panel modifier classes can stay**
 
 ```html
 <!-- Before -->

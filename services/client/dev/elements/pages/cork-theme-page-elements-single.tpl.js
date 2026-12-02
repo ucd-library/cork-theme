@@ -56,6 +56,7 @@ function renderDemo(){
       .markup=${demo.default}
       .hiddenKnobs=${demo.hiddenKnobs || []}
       background=${demo.background || ''}
+      output-class=${demo.outputClass || ''}
       .backgroundMenu=${!!demo.backgroundMenu}
       .categoryBrandMenu=${!!demo.categoryBrandMenu}>
     </cork-theme-element-demo>

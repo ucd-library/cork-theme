@@ -6,6 +6,7 @@ A footer menu: a flat list of links, with an optional title above it, for the pa
 
 On screens narrower than 768px, a footer nav with a title collapses: the title becomes a button that shows and hides the links.
 Escape closes it, from anywhere in the nav. A footer nav without a title, or with a visually hidden one, never collapses.
+The collapse is inherited from [`cork-footer-collapse`](../elements/cork-footer-collapse.md), which is the same footer collapse with any content in place of links.
 Only top-level items are shown: sub menus and fields are ignored.
 
 ## Properties
@@ -32,11 +33,11 @@ Only top-level items are shown: sub menus and fields are ignored.
 
 ## Methods
 
-### get menuEle
+### static get toggleEventName
 
-The shadow DOM list of links, which slides open and closed.
+Name of the event fired when the user opens or closes the nav.
 
-**Returns:** `HTMLElement\|null`
+**Returns:** `String`
 
 ## Examples
 
@@ -66,7 +67,7 @@ import CorkNavFooter from '@ucd-lib/cork-theme/elements/cork-nav-footer/cork-nav
 
 ```html
 <cork-nav-footer>
-  <div data-heading='h2'>Using the Library></div>
+  <div data-heading='h2'>Using the Library</div>
   <ul>
     <li><a href="/hours">Hours</a></li>
     <li><a href="/borrow">Borrowing</a></li>

@@ -11,11 +11,11 @@ export default [
     name: 'fontawesome-7.0-brands',
     aliases: ['fab'],
     preload: [
-      'css'
+      'css', 'facebook', 'instagram', 'bluesky', 'youtube', 'linkedin'
     ]
   },
   { 
     name: 'ucdlib-core', 
-    preload: ['ucdlib-logo']
+    preload: ['ucdlib-logo', 'ucdlib-signature']
   } 
 ];

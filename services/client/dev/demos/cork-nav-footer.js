@@ -1,7 +1,7 @@
 import '@ucd-lib/cork-theme/elements/cork-nav-footer';
 
-// Shown on the footer's blue, where it normally sits
-export const background = 'var(--ucd-blue)';
+// Shown in campus's footer, where it normally sits
+export const outputClass = 'footer';
 
 // Starting markup for the cork-nav-footer demo. It collapses below 768px wide
 export default `

@@ -1,0 +1,49 @@
+// Campus's social follow icon styles (sass/4_component/_social-follow.scss), for cork-icon in place of Font Awesome's
+// .fab span, e.g. <a href="…"><cork-icon icon="fab.facebook"></cork-icon></a>.
+// Campus colors and sizes the .fab span's ::before glyph; cork-icon draws an SVG in its color (currentColor),
+// sized with --cork-icon-size, so color and --cork-icon-size take the place of the ::before rules.
+// The hover rotate is --cork-icon-rotate, which cork-icon applies without a transition.
+
+@use "../../sass/0_tools" as *;
+
+$social-follow-icon-width: 2.75rem;
+
+.social-follow {
+  a {
+    &:hover cork-icon,
+    &:focus-visible cork-icon {
+      background-color: $brand--primary-80;
+      color: $white;
+
+      .footer & {
+        --cork-icon-rotate: 10deg;
+        background-color: $white;
+        color: $brand--primary-80;
+      }
+
+      .layout-section--wonder-blue & {
+        background-color: $brand--primary-90;
+      }
+    }
+  }
+
+  cork-icon {
+    @include circle($social-follow-icon-width, $color: var(--forced-contrast, #{$ucd-blue}));
+    --cork-icon-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forced-scheme-contrast, #{$white});
+    transition: all, .2s ease-in-out;
+  }
+
+  // Inside the site footer
+  :where(.footer) & {
+    cork-icon {
+      @include circle(2.25em, #93bfe1);
+      --cork-icon-size: 1.25em;
+      color: $brand--chrome;
+      font-size: .85rem;
+    }
+  }
+}

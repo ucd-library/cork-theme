@@ -3,12 +3,14 @@
  * Each module's default export is the demo's starting markup. It can also export hiddenKnobs, an array of property names
  * to leave out of the demo's knobs, background, a CSS background for the demo area, e.g. 'var(--ucd-blue)',
  * backgroundMenu, true to show a menu of campus section backgrounds above the demo, for elements that adapt to them,
- * and categoryBrandMenu, true to show a menu of campus category brand classes to put on the element, for elements that support them. Each module imports its element, and any elements its markup uses, so they're defined before the demo renders.
+ * categoryBrandMenu, true to show a menu of campus category brand classes to put on the element, for elements that support them,
+ * and outputClass, classes for the demo area around the element, for elements that rely on a campus wrapper's styles, e.g. 'footer'. Each module imports its element, and any elements its markup uses, so they're defined before the demo renders.
  */
 import * as corkAccordion from './cork-accordion.js';
 import * as corkBrandTextbox from './cork-brand-textbox.js';
 import * as corkBrandingBar from './cork-branding-bar.js';
 import * as corkCollapse from './cork-collapse.js';
+import * as corkFooterCollapse from './cork-footer-collapse.js';
 import * as corkFlipFact from './cork-flip-fact.js';
 import * as corkHeader from './cork-header.js';
 import * as corkMarkdown from './cork-markdown.js';
@@ -31,6 +33,7 @@ export default {
   'cork-brand-textbox': corkBrandTextbox,
   'cork-branding-bar': corkBrandingBar,
   'cork-collapse': corkCollapse,
+  'cork-footer-collapse': corkFooterCollapse,
   'cork-flip-fact': corkFlipFact,
   'cork-header': corkHeader,
   'cork-markdown': corkMarkdown,
