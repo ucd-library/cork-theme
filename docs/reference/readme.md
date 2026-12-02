@@ -14,6 +14,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-flip-fact](elements/cork-flip-fact.md): A square card with a stat and icon on the front, that flips to show more about it on the back.
 - [cork-footer-collapse](elements/cork-footer-collapse.md): Content for the page footer, with an optional title above it, that collapses on narrow screens like [`cork-nav-footer`](elements/cork-nav-footer.md).
 - [cork-header](elements/cork-header.md): The primary site header component that accepts various slotted header components and controls their visibility in the nav tray.
+- [cork-image-gallery](elements/cork-image-gallery.md): A grid of image thumbnails that open full size in a lightbox (PhotoSwipe), with zoom, swipe and captions.
 - [cork-markdown](elements/cork-markdown.md): Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.
 - [cork-nav-footer](elements/cork-nav-footer.md): A footer menu: a flat list of links, with an optional title above it, for the page footer's blue background.
 - [cork-nav-lite](elements/cork-nav-lite.md): A single-level main menu, shown inline in the cork-header bar.

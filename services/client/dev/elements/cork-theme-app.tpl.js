@@ -72,6 +72,13 @@ function renderHeader(){
               </ul>
             </li>
             <li>
+              Media
+              <span data-nav='description'>Components for showing images and media.</span>
+              <ul>
+                <li><a href='/elements/cork-image-gallery'>Image Gallery</a></li>
+              </ul>
+            </li>
+            <li>
               Other Components
               <ul>
                 <li><a href='/elements/cork-flip-fact'>Flip Fact</a></li>

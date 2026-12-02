@@ -39,6 +39,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
+| `ucd-theme-image-gallery` | `cork-image-gallery`. See [cork-image-gallery](#cork-image-gallery). |
 | (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | (new) | `cork-panel-mobile-collapse`. See [cork-panel-mobile-collapse](#cork-panel-mobile-collapse). |
@@ -624,3 +625,44 @@ New, with no old equivalent. It renders campus's percentage counter (the `percen
 - Add a category brand class to change its color.
 
 See the [reference](../../reference/elements/cork-percentage-counter.md) for every property.
+
+## cork-image-gallery
+
+Replaces `ucd-theme-image-gallery`. It uses campus's current lightbox, PhotoSwipe 5 (the old element used PhotoSwipe 4), and campus's item markup.
+
+### Steps
+
+1. Change the import to `@ucd-lib/cork-theme/elements/cork-image-gallery`.
+2. Wrap each image in a link to its full size image, with the full size image's dimensions, and move a caption to the link's `title`:
+
+   ```html
+   <!-- Before -->
+   <ucd-theme-image-gallery modifier="poster">
+     <img src="thumb.jpg" alt="Reading room" width="352" height="198"
+       big-src="full.jpg" big-width="2000" big-height="1125" title="The reading room">
+   </ucd-theme-image-gallery>
+
+   <!-- After -->
+   <cork-image-gallery poster>
+     <h2>Shields Library</h2>
+     <a href="full.jpg" data-pswp-width="2000" data-pswp-height="1125" title="The reading room">
+       <img src="thumb.jpg" alt="Reading room">
+     </a>
+   </cork-image-gallery>
+   ```
+
+   A plain `img` still works, and opens its own `src`.
+3. Replace `openLightBox(index)` with `open(index)`, and the `open-lightbox` event with `cork-image-gallery-open`.
+
+### Changes
+
+| Old | New |
+| --- | --- |
+| `modifier="poster"` | `poster`. Campus has no other gallery modifier. |
+| `big-src`, `big-width`, `big-height` on the `img` | A wrapping link: `href`, `data-pswp-width`, `data-pswp-height`. The links open the full size images without JavaScript, too. |
+| `width` and `height` required | The full size dimensions are optional: without them, the image is measured when its slide opens. Include them for the smoothest open. |
+| No title | A heading child: shown below a poster, and the gallery's name for screen readers. Without a poster, the title isn't shown, so use `group-label` instead to name the gallery for screen readers. |
+| `openLightBox(index, dispatchEvent)`, `open-lightbox` | `open(index)` and `close()`; `cork-image-gallery-open` (`detail.index`) and `cork-image-gallery-close` always fire. |
+| PhotoSwipe's CSS in the element | PhotoSwipe now puts its lightbox in `document.body`. The element adds PhotoSwipe's CSS to the document itself, so apps don't load it. |
+
+See the [reference](../../reference/elements/cork-image-gallery.md) for every property.

@@ -1,0 +1,59 @@
+//------------------------------------
+//  Image Gallery
+//------------------------------------
+
+@use "../sass/0_tools" as *;
+
+// Campus's gallery link styles (sass/4_component/_gallery.scss), for cork-image-gallery's links, which are slotted,
+// so the element's shadow DOM .gallery a rules can't reach them: block display, and the expand icon that shows the image opens larger.
+
+// Campus positions the icon against .gallery__item, which grid rows stretch to their tallest image, so on a
+// shorter image the icon sits below it, in the empty space. Here it's positioned against the link, which is the image's size.
+cork-image-gallery > a {
+  position: relative;
+  display: block;
+
+  img {
+    display: block;
+  }
+
+  &:after {
+    position: absolute;
+    right: $spacer--small;
+    bottom: $spacer--small;
+    display: block;
+    width: 32px;
+    height: 32px;
+    background: url("../images/expand.svg");
+    content: "";
+    opacity: .6;
+    transition: all .3s ease-in-out;
+  }
+
+  &:hover:after {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+// Campus's full width poster image
+cork-image-gallery[poster] > a img {
+  width: 100%;
+}
+
+// Lays out cork-image-gallery's images in campus's grid until the element is registered, with the title hidden, as campus does,
+// so the page doesn't flash a column of full size images.
+
+cork-image-gallery:not(:defined) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (min-width: $media-small) {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  }
+
+  > :is(h1, h2, h3, h4, h5, h6, [data-heading]) {
+    display: none;
+  }
+}

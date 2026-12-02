@@ -1,0 +1,10 @@
+//------------------------------------
+//  PhotoSwipe
+//------------------------------------
+
+// PhotoSwipe v5's styles, and its dynamic caption plugin's, as campus's sass/vendor.scss loads them.
+// Not part of style-ucdlib.css: cork-image-gallery adopts its css.js module into the document the first time a gallery connects,
+// since PhotoSwipe puts its lightbox in document.body. Only pages with a gallery load it.
+
+@use "photoswipe/dist/photoswipe.css";
+@use "photoswipe-dynamic-caption-plugin/photoswipe-dynamic-caption-plugin.css";

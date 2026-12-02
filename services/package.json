@@ -55,6 +55,8 @@
     "lit": "^3.3.3",
     "marked": "^18.2.0",
     "marked-gfm-heading-id": "^4.1.4",
+    "photoswipe": "^5.4.4",
+    "photoswipe-dynamic-caption-plugin": "^1.2.7",
     "slide-element": "^2.3.1"
   },
   "allowScripts": {

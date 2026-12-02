@@ -13,6 +13,7 @@ import * as corkCollapse from './cork-collapse.js';
 import * as corkFooterCollapse from './cork-footer-collapse.js';
 import * as corkFlipFact from './cork-flip-fact.js';
 import * as corkHeader from './cork-header.js';
+import * as corkImageGallery from './cork-image-gallery.js';
 import * as corkMarkdown from './cork-markdown.js';
 import * as corkNavFooter from './cork-nav-footer.js';
 import * as corkNavLite from './cork-nav-lite.js';
@@ -37,6 +38,7 @@ export default {
   'cork-footer-collapse': corkFooterCollapse,
   'cork-flip-fact': corkFlipFact,
   'cork-header': corkHeader,
+  'cork-image-gallery': corkImageGallery,
   'cork-markdown': corkMarkdown,
   'cork-nav-footer': corkNavFooter,
   'cork-nav-lite': corkNavLite,

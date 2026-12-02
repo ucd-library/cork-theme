@@ -31,4 +31,5 @@ Update the import or copy path of each stylesheet the app uses:
 - `style-ucdlib.css` has rules for `cork-flip-fact`: links in the back's content take the back's text color (otherwise they're the same blue as the back), and the card keeps its square, with its content hidden, until the element is registered.
 - `style-ucdlib.css` has rules for `cork-nav-footer`: campus's border between collapsed footer navs (also between `cork-footer-collapse` elements, in any mix), which can't reach from one element's shadow DOM to the next, and white, unbulleted links until the element is registered.
 - `style-ucdlib.css` has rules for `cork-panel-mobile-collapse`: the toggle button it puts in the title on narrow screens fills campus's title bar, with campus's hover color and a focus outline.
+- `style-ucdlib.css` has rules for `cork-image-gallery`: campus's gallery link and expand icon styles for its slotted links, the poster image width, and campus's grid until the element is registered. PhotoSwipe's own styles aren't in it: the element adds them to the document.
 - Campus's redesign also renamed and removed some CSS classes. Those changes will be documented separately.
