@@ -22,6 +22,7 @@ import * as corkPager from './cork-pager.js';
 import * as corkNavSubPopover from './cork-nav-sub-popover.js';
 import * as corkPages from './cork-pages.js';
 import * as corkPanelMobileCollapse from './cork-panel-mobile-collapse.js';
+import * as corkPercentageCounter from './cork-percentage-counter.js';
 import * as corkPrimaryNav from './cork-primary-nav.js';
 import * as corkQuickLinks from './cork-quick-links.js';
 import * as corkSearchCommon from './cork-search-common.js';
@@ -45,6 +46,7 @@ export default {
   'cork-nav-sub-popover': corkNavSubPopover,
   'cork-pages': corkPages,
   'cork-panel-mobile-collapse': corkPanelMobileCollapse,
+  'cork-percentage-counter': corkPercentageCounter,
   'cork-primary-nav': corkPrimaryNav,
   'cork-quick-links': corkQuickLinks,
   'cork-search-common': corkSearchCommon,

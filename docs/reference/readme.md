@@ -23,6 +23,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-pager](elements/cork-pager.md): A pager for navigating through pages of results.
 - [cork-pages](elements/cork-pages.md): Shows one of its children at a time, and hides the rest.
 - [cork-panel-mobile-collapse](elements/cork-panel-mobile-collapse.md): A campus panel whose content collapses behind its title on screens narrower than 992px.
+- [cork-percentage-counter](elements/cork-percentage-counter.md): A percentage shown as a ring that fills to it, with a title below.
 - [cork-primary-nav](elements/cork-primary-nav.md): The site's main menu.
 - [cork-quick-links](elements/cork-quick-links.md): A quick links menu component: a short list of links/buttons outside of the main navigation.
 - [cork-search-common](elements/cork-search-common.md): A list of common searches, shown below the search form in the cork-header's search tray.
@@ -35,6 +36,7 @@ or `docs jsdoc <name>` for one page.
 - [controllers](utils/controllers/readme.md)
   - [AppStateController](utils/controllers/AppStateController.md): Lit controller that calls back on @ucd-lib/cork-app-state's app-state-update event, if it exists.
   - [HeadingController](utils/controllers/HeadingController.md): Lit controller that parses a heading in the host's light DOM, for the host element to render in its shadow DOM.
+  - [IntersectionObserverController](utils/controllers/IntersectionObserverController.md): Lit controller that watches when an element scrolls into or out of view (or of opts.observerOptions.root), with an IntersectionObserver.
   - [MediaQueryController](utils/controllers/MediaQueryController.md): Lit controller that tracks whether a CSS media query matches, e.g.
   - [MutationObserverController](utils/controllers/MutationObserverController.md): Lit controller that attaches a MutationObserver to an element
   - [NavController](utils/controllers/NavController.md): Lit controller that parses menu markup in the host's light DOM into navItems, for the host element to render in its shadow DOM.

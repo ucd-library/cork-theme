@@ -43,6 +43,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | (new) | `cork-panel-mobile-collapse`. See [cork-panel-mobile-collapse](#cork-panel-mobile-collapse). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
+| (new) | `cork-percentage-counter`. See [cork-percentage-counter](#cork-percentage-counter). |
 
 ## cork-nav-sub
 
@@ -607,3 +608,19 @@ See the [reference](../../reference/elements/cork-panel-mobile-collapse.md) for 
 | marked, DOMPurify | marked 18 (was 16) and DOMPurify 3 (was 2), plus marked-gfm-heading-id. |
 
 See the [reference](../../reference/elements/cork-markdown.md) for every property.
+
+## cork-percentage-counter
+
+New, with no old equivalent. It renders campus's percentage counter (the `percentage-counter` component): a ring that fills to a percentage, with a title below.
+
+```html
+<cork-percentage-counter percent="87">Of undergraduates use the library each quarter</cork-percentage-counter>
+```
+
+- The ring and number count up from 0 when the ring is 75% in view, and from the old value to the new one when `percent` changes. Campus's arc and number took different times; here they finish together.
+- Users who prefer reduced motion, and `no-animation`, get the final value straight away.
+- `reset()` sets it back to 0 and counts up again, when it's in view. `reset({ animate: false })` keeps it at 0. With `reset-on-app-state-update`, in an SPA using cork-app-state, it resets when the app state's location changes.
+- Screen readers hear the percent once, with the title, e.g. "87% Of undergraduates use the library each quarter".
+- Add a category brand class to change its color.
+
+See the [reference](../../reference/elements/cork-percentage-counter.md) for every property.

@@ -163,6 +163,31 @@ const isMobile = !this.ctl.narrowUp.matches;
 - `onChange` is called with the new value when it changes: `new MediaQueryController(this, query, { onChange: matches => ... })`.
 - Media queries describe the window, not an element. For an element's own width, use `@container` queries in its styles.
 
+## IntersectionObserverController
+
+Calls back when an element scrolls into or out of view, with an `IntersectionObserver`. It now takes an opts object, and can observe an element in the host's shadow DOM without reaching into `observer`:
+
+```js
+// Before
+this.intersectionObserver = new IntersectionObserverController(this, {}, '_onBrandingBarIntersection', false);
+// and in firstUpdated
+this.intersectionObserver.observer.observe(this.renderRoot.querySelector('.above-nav'));
+
+// After
+this.ctl = {
+  intersection: new IntersectionObserverController(this, {
+    callback: '_onBrandingBarIntersection',
+    target: () => this.renderRoot.querySelector('.above-nav')
+  })
+};
+```
+
+- The file is `IntersectionObserverController.js`, and the class is its default export. Import it from `utils/controllers`.
+- `callback` is a host method name (default `'_onIntersection'`) or a function, called with the entries and the observer.
+- `observerOptions` is passed to `IntersectionObserver`, e.g. `{ threshold: .75 }`. It replaces the old second argument.
+- `target` is the element to observe, or a function returning it, called after the host's first update. It replaces `observeSelf: false`. The default is still the host.
+- New: `once` stops observing after the first intersection, and `observe()` starts again, e.g. to replay an animation. `disconnect()` stops.
+
 ## PageWidthController
 
 Sets `--page-width` (the page width minus any scrollbar), which the theme's `--full-width` and layout classes such as `l-full-width` are derived from.
@@ -198,6 +223,5 @@ new AppStateController(this, { callback: this._onAppStateUpdate, shouldInit: () 
 ## Not yet moved
 
 - `BreakPointsController`
-- `IntersectionObserverController`
 - `SilsPrimoController`
 - `WaitController`

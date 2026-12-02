@@ -12,6 +12,7 @@
 
 import AppStateController from './AppStateController.js';
 import HeadingController from './HeadingController.js';
+import IntersectionObserverController from './IntersectionObserverController.js';
 import MediaQueryController from './MediaQueryController.js';
 import MutationObserverController from './MutationObserverController.js'
 import NavController from './NavController.js';
@@ -22,6 +23,7 @@ import ScriptPropsController from './ScriptPropsController.js';
 export {
   AppStateController,
   HeadingController,
+  IntersectionObserverController,
   MediaQueryController,
   MutationObserverController,
   NavController,
