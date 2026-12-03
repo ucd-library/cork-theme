@@ -85,6 +85,7 @@ function renderHeader(){
                 <li><a href='/elements/cork-flip-fact'>Flip Fact</a></li>
                 <li><a href='/elements/cork-markdown'>Markdown Renderer</a></li>
                 <li><a href='/elements/cork-percentage-counter'>Percentage Counter</a></li>
+                <li><a href='/elements/cork-select'>Select</a></li>
               </ul>
             </li>
           </ul>

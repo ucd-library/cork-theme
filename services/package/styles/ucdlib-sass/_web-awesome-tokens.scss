@@ -1,0 +1,134 @@
+//------------------------------------
+//  Web Awesome Tokens
+//------------------------------------
+
+// The Web Awesome theme tokens used by the Web Awesome components our elements render (cork-slideshow's carousel,
+// cork-select's select, option, popup, tag and divider), mapped to UC Davis brand variables, rather than loading Web Awesome's own theme,
+// which has its own colors. Web Awesome's component styles use them without fallbacks, so each must be defined here.
+// Not part of style-ucdlib.css: the elements import its css.js module into their shadow DOM, so the selector is :host.
+//
+// Keep the list current when an element starts using another Web Awesome component, or Web Awesome is upgraded.
+// ./devops/cmds/run-package-tool.sh styles web-awesome-tokens checks it: it finds the Web Awesome components our elements import,
+// and lists the tokens they need that are missing here, and any here that nothing uses (--list prints every needed token).
+
+:host {
+  // Spacing, sizes and shapes (Web Awesome's defaults)
+  --wa-space-3xs: .125rem;
+  --wa-space-2xs: .25rem;
+  --wa-space-xs: .5rem;
+  --wa-space-s: .75rem;
+  --wa-space-m: 1rem;
+  --wa-font-size-xs: .75rem;
+  --wa-font-size-s: .875rem;
+  --wa-font-size-m: 1rem;
+  --wa-font-size-l: 1.25rem;
+  --wa-font-size-xl: 1.5625rem;
+  --wa-font-size-smaller: .875em;
+  --wa-font-weight-semibold: 600;
+  --wa-font-weight-action: 600;
+  --wa-line-height-condensed: 1.2;
+  --wa-border-style: solid;
+  --wa-border-width-s: 1px;
+  --wa-border-radius-s: 0;
+  --wa-border-radius-m: 0;
+  --wa-border-radius-pill: 9999px;
+  --wa-border-radius-circle: 50%;
+  --wa-tooltip-arrow-size: .375rem;
+  --wa-button-transform-hover: none;
+  --wa-button-transform-active: scale(.9875);
+  --wa-transition-easing: ease;
+  --wa-transition-fast: 75ms;
+  --wa-transition-normal: 150ms;
+  --wa-transition-slow: 300ms;
+  --wa-shadow-m: 0 .25rem .5rem color-mix(in srgb, var(--black) 15%, transparent);
+
+  // Focus: campus's gold
+  --wa-color-focus: var(--ucd-gold);
+  --wa-focus-ring-style: solid;
+  --wa-focus-ring-width: .1875rem;
+  --wa-focus-ring: var(--wa-focus-ring-style) var(--wa-focus-ring-width) var(--wa-color-focus);
+  --wa-focus-ring-offset: .0625rem;
+
+  // Text and surfaces
+  --wa-color-text-normal: var(--ucd-blue);
+  --wa-color-text-quiet: var(--black-70);
+  --wa-color-surface-default: var(--white);
+  --wa-color-surface-raised: var(--white);
+  --wa-color-surface-border: var(--black-20);
+  --wa-color-mix-hover: var(--black) 10%;
+  --wa-color-mix-active: var(--white) 10%;
+
+  // Form controls: campus's inputs (sass/1_base_html/_forms-mixin.scss)
+  --wa-form-control-height: 2.5rem;
+  --wa-form-control-padding-inline: .75rem;
+  --wa-form-control-background-color: var(--white);
+  --wa-form-control-border-color: var(--black-40);
+  --wa-form-control-border-style: solid;
+  --wa-form-control-border-width: 1px;
+  --wa-form-control-border-radius: 0;
+  --wa-form-control-activated-color: var(--brand-primary-80);
+  --wa-form-control-value-color: var(--brand-primary-80);
+  --wa-form-control-value-font-weight: 400;
+  --wa-form-control-value-line-height: 1.2;
+  --wa-form-control-placeholder-color: var(--black-40);
+  --wa-form-control-label-color: var(--ucd-blue);
+  --wa-form-control-label-font-weight: 700;
+  --wa-form-control-label-line-height: 1.2;
+  --wa-form-control-hint-color: var(--black-70);
+  --wa-form-control-hint-font-weight: 400;
+  --wa-form-control-hint-line-height: 1.6;
+  --wa-form-control-required-content: "*";
+  --wa-form-control-required-content-color: var(--brand-danger);
+  --wa-form-control-required-content-offset: .1em;
+
+  // Variant colors: loud is the solid color, normal a light tint, quiet a lighter one; on-* is the text on each, border-* the border
+  --wa-color-brand-fill-loud: var(--brand-primary-80);
+  --wa-color-brand-fill-normal: var(--brand-primary-30);
+  --wa-color-brand-fill-quiet: var(--brand-primary-20);
+  --wa-color-brand-on-loud: var(--white);
+  --wa-color-brand-on-normal: var(--ucd-blue);
+  --wa-color-brand-on-quiet: var(--brand-primary-80);
+  --wa-color-brand-border-loud: var(--brand-primary-80);
+  --wa-color-brand-border-normal: var(--brand-primary-50);
+  --wa-color-brand-border-quiet: var(--brand-primary-30);
+
+  --wa-color-neutral-fill-loud: var(--black-70);
+  --wa-color-neutral-fill-normal: var(--black-20);
+  --wa-color-neutral-fill-quiet: var(--black-10);
+  --wa-color-neutral-on-loud: var(--white);
+  --wa-color-neutral-on-normal: var(--ucd-blue);
+  --wa-color-neutral-on-quiet: var(--ucd-blue);
+  --wa-color-neutral-border-loud: var(--black-70);
+  --wa-color-neutral-border-normal: var(--black-40);
+  --wa-color-neutral-border-quiet: var(--black-20);
+
+  --wa-color-success-fill-loud: var(--brand-success);
+  --wa-color-success-fill-normal: color-mix(in srgb, var(--brand-success) 25%, var(--white));
+  --wa-color-success-fill-quiet: color-mix(in srgb, var(--brand-success) 10%, var(--white));
+  --wa-color-success-on-loud: var(--white);
+  --wa-color-success-on-normal: var(--ucd-blue);
+  --wa-color-success-on-quiet: var(--ucd-blue);
+  --wa-color-success-border-loud: var(--brand-success);
+  --wa-color-success-border-normal: color-mix(in srgb, var(--brand-success) 50%, var(--white));
+  --wa-color-success-border-quiet: color-mix(in srgb, var(--brand-success) 25%, var(--white));
+
+  --wa-color-warning-fill-loud: var(--brand-warning);
+  --wa-color-warning-fill-normal: color-mix(in srgb, var(--brand-warning) 25%, var(--white));
+  --wa-color-warning-fill-quiet: color-mix(in srgb, var(--brand-warning) 10%, var(--white));
+  --wa-color-warning-on-loud: var(--ucd-blue);
+  --wa-color-warning-on-normal: var(--ucd-blue);
+  --wa-color-warning-on-quiet: var(--ucd-blue);
+  --wa-color-warning-border-loud: var(--brand-warning);
+  --wa-color-warning-border-normal: color-mix(in srgb, var(--brand-warning) 50%, var(--white));
+  --wa-color-warning-border-quiet: color-mix(in srgb, var(--brand-warning) 25%, var(--white));
+
+  --wa-color-danger-fill-loud: var(--brand-danger);
+  --wa-color-danger-fill-normal: color-mix(in srgb, var(--brand-danger) 25%, var(--white));
+  --wa-color-danger-fill-quiet: color-mix(in srgb, var(--brand-danger) 10%, var(--white));
+  --wa-color-danger-on-loud: var(--white);
+  --wa-color-danger-on-normal: var(--ucd-blue);
+  --wa-color-danger-on-quiet: var(--ucd-blue);
+  --wa-color-danger-border-loud: var(--brand-danger);
+  --wa-color-danger-border-normal: color-mix(in srgb, var(--brand-danger) 50%, var(--white));
+  --wa-color-danger-border-quiet: color-mix(in srgb, var(--brand-danger) 25%, var(--white));
+}

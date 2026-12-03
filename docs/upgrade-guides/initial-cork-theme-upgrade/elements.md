@@ -40,6 +40,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
 | `ucd-theme-image-gallery` | `cork-image-gallery`. See [cork-image-gallery](#cork-image-gallery). |
+| `ucd-theme-slim-select` | `cork-select`. See [cork-select](#cork-select). |
 | (new element; replaces the `.slideshow` class with hand-rolled JS) | `cork-slideshow`. See [cork-slideshow](#cork-slideshow). |
 | (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
@@ -702,3 +703,134 @@ New. It doesn't replace an old `ucd-theme-*` element: it replaces campus's `.sli
 - Web Awesome registers `wa-carousel` when it's imported. An app that also loads its own copy of Web Awesome's carousel will get a registration error.
 
 See the [reference](../../reference/elements/cork-slideshow.md) for every property.
+
+## cork-select
+
+Replaces `ucd-theme-slim-select`. It's built on Web Awesome's select (`wa-select`), which campus now uses, instead of the slim-select library. The markup is the same: a native `<select>` inside the element.
+
+### Steps
+
+1. Install Web Awesome in the app. `cork-select` is built on its select, which `@ucd-lib/cork-theme` lists as an optional peer dependency:
+
+   ```
+   npm install @awesome.me/webawesome
+   ```
+
+2. Change the import to `@ucd-lib/cork-theme/elements/cork-select`, and the tag to `cork-select`. Keep the `<select>` inside it, and its `<label for>` outside it:
+
+   ```html
+   <!-- Before -->
+   <div class="field-container">
+     <label for="format">Format</label>
+     <ucd-theme-slim-select listbox-aria-label="Formats">
+       <select id="format" name="format" multiple>…</select>
+     </ucd-theme-slim-select>
+   </div>
+
+   <!-- After -->
+   <div class="field-container">
+     <label for="format">Format</label>
+     <cork-select>
+       <select id="format" name="format" multiple>…</select>
+     </cork-select>
+   </div>
+   ```
+
+   For a select without a visible label, use a visually hidden one, with text that includes the placeholder's words:
+
+   ```html
+   <div class="field-container">
+     <label for="library" class="visually-hidden">Choose a library</label>
+     <cork-select>
+       <select id="library" name="library">
+         <option value="">Choose a library</option>
+         <option value="shields">Shields Library</option>
+       </select>
+     </cork-select>
+   </div>
+   ```
+
+3. Remove `listbox-aria-label`. The menu is named by the select's label (or the select's `aria-label`).
+4. Replace `change` listeners with `cork-select-change`, and update how they read the event: see below.
+
+### The change event
+
+The old element fired `change`, with `detail` set to slim-select's own data for the selected option. That was an object for a single select, and an array of objects for a multiple select. `cork-select` fires `cork-select-change`, with the same shape either way:
+
+```js
+e.detail = {
+  value: 'journal',          // the selected option's value: '' if none. With multiple, an array of values: ['book', 'journal'], or []
+  selectedOptions: [         // always an array, empty if nothing is selected
+    { value: 'journal', text: 'Journal', data: { code: 'J' } }
+  ]
+}
+```
+
+| | `ucd-theme-slim-select` | `cork-select` |
+| --- | --- | --- |
+| Event name | `change` | `cork-select-change` |
+| Bubbles, composed | No | Yes |
+| Single select, `detail` | One option object | `{ value: 'journal', selectedOptions: [option] }` |
+| Multiple select, `detail` | Array of option objects | `{ value: ['book', 'journal'], selectedOptions: [option, option] }` |
+| Nothing selected, single | `{ text: '', placeholder: 'Select Value' }` | `{ value: '', selectedOptions: [] }` |
+| Nothing selected, multiple | `[]` | `{ value: [], selectedOptions: [] }` |
+
+Each old option object had these fields. Here's where each one went:
+
+| Old field | New | Notes |
+| --- | --- | --- |
+| `value` | `selectedOptions[i].value`, or `detail.value` | `detail.value` is the value (single) or array of values (multiple). |
+| `text` | `selectedOptions[i].text` | The option's text, trimmed. |
+| `data` | `selectedOptions[i].data` | The option's `data-` attributes, as before (a copy of its `dataset`). |
+| `id` | Removed | A random number slim-select assigned. Use `value`, or a `data-` attribute. |
+| `innerHTML` | Removed | Options are text. Use `text`. |
+| `selected` | Removed | Every option in `selectedOptions` is selected. |
+| `disabled` | Removed | A disabled option can't be selected. |
+| `placeholder` | Removed | An empty selection is `value: ''` and `selectedOptions: []`. |
+| `class`, `style` | Removed | Not passed through. Read them from the `<option>` itself if needed: it's still in the page. |
+| `mandatory` | Removed | slim-select's `data-mandatory` option. Not supported. |
+
+Common changes:
+
+```js
+// Before: single select
+el.addEventListener('change', e => {
+  const value = e.detail.value;
+  const label = e.detail.text;
+  const code = e.detail.data.code;
+});
+
+// After
+el.addEventListener('cork-select-change', e => {
+  const value = e.detail.value;
+  const label = e.detail.selectedOptions[0]?.text;
+  const code = e.detail.selectedOptions[0]?.data.code;
+});
+
+// Before: multiple select
+el.addEventListener('change', e => {
+  const values = e.detail.map(o => o.value);
+  const labels = e.detail.map(o => o.text);
+});
+
+// After
+el.addEventListener('cork-select-change', e => {
+  const values = e.detail.value;
+  const labels = e.detail.selectedOptions.map(o => o.text);
+});
+```
+
+The `<select>` itself now also fires native `change` and `input` events when the user changes it. A listener on the `<select>` (rather than the element) gets a plain event, without `detail`, and reads `select.value` or `select.selectedOptions` as usual.
+
+### Other changes
+
+- **No search box.** slim-select showed one. Web Awesome's select doesn't filter options. Typing still jumps to a matching option.
+- **The form submits the chosen value.** The old element ran slim-select on a copy of the `<select>`, so the `<select>` in the form never changed. Now the user's choice is set on the `<select>`'s options, so forms, `FormData` and `select.value` see it. Only the options' `selected` property is set, never their markup, so templates (e.g. Lit's) that render the `<select>` aren't disturbed.
+- **Setting the selection from code:** change the `<select>`'s options and fire `change` on it, or reset its form, and the element follows. To set it without an event (e.g. a Lit property binding), set the element's `value` instead: `<cork-select .value=${format}>`.
+- **Option groups** (`optgroup`) are shown as headings, with dividers between groups, as in campus's markup.
+- **Empty option:** in a single select, an option with an empty value (`<option value="">Choose…</option>`) is the empty choice. It isn't listed, and its text is the placeholder, unless the element has a `placeholder` attribute.
+- **New attributes:** `placeholder`, `with-clear` (a button that clears the selection) and `max-options-visible` (how many tags a multiple select shows before "+n"). `multiple`, `disabled` and `required` are read from the `<select>`.
+- **Required:** with `required` on the `<select>`, submitting the form with nothing chosen shows the browser's message on the element.
+- Web Awesome registers `wa-select` when it's imported. An app that also loads its own copy of Web Awesome's select will get a registration error.
+
+See the [reference](../../reference/elements/cork-select.md) for every property.

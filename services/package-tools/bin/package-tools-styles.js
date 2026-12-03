@@ -34,6 +34,12 @@ program
   .action(styles.breakpoints.bind(styles));
 
 program
+  .command('web-awesome-tokens')
+  .description('Check ucdlib-sass/_web-awesome-tokens.scss against the Web Awesome tokens our elements need. Not part of run-all')
+  .option('--list', 'Also print every needed token')
+  .action(opts => styles.webAwesomeTokens(opts));
+
+program
   .command('lit')
   .description('Build a Lit css.js module in styles/js/ for each Sass partial')
   .action(styles.lit.bind(styles));

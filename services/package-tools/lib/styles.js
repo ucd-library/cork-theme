@@ -10,6 +10,11 @@ import * as hb from 'harfbuzzjs';
 const STYLES_DIR = fileURLToPath(new URL('../../package/styles/', import.meta.url));
 const NODE_MODULES_DIR = fileURLToPath(new URL('../../node_modules/', import.meta.url));
 const FONT_AWESOME_DIR = path.join(NODE_MODULES_DIR, '@fortawesome/fontawesome-free');
+const ELEMENTS_DIR = fileURLToPath(new URL('../../package/elements/', import.meta.url));
+
+// Web Awesome: our elements import its components from here, and _web-awesome-tokens.scss defines the theme tokens they use
+const WEB_AWESOME_PACKAGE = '@awesome.me/webawesome';
+const WEB_AWESOME_TOKENS_SOURCE = 'ucdlib-sass/_web-awesome-tokens.scss';
 
 // How apps import files in the styles dir, via the package's "./*" export
 const STYLES_IMPORT_PATH = '@ucd-lib/cork-theme/styles';
@@ -317,6 +322,62 @@ ${fontFaces.join('\n')}
     const js = [toJs('breakpoints', Object.fromEntries(sorted)), toJs('mediaQueries', mediaQueries)].join('\n\n');
 
     await this._write('breakpoints.js', js, { command: 'breakpoints', source: `${source} (sass/_variables.scss)` });
+  }
+
+  /**
+   * @description Checks ucdlib-sass/_web-awesome-tokens.scss against the Web Awesome theme tokens our elements need. Not part of run-all:
+   * run it when an element starts using another Web Awesome component, or Web Awesome is upgraded.
+   * Finds the Web Awesome modules our elements import, follows their imports through the installed package, and collects the --wa-* tokens
+   * their styles use but don't define themselves. Prints the tokens missing from the partial, and those in it that nothing uses.
+   * @param {Object} opts - Command options.
+   * @param {Boolean} opts.list - Also prints every needed token.
+   * @returns {Promise<void>}
+   */
+  async webAwesomeTokens(opts={}) {
+    const packageDir = path.join(NODE_MODULES_DIR, WEB_AWESOME_PACKAGE);
+    const entries = new Set();
+    const importPattern = new RegExp(`['"]${WEB_AWESOME_PACKAGE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([^'"]+\.js)['"]`, 'g');
+    for ( const file of await fs.readdir(ELEMENTS_DIR, { recursive: true }) ) {
+      if ( !file.endsWith('.js') ) continue;
+      const source = await fs.readFile(path.join(ELEMENTS_DIR, file), 'utf8');
+      for ( const m of source.matchAll(importPattern) ) entries.add(path.join(packageDir, m[1]));
+    }
+    if ( !entries.size ) {
+      console.log(`No elements import ${WEB_AWESOME_PACKAGE}.`);
+      return;
+    }
+
+    // Follow relative imports from each entry module
+    const seen = new Set();
+    const queue = [...entries];
+    while ( queue.length ) {
+      const file = queue.pop();
+      if ( seen.has(file) ) continue;
+      let source;
+      try { source = await fs.readFile(file, 'utf8'); } catch { continue; }
+      seen.add(file);
+      for ( const m of source.matchAll(/(?:from|import)\s*"(\.[^"]+)"/g) ) queue.push(path.resolve(path.dirname(file), m[1]));
+    }
+
+    const used = new Set();
+    const definedByComponents = new Set();
+    for ( const file of seen ) {
+      const source = await fs.readFile(file, 'utf8');
+      for ( const m of source.matchAll(/var\((--wa-[a-z0-9-]+)/g) ) used.add(m[1]);
+      for ( const m of source.matchAll(/(--wa-[a-z0-9-]+)\s*:/g) ) definedByComponents.add(m[1]);
+    }
+    const needed = [...used].filter(token => !definedByComponents.has(token)).sort();
+
+    const partial = await fs.readFile(path.join(STYLES_DIR, WEB_AWESOME_TOKENS_SOURCE), 'utf8');
+    const definedByPartial = new Set([...partial.matchAll(/^\s*(--wa-[a-z0-9-]+)\s*:/gm)].map(m => m[1]));
+    const missing = needed.filter(token => !definedByPartial.has(token));
+    const unused = [...definedByPartial].filter(token => !needed.includes(token)).sort();
+
+    console.log(`Web Awesome modules imported by our elements: ${[...entries].map(e => path.relative(packageDir, e)).sort().join(', ')}`);
+    console.log(`${seen.size} modules followed; ${needed.length} tokens needed; ${definedByPartial.size} defined in ${WEB_AWESOME_TOKENS_SOURCE}.`);
+    if ( opts.list ) console.log(`\nNeeded:\n${needed.join('\n')}`);
+    console.log(missing.length ? `\nMissing from ${WEB_AWESOME_TOKENS_SOURCE} (add these):\n${missing.join('\n')}` : '\nNone missing.');
+    if ( unused.length ) console.log(`\nDefined but not used by any imported component (can be removed):\n${unused.join('\n')}`);
   }
 
   /**

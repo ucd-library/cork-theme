@@ -3,28 +3,12 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import slideshowCss from '@ucd-lib/cork-theme/styles/js/4_component/_slideshow.css.js';
+import webAwesomeTokensCss from '@ucd-lib/cork-theme/styles/js/ucdlib-sass/_web-awesome-tokens.css.js';
 
 export function styles() {
   const elementStyles = css`
-    /* The Web Awesome theme tokens the carousel's styles use, which would otherwise come from its theme stylesheet.
-    Campus's part styles override most of what they set; the focus ring keeps the buttons and dots visibly focused */
     :host {
       display: block;
-      --wa-space-3xs: .125rem;
-      --wa-space-xs: .5rem;
-      --wa-space-s: .75rem;
-      --wa-space-m: 1rem;
-      --wa-font-size-l: 1.25rem;
-      --wa-border-radius-m: .375rem;
-      --wa-border-radius-circle: 50%;
-      --wa-focus-ring: solid .1875rem var(--ucd-gold);
-      --wa-focus-ring-offset: .0625rem;
-      --wa-transition-fast: 75ms;
-      --wa-transition-normal: 150ms;
-      --wa-transition-slow: 300ms;
-      --wa-color-text-quiet: var(--black-70);
-      --wa-color-neutral-fill-normal: var(--black-20);
-      --wa-form-control-activated-color: var(--ucd-gold);
     }
 
     /* Campus's border-box sizing reaches elements through inherit, which stops at the shadow root */
@@ -45,6 +29,7 @@ export function styles() {
   `;
 
   return [
+    webAwesomeTokensCss,
     slideshowCss,
     elementStyles
   ];
