@@ -30,6 +30,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-search-common](elements/cork-search-common.md): A list of common searches, shown below the search form in the cork-header's search tray.
 - [cork-search-form](elements/cork-search-form.md): A simple search form with optional facet buttons.
 - [cork-search-tray](elements/cork-search-tray.md): Lays out the cork-header's search tray when it has more than just a search form.
+- [cork-slideshow](elements/cork-slideshow.md): A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.
 
 ## Utils
 

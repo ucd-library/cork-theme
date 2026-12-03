@@ -92,6 +92,10 @@ export default class CorkThemeApp extends Mixin(LitElement)
     //   return;
     // }
 
+    if ( page !== this.page ) {
+      // todo: replace with scroll controller
+      window.scrollTo(0, 0);
+    }
     this.page = page;
   }
 

@@ -29,6 +29,7 @@ import * as corkQuickLinks from './cork-quick-links.js';
 import * as corkSearchCommon from './cork-search-common.js';
 import * as corkSearchForm from './cork-search-form.js';
 import * as corkSearchTray from './cork-search-tray.js';
+import * as corkSlideshow from './cork-slideshow.js';
 
 export default {
   'cork-accordion': corkAccordion,
@@ -53,5 +54,6 @@ export default {
   'cork-quick-links': corkQuickLinks,
   'cork-search-common': corkSearchCommon,
   'cork-search-form': corkSearchForm,
-  'cork-search-tray': corkSearchTray
+  'cork-search-tray': corkSearchTray,
+  'cork-slideshow': corkSlideshow
 };

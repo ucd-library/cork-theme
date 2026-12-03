@@ -76,6 +76,7 @@ function renderHeader(){
               <span data-nav='description'>Components for showing images and media.</span>
               <ul>
                 <li><a href='/elements/cork-image-gallery'>Image Gallery</a></li>
+                <li><a href='/elements/cork-slideshow'>Slideshow</a></li>
               </ul>
             </li>
             <li>

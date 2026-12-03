@@ -157,155 +157,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
-          "name": "CorkBrandingBar",
-          "slots": [
-            {
-              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
-              "name": "site-logo"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-branding-bar'",
-                  "description": "Tag name to register. Default: 'cork-branding-bar'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "noSiteLogo",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "attribute": "no-site-logo"
-            },
-            {
-              "kind": "field",
-              "name": "siteName",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "attribute": "site-name"
-            },
-            {
-              "kind": "field",
-              "name": "siteUrl",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "attribute": "site-url"
-            },
-            {
-              "kind": "field",
-              "name": "slogan",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "attribute": "slogan"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "no-site-logo",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "fieldName": "noSiteLogo"
-            },
-            {
-              "name": "site-name",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "fieldName": "siteName"
-            },
-            {
-              "name": "site-url",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "fieldName": "siteUrl"
-            },
-            {
-              "name": "slogan",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "fieldName": "slogan"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-branding-bar"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-branding-bar",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-collapse/cork-collapse.js",
       "declarations": [
         {
@@ -544,6 +395,155 @@
           "declaration": {
             "name": "CorkBrandTextbox",
             "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
+          "name": "CorkBrandingBar",
+          "slots": [
+            {
+              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
+              "name": "site-logo"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-branding-bar'",
+                  "description": "Tag name to register. Default: 'cork-branding-bar'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "noSiteLogo",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "attribute": "no-site-logo"
+            },
+            {
+              "kind": "field",
+              "name": "siteName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "attribute": "site-name"
+            },
+            {
+              "kind": "field",
+              "name": "siteUrl",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "attribute": "site-url"
+            },
+            {
+              "kind": "field",
+              "name": "slogan",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "attribute": "slogan"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "no-site-logo",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "fieldName": "noSiteLogo"
+            },
+            {
+              "name": "site-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "fieldName": "siteName"
+            },
+            {
+              "name": "site-url",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "fieldName": "siteUrl"
+            },
+            {
+              "name": "slogan",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "fieldName": "slogan"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-branding-bar"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-branding-bar",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
           }
         }
       ]
@@ -789,6 +789,154 @@
           "declaration": {
             "name": "CorkFlipFact",
             "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
+          "name": "CorkFooterCollapse",
+          "slots": [
+            {
+              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-footer-collapse'",
+                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle"
+            },
+            {
+              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-footer-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-footer-collapse",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
           }
         }
       ]
@@ -1276,154 +1424,6 @@
           "declaration": {
             "name": "CorkImageGallery",
             "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
-          "name": "CorkFooterCollapse",
-          "slots": [
-            {
-              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-footer-collapse'",
-                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
-            }
-          ],
-          "events": [
-            {
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle"
-            },
-            {
-              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-footer-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-footer-collapse",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
           }
         }
       ]
@@ -4046,6 +4046,170 @@
           "declaration": {
             "name": "CorkSearchTray",
             "module": "package/elements/cork-search-tray/cork-search-tray.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-slideshow/cork-slideshow.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
+          "name": "CorkSlideshow",
+          "slots": [
+            {
+              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "carouselEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM carousel."
+            },
+            {
+              "kind": "method",
+              "name": "goToSlide",
+              "parameters": [
+                {
+                  "name": "index",
+                  "description": "The slide's index.",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves the slideshow to a slide."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-slideshow'",
+                  "description": "Tag name to register. Default: 'cork-slideshow'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnails",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "attribute": "thumbnails"
+            },
+            {
+              "kind": "field",
+              "name": "aspectRatio",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "contain",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "attribute": "contain",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-slideshow-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "thumbnails",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "fieldName": "thumbnails"
+            },
+            {
+              "name": "aspect-ratio",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "name": "contain",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "fieldName": "contain"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-slideshow"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-slideshow",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
           }
         }
       ]

@@ -40,6 +40,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
 | `ucd-theme-image-gallery` | `cork-image-gallery`. See [cork-image-gallery](#cork-image-gallery). |
+| (new element; replaces the `.slideshow` class with hand-rolled JS) | `cork-slideshow`. See [cork-slideshow](#cork-slideshow). |
 | (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
 | (new) | `cork-panel-mobile-collapse`. See [cork-panel-mobile-collapse](#cork-panel-mobile-collapse). |
@@ -666,3 +667,38 @@ Replaces `ucd-theme-image-gallery`. It uses campus's current lightbox, PhotoSwip
 | PhotoSwipe's CSS in the element | PhotoSwipe now puts its lightbox in `document.body`. The element adds PhotoSwipe's CSS to the document itself, so apps don't load it. |
 
 See the [reference](../../reference/elements/cork-image-gallery.md) for every property.
+
+## cork-slideshow
+
+New. It doesn't replace an old `ucd-theme-*` element: it replaces campus's `.slideshow` and `.slideshow-nav` markup, and the script each app wrote to run it, such as the WordPress theme's jQuery slick-carousel setup. Switch that markup to `cork-slideshow`, and delete the script.
+
+### Steps
+
+1. Install Web Awesome in the app. `cork-slideshow` is built on its carousel, which `@ucd-lib/cork-theme` lists as an optional peer dependency, so apps without a slideshow don't download it:
+
+   ```
+   npm install @awesome.me/webawesome
+   ```
+
+2. Import the element: `import '@ucd-lib/cork-theme/elements/cork-slideshow';`
+3. Replace the slideshow markup. Each slide is a `figure`, with an `img`, an optional `data-title`, and an optional `figcaption`; or just an `img`. A caption's text formatting (e.g. `strong`, `em`) is kept, but links show as plain text: as in campus's slideshow, the caption doesn't take clicks, so dragging and swiping work anywhere on the slide. The thumbnail strip is made from the slides, so campus's separate thumbnail markup goes:
+
+   ```html
+   <cork-slideshow thumbnails>
+     <figure data-title="Reading Room">
+       <img src="reading-room.jpg" alt="Long tables under tall windows">
+       <figcaption>Open <strong>24 hours</strong> during finals.</figcaption>
+     </figure>
+     <img src="stacks.jpg" alt="Rows of shelves">
+   </cork-slideshow>
+   ```
+
+### Notes
+
+- It has campus's previous and next buttons, dots, mouse dragging and looping, always on. There's no autoplay.
+- `thumbnails` shows the thumbnail strip, from each image's `data-thumb-src` (on the `img` or its `figure`) or its `src`. `aspect-ratio` (default `16/9`) sets the slides' and thumbnails' shape, and `contain` shows whole images instead of cropping them.
+- `goToSlide(index)` moves to a slide, and `cork-slideshow-change` fires with `detail.index` when the slide changes.
+- The element shows copies of the slides, so the carousel can loop. Changes to the slides are picked up.
+- Web Awesome registers `wa-carousel` when it's imported. An app that also loads its own copy of Web Awesome's carousel will get a registration error.
+
+See the [reference](../../reference/elements/cork-slideshow.md) for every property.
