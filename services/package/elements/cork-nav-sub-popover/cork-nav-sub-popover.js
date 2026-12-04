@@ -50,6 +50,16 @@ import { AppStateController, PopoverController } from '@ucd-lib/cork-theme/utils
  * popover.show();
  * popover.hide();
  * popover.addEventListener('cork-popover-toggle', e => console.log(e.detail.open));
+ *
+ * @example <caption>In a Lit template, listening for toggles</caption>
+ * html`
+ *   <cork-nav-sub-popover
+ *     button-label="In this section"
+ *     @cork-popover-toggle=${e => console.log(e.detail.open)}>
+ *     <h2><a href="/services">Services</a></h2>
+ *     <ul>…</ul>
+ *   </cork-nav-sub-popover>
+ * `
  */
 export default class CorkNavSubPopover extends CorkNavSub {
 

@@ -54,6 +54,16 @@ import { HeadingController } from '@ucd-lib/cork-theme/utils/controllers';
  * collapse.addEventListener('cork-collapse-toggle', e => {
  *   console.log(e.detail.open);
  * });
+ *
+ * @example <caption>In a Lit template, listening for toggles</caption>
+ * html`
+ *   <cork-collapse
+ *     ?open=${this.renewOpen}
+ *     @cork-collapse-toggle=${e => this.renewOpen = e.detail.open}>
+ *     <h3>How do I renew a book?</h3>
+ *     <p>Sign in to your library account and choose Renew.</p>
+ *   </cork-collapse>
+ * `
  */
 export default class CorkCollapse extends LitElement {
 

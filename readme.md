@@ -103,7 +103,7 @@ git push
 
 ### Web Awesome Tokens
 
-Elements built on Web Awesome components (e.g. `cork-select`, `cork-slideshow`) get Web Awesome's theme tokens from `services/package/styles/ucdlib-sass/_web-awesome-tokens.scss`, mapped to our brand colors. When an element starts using another Web Awesome component, or Web Awesome is upgraded, check that file still defines every token they need:
+Elements built on Web Awesome components (e.g. `cork-select`, `cork-slideshow`, `cork-range-slider`) get Web Awesome's theme tokens from `services/package/styles/ucdlib-sass/_web-awesome-tokens.scss`, mapped to our brand colors. When an element starts using another Web Awesome component, or Web Awesome is upgraded, check that file still defines every token they need:
 
 ```bash
 ./devops/cmds/run-package-tool.sh styles web-awesome-tokens

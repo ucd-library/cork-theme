@@ -82,3 +82,17 @@ panel.addEventListener('cork-panel-mobile-collapse-toggle', e => {
   console.log(e.detail.open);
 });
 ```
+
+**In a Lit template, listening for toggles**
+
+```js
+html`
+  <cork-panel-mobile-collapse
+    @cork-panel-mobile-collapse-toggle=${e => console.log(e.detail.open)}>
+    <h2>Library Hours</h2>
+    <section>
+      <p>Shields Library is open 7:30am to midnight on weekdays.</p>
+    </section>
+  </cork-panel-mobile-collapse>
+`
+```

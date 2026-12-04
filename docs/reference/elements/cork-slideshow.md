@@ -90,3 +90,14 @@ import CorkSlideshow from '@ucd-lib/cork-theme/elements/cork-slideshow/cork-slid
 slideshow.addEventListener('cork-slideshow-change', e => console.log(e.detail.index));
 slideshow.goToSlide(2);
 ```
+
+**In a Lit template, following the slide**
+
+```js
+html`
+  <cork-slideshow
+    @cork-slideshow-change=${e => this.slideIndex = e.detail.index}>
+    ${this.photos.map(photo => html`<img src=${photo.src} alt=${photo.alt}>`)}
+  </cork-slideshow>
+`
+```

@@ -26,6 +26,7 @@ import * as corkPages from './cork-pages.js';
 import * as corkPanelMobileCollapse from './cork-panel-mobile-collapse.js';
 import * as corkPercentageCounter from './cork-percentage-counter.js';
 import * as corkPrimaryNav from './cork-primary-nav.js';
+import * as corkRangeSlider from './cork-range-slider.js';
 import * as corkQuickLinks from './cork-quick-links.js';
 import * as corkSearchCommon from './cork-search-common.js';
 import * as corkSearchForm from './cork-search-form.js';
@@ -55,6 +56,7 @@ export default {
   'cork-percentage-counter': corkPercentageCounter,
   'cork-primary-nav': corkPrimaryNav,
   'cork-quick-links': corkQuickLinks,
+  'cork-range-slider': corkRangeSlider,
   'cork-search-common': corkSearchCommon,
   'cork-search-form': corkSearchForm,
   'cork-search-tray': corkSearchTray,

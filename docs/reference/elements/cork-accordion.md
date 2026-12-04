@@ -105,6 +105,20 @@ accordion.addEventListener('cork-accordion-toggle', e => {
 });
 ```
 
+**In a Lit template, listening for toggles**
+
+```js
+html`
+  <cork-accordion
+    @cork-accordion-toggle=${e => console.log(e.detail.index, e.detail.open)}>
+    ${this.faqs.map(faq => html`
+      <div>${faq.question}</div>
+      <div>${faq.answer}</div>
+    `)}
+  </cork-accordion>
+`
+```
+
 ## Typedefs
 
 ### AccordionItem

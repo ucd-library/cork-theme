@@ -42,6 +42,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucdlib-author-profile` | `cork-employee-teaser`. See [cork-employee-teaser](#cork-employee-teaser). |
 | `ucd-theme-image-gallery` | `cork-image-gallery`. See [cork-image-gallery](#cork-image-gallery). |
 | `ucd-theme-slim-select` | `cork-select`. See [cork-select](#cork-select). |
+| `ucdlib-range-slider` | `cork-range-slider`. See [cork-range-slider](#cork-range-slider). |
 | (new element; replaces the `.slideshow` class with hand-rolled JS) | `cork-slideshow`. See [cork-slideshow](#cork-slideshow). |
 | (new) | `cork-flip-fact`. See [cork-flip-fact](#cork-flip-fact). |
 | `ucdlib-pages` | `cork-pages`. See [cork-pages](#cork-pages). |
@@ -881,3 +882,67 @@ Replaces `ucdlib-author-profile`. It still shows a person from the library websi
 | Name in an `h4` | An `h3`. Change it with `heading-level`. |
 
 See the [reference](../../reference/elements/cork-employee-teaser.md) for every property.
+
+## cork-range-slider
+
+Replaces `ucdlib-range-slider`. It looks the same: a histogram, a slider, two number inputs and an "Include unknown/unspecified" checkbox. But the slider is now Web Awesome's range slider (`wa-slider`), so it works with the keyboard and screen readers, and several bugs are fixed.
+
+### Steps
+
+1. Install Web Awesome in the app. `cork-range-slider` is built on its slider, which `@ucd-lib/cork-theme` lists as an optional peer dependency:
+
+   ```
+   npm install @awesome.me/webawesome
+   ```
+
+2. Change the import to `@ucd-lib/cork-theme/elements/cork-range-slider`, and the tag. `data` is still `[{ stat, value }]`. Set it as a property, as before, or from a JSON script tag inside the element:
+
+   ```html
+   <!-- Before -->
+   <ucdlib-range-slider .data=${years} light-color="#FFF4D2" medium-color="#FFDF80" dark-color="#FFBF00"></ucdlib-range-slider>
+
+   <!-- After -->
+   <cork-range-slider
+     label="Publication year"
+     .data=${years}
+     style="--cork-range-slider-light: var(--ucd-gold-40); --cork-range-slider-medium: var(--ucd-gold-70); --cork-range-slider-dark: var(--ucd-gold);">
+   </cork-range-slider>
+
+   <!-- Or, from server-rendered markup -->
+   <cork-range-slider label="Publication year">
+     <script type="application/json">
+       { "data": [{ "stat": 2020, "value": 42 }, { "stat": 2021, "value": 52 }] }
+     </script>
+   </cork-range-slider>
+   ```
+
+3. Add a `label`, which names the slider and number inputs for screen readers. It isn't shown. The default is "Range".
+4. Replace `initialMin` and `initialMax` with `min-value` and `max-value` (`minValue` and `maxValue`). They can be set at any time, not just before the first render.
+5. Replace the `light-color`, `medium-color` and `dark-color` attributes with the CSS custom properties `--cork-range-slider-light`, `--cork-range-slider-medium` and `--cork-range-slider-dark`. The defaults are the same colors as before, as brand variables.
+6. Replace `range-slider-change` listeners with `cork-range-slider-change`. Its detail is unchanged: `{ min, max, includeUnknown }`.
+7. Remove calls to `refresh()`. The element follows changes to `data` and its width by itself.
+
+### Changes
+
+| Old | New |
+| --- | --- |
+| Mouse and touch only. The thumbs couldn't be focused, and had no names | Web Awesome's slider: arrow keys move a focused thumb, and screen readers read each thumb, e.g. "Publication year (minimum value)". The number inputs have hidden labels. |
+| `range-slider-change`, which didn't bubble out of a shadow root, and fired after every drag | `cork-range-slider-change`. It bubbles, is composed, and only fires when the selection or checkbox actually changed. |
+| `initialMin`, `initialMax`, read once | `min-value`, `max-value`. Settable at any time, and set by the user's changes. |
+| The range always came from the first and last items in `data` | `min` and `max` set it. They default to the lowest and highest stat, in any order. |
+| `light-color`, `medium-color`, `dark-color` (hex) | `--cork-range-slider-light`, `-medium` and `-dark`. |
+| `showUnknown` hid the checkbox when set | `hide-unknown` removes it. `unknown-label` changes its text, and `exclude-unknown` unchecks it. |
+| `hide-histogram` broke the slider: its ends were stuck at 0 | Fixed. |
+| Fewer than 5 stats set `hideHistogram` for good | The histogram hides itself without changing `hideHistogram`, and shows again when there's more data. `no-auto-hide-histogram` shows it whatever the number of stats. |
+| At most 50 bars | Still the default. Change it with `max-bars`. |
+| Merged bars counted only the first and last stats in each group | Each bar counts every stat in its group. |
+| Bars were spaced by position in `data`, so gaps in the stats put the thumbs out of line with the bars | Bars are placed by stat, so each thumb sits over its stat's bar. |
+| `refresh()` | Removed. |
+| `reset()` | Kept. It goes back to the whole range, with the checkbox checked, and doesn't fire an event. |
+
+### Notes
+
+- The old element had labels above the thumbs, but they were never shown (they were scaled to 0). The new element doesn't have them. The number inputs show the selection.
+- Web Awesome registers `wa-slider` when it's imported. An app that also loads its own copy of Web Awesome's slider will get a registration error.
+
+See the [reference](../../reference/elements/cork-range-slider.md) for every property.

@@ -68,6 +68,14 @@ export default css`
   --wa-form-control-required-content: "*";
   --wa-form-control-required-content-color: var(--brand-danger);
   --wa-form-control-required-content-offset: .1em;
+  --wa-tooltip-background-color: var(--ucd-blue);
+  --wa-tooltip-border-color: var(--ucd-blue);
+  --wa-tooltip-border-style: solid;
+  --wa-tooltip-border-width: 1px;
+  --wa-tooltip-border-radius: 0;
+  --wa-tooltip-content-color: var(--white);
+  --wa-tooltip-font-size: .875rem;
+  --wa-tooltip-line-height: 1.6;
   --wa-color-brand-fill-loud: var(--brand-primary-80);
   --wa-color-brand-fill-normal: var(--brand-primary-30);
   --wa-color-brand-fill-quiet: var(--brand-primary-20);

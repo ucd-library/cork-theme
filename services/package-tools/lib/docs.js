@@ -17,8 +17,38 @@ const IMPORT_PATH = '@ucd-lib/cork-theme';
 // Template functions every element binds the same way (standard Lit), so they aren't followed from *.tpl.js
 const TPL_EXCLUDED = ['render', 'styles'];
 
+// A comment line that starts with an event binding in an example, e.g. `@click=${...}` in a Lit template. comment-parser starts a new tag
+// at any line beginning with @name, but a tag is never followed by =. The @ is swapped for a marker while parsing, then put back
+const BINDING_LINE = /^(\s*\*\s*)@(?=[\w-]+=)/gm;
+const BINDING_MARKER = '\u0000at\u0000';
+
+/**
+ * @description Parses a file's JSDoc comments with comment-parser, keeping lines that start with an event binding (e.g. @click=)
+ * in the text they belong to, such as an example, instead of reading them as tags.
+ * @param {String} source - The file's source.
+ * @returns {Object[]} comment-parser blocks.
+ */
+function parseComments(source) {
+  const blocks = parse(source.replace(BINDING_LINE, `$1${BINDING_MARKER}`), { spacing: 'preserve' });
+  return restoreBindings(blocks);
+}
+
+/**
+ * @description Puts back the @ that parseComments swapped for a marker, in every string of comment-parser's output.
+ * @param {*} value - A comment-parser block, or part of one.
+ * @returns {*} The value, with the marker replaced.
+ */
+function restoreBindings(value) {
+  if ( typeof value === 'string' ) return value.split(BINDING_MARKER).join('@');
+  if ( Array.isArray(value) ) return value.map(restoreBindings);
+  if ( value && typeof value === 'object' ) {
+    return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, restoreBindings(v)]));
+  }
+  return value;
+}
+
 // Tags whose whole text is the content, rather than a name, type and description
-const ALIASES = { classdesc: 'description', examples: 'example' };
+const ALIASES = { classdesc: 'description', examples: 'example', cssproperty: 'cssprop' };
 
 // Lit and custom element lifecycle callbacks: called by the browser or Lit, not by apps, so left out of Methods.
 // Only for classes that extend another (elements), since a controller's render, for example, is called by apps
@@ -253,7 +283,7 @@ class Docs {
     const symbols = [];
     let container = null;
 
-    for ( const block of parse(source, { spacing: 'preserve' }) ) {
+    for ( const block of parseComments(source) ) {
       const doc = this._normalizeDoc(block);
       if ( doc.private ) continue;
 
@@ -409,7 +439,7 @@ class Docs {
    * @classdesc and the untagged description become the description, and @examples becomes @example.
    * @class, @method, @function and @type are ignored; names come from the code.
    * @param {Object} block - A comment-parser block.
-   * @returns {Object} description, params, returns, properties, slots, cssParts, events, examples (see _parseExample), typedef, and private.
+   * @returns {Object} description, params, returns, properties, slots, cssParts, cssProperties, events, examples (see _parseExample), typedef, and private.
    */
   _normalizeDoc(block) {
     const doc = {
@@ -419,6 +449,7 @@ class Docs {
       properties: [],
       slots: [],
       cssParts: [],
+      cssProperties: [],
       events: [],
       examples: [],
       typedef: null,
@@ -435,6 +466,7 @@ class Docs {
       else if ( name === 'property' ) doc.properties.push(entry);
       else if ( name === 'slot' ) doc.slots.push({ ...entry, name: entry.name === '-' ? '' : entry.name });
       else if ( name === 'csspart' ) doc.cssParts.push(entry);
+      else if ( name === 'cssprop' ) doc.cssProperties.push(entry);
       else if ( name === 'event' || name === 'fires' ) doc.events.push(entry);
       else if ( name === 'returns' || name === 'return' ) doc.returns = { type: tag.type, description: this._stripDash(this._tagText(tag)) };
       else if ( name === 'typedef' ) doc.typedef = { name: tag.name, type: tag.type };
@@ -585,7 +617,7 @@ class Docs {
     } catch (e) {
       return { lines: [], hasExamples: false };
     }
-    for ( const block of parse(source, { spacing: 'preserve' }) ) {
+    for ( const block of parseComments(source) ) {
       const tag = block.tags.find(tag => ['file', 'fileoverview', 'overview'].includes(tag.tag));
       if ( !tag ) continue;
       const out = [];
@@ -677,6 +709,10 @@ class Docs {
     if ( doc.cssParts.length ) {
       out.push(`${sections} CSS Parts`, '');
       out.push(...this._table(['Name', 'Description'], doc.cssParts.map(p => [this._code(p.name), p.description])));
+    }
+    if ( doc.cssProperties.length ) {
+      out.push(`${sections} CSS Custom Properties`, '');
+      out.push(...this._table(['Name', 'Default', 'Description'], doc.cssProperties.map(p => [this._code(p.name), this._code(p.default), p.description])));
     }
     if ( doc.events.length ) {
       out.push(`${sections} Events`, '');

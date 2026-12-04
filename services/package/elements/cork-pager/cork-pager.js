@@ -76,6 +76,15 @@ import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controller
  *   loadResults(e.detail.page);
  * });
  *
+ * @example <caption>In a Lit template, handling button clicks</caption>
+ * html`
+ *   <cork-pager
+ *     .currentPage=${this.page}
+ *     .maxPage=${this.pageCount}
+ *     @cork-pager-item-click=${e => this.loadResults(e.detail.page)}>
+ *   </cork-pager>
+ * `
+ *
  * @example <caption>In a Lit SPA with cork-app-state</caption>
  * // cork-app-state handles the link clicks, so the page comes from the URL: back/forward, reloads and shared links all work.
  * // No cork-pager-item-click handler is needed.

@@ -69,3 +69,16 @@ textbox.addEventListener('cork-brand-textbox-toggle', e => {
   console.log(e.detail.collapsed);
 });
 ```
+
+**In a Lit template, listening for toggles**
+
+```js
+html`
+  <cork-brand-textbox
+    collapsible
+    ?collapsed=${this.noticeCollapsed}
+    @cork-brand-textbox-toggle=${e => this.noticeCollapsed = e.detail.collapsed}>
+    <p>The library is closed for the holiday.</p>
+  </cork-brand-textbox>
+`
+```

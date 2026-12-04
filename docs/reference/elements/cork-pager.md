@@ -117,6 +117,18 @@ pager.addEventListener('cork-pager-item-click', e => {
 });
 ```
 
+**In a Lit template, handling button clicks**
+
+```js
+html`
+  <cork-pager
+    .currentPage=${this.page}
+    .maxPage=${this.pageCount}
+    @cork-pager-item-click=${e => this.loadResults(e.detail.page)}>
+  </cork-pager>
+`
+```
+
 **In a Lit SPA with cork-app-state**
 
 ```js

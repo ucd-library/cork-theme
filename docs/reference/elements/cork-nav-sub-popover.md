@@ -96,3 +96,16 @@ popover.show();
 popover.hide();
 popover.addEventListener('cork-popover-toggle', e => console.log(e.detail.open));
 ```
+
+**In a Lit template, listening for toggles**
+
+```js
+html`
+  <cork-nav-sub-popover
+    button-label="In this section"
+    @cork-popover-toggle=${e => console.log(e.detail.open)}>
+    <h2><a href="/services">Services</a></h2>
+    <ul>…</ul>
+  </cork-nav-sub-popover>
+`
+```

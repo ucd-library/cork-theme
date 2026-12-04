@@ -81,3 +81,15 @@ import CorkEmployeeTeaser from '@ucd-lib/cork-theme/elements/cork-employee-tease
 teaser.addEventListener('cork-employee-teaser-fetch-error', e => console.warn(e.detail.status, e.detail.error));
 await teaser.fetchEmployee();
 ```
+
+**In a Lit template, listening**
+
+```js
+html`
+  <cork-employee-teaser
+    email=${this.email}
+    @cork-employee-teaser-fetch-complete=${e => this.employee = e.detail.data}
+    @cork-employee-teaser-fetch-error=${e => console.warn(e.detail.status, e.detail.error)}>
+  </cork-employee-teaser>
+`
+```

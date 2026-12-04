@@ -3,7 +3,7 @@
 //------------------------------------
 
 // The Web Awesome theme tokens used by the Web Awesome components our elements render (cork-slideshow's carousel,
-// cork-select's select, option, popup, tag and divider), mapped to UC Davis brand variables, rather than loading Web Awesome's own theme,
+// cork-select's select, option, popup, tag and divider, and cork-range-slider's slider and its tooltip), mapped to UC Davis brand variables, rather than loading Web Awesome's own theme,
 // which has its own colors. Web Awesome's component styles use them without fallbacks, so each must be defined here.
 // Not part of style-ucdlib.css: the elements import its css.js module into their shadow DOM, so the selector is :host.
 //
@@ -80,6 +80,16 @@
   --wa-form-control-required-content: "*";
   --wa-form-control-required-content-color: var(--brand-danger);
   --wa-form-control-required-content-offset: .1em;
+
+  // Tooltips: campus's dark blue, as wa-slider's tooltip (not shown by cork-range-slider, but loaded with the slider)
+  --wa-tooltip-background-color: var(--ucd-blue);
+  --wa-tooltip-border-color: var(--ucd-blue);
+  --wa-tooltip-border-style: solid;
+  --wa-tooltip-border-width: 1px;
+  --wa-tooltip-border-radius: 0;
+  --wa-tooltip-content-color: var(--white);
+  --wa-tooltip-font-size: .875rem;
+  --wa-tooltip-line-height: 1.6;
 
   // Variant colors: loud is the solid color, normal a light tint, quiet a lighter one; on-* is the text on each, border-* the border
   --wa-color-brand-fill-loud: var(--brand-primary-80);

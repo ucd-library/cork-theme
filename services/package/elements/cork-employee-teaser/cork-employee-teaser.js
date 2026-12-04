@@ -66,6 +66,15 @@ function formatPhone(value){
  *
  * teaser.addEventListener('cork-employee-teaser-fetch-error', e => console.warn(e.detail.status, e.detail.error));
  * await teaser.fetchEmployee();
+ *
+ * @example <caption>In a Lit template, listening</caption>
+ * html`
+ *   <cork-employee-teaser
+ *     email=${this.email}
+ *     @cork-employee-teaser-fetch-complete=${e => this.employee = e.detail.data}
+ *     @cork-employee-teaser-fetch-error=${e => console.warn(e.detail.status, e.detail.error)}>
+ *   </cork-employee-teaser>
+ * `
  */
 export default class CorkEmployeeTeaser extends LitElement {
 

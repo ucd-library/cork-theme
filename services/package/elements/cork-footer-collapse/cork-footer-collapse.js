@@ -50,6 +50,15 @@ const HIDDEN_TITLE_CLASSES = ['visually-hidden', 'u-hidden--visually'];
  * ele.addEventListener('cork-footer-collapse-toggle', e => {
  *   console.log(e.detail.open);
  * });
+ *
+ * @example <caption>In a Lit template, listening for toggles</caption>
+ * html`
+ *   <cork-footer-collapse
+ *     @cork-footer-collapse-toggle=${e => console.log(e.detail.open)}>
+ *     <h2>Hours</h2>
+ *     <p>Open 7:30am to midnight on weekdays.</p>
+ *   </cork-footer-collapse>
+ * `
  */
 export default class CorkFooterCollapse extends LitElement {
 

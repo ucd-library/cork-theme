@@ -50,6 +50,14 @@ import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controller
  * @example <caption>Following and changing the slide</caption>
  * slideshow.addEventListener('cork-slideshow-change', e => console.log(e.detail.index));
  * slideshow.goToSlide(2);
+ *
+ * @example <caption>In a Lit template, following the slide</caption>
+ * html`
+ *   <cork-slideshow
+ *     @cork-slideshow-change=${e => this.slideIndex = e.detail.index}>
+ *     ${this.photos.map(photo => html`<img src=${photo.src} alt=${photo.alt}>`)}
+ *   </cork-slideshow>
+ * `
  */
 export default class CorkSlideshow extends LitElement {
 

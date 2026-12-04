@@ -75,6 +75,17 @@ const SKIPPED_ELEMENTS = 'script, style, template, link';
  * accordion.addEventListener('cork-accordion-toggle', e => {
  *   console.log(e.detail.index, e.detail.open);
  * });
+ *
+ * @example <caption>In a Lit template, listening for toggles</caption>
+ * html`
+ *   <cork-accordion
+ *     @cork-accordion-toggle=${e => console.log(e.detail.index, e.detail.open)}>
+ *     ${this.faqs.map(faq => html`
+ *       <div>${faq.question}</div>
+ *       <div>${faq.answer}</div>
+ *     `)}
+ *   </cork-accordion>
+ * `
  */
 export default class CorkAccordion extends LitElement {
 

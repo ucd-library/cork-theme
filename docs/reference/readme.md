@@ -28,6 +28,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-percentage-counter](elements/cork-percentage-counter.md): A percentage shown as a ring that fills to it, with a title below.
 - [cork-primary-nav](elements/cork-primary-nav.md): The site's main menu.
 - [cork-quick-links](elements/cork-quick-links.md): A quick links menu component: a short list of links/buttons outside of the main navigation.
+- [cork-range-slider](elements/cork-range-slider.md): An accessible range slider for choosing a span of numbers, such as years, with a histogram of counts above it.
 - [cork-search-common](elements/cork-search-common.md): A list of common searches, shown below the search form in the cork-header's search tray.
 - [cork-search-form](elements/cork-search-form.md): A simple search form with optional facet buttons.
 - [cork-search-tray](elements/cork-search-tray.md): Lays out the cork-header's search tray when it has more than just a search form.

@@ -67,6 +67,19 @@ tabs.addEventListener('cork-nav-item-click', e => {
 });
 ```
 
+**In a Lit template, handling button clicks**
+
+```js
+html`
+  <cork-nav-tabs
+    nav-aria-label="Views"
+    @cork-nav-item-click=${e => this.view = e.detail.navItem.ele.dataset.view}>
+    <button data-view="list" ?data-active=${this.view === 'list'}>List</button>
+    <button data-view="grid" ?data-active=${this.view === 'grid'}>Grid</button>
+  </cork-nav-tabs>
+`
+```
+
 **Secondary**
 
 ```html

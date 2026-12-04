@@ -64,6 +64,17 @@ let contentCount = 0;
  * panel.addEventListener('cork-panel-mobile-collapse-toggle', e => {
  *   console.log(e.detail.open);
  * });
+ *
+ * @example <caption>In a Lit template, listening for toggles</caption>
+ * html`
+ *   <cork-panel-mobile-collapse
+ *     @cork-panel-mobile-collapse-toggle=${e => console.log(e.detail.open)}>
+ *     <h2>Library Hours</h2>
+ *     <section>
+ *       <p>Shields Library is open 7:30am to midnight on weekdays.</p>
+ *     </section>
+ *   </cork-panel-mobile-collapse>
+ * `
  */
 export default class CorkPanelMobileCollapse extends Mixin(ReactiveElement)
   .with(MainDomElementMixin) {

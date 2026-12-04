@@ -107,3 +107,17 @@ card.addEventListener('cork-flip-fact-toggle', e => {
   console.log(e.detail.flipped);
 });
 ```
+
+**In a Lit template, listening for flips**
+
+```js
+html`
+  <cork-flip-fact
+    stat=${this.bookCount}
+    label="Books and Journals"
+    back-label="Our Collections"
+    @cork-flip-fact-toggle=${e => console.log(e.detail.flipped)}>
+    <p>Find print and online titles in the library catalog.</p>
+  </cork-flip-fact>
+`
+```

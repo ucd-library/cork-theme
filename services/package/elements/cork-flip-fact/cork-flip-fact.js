@@ -90,6 +90,17 @@ const INTERACTIVE_SELECTOR = 'a[href], button, input, select, textarea, summary,
  * card.addEventListener('cork-flip-fact-toggle', e => {
  *   console.log(e.detail.flipped);
  * });
+ *
+ * @example <caption>In a Lit template, listening for flips</caption>
+ * html`
+ *   <cork-flip-fact
+ *     stat=${this.bookCount}
+ *     label="Books and Journals"
+ *     back-label="Our Collections"
+ *     @cork-flip-fact-toggle=${e => console.log(e.detail.flipped)}>
+ *     <p>Find print and online titles in the library catalog.</p>
+ *   </cork-flip-fact>
+ * `
  */
 export default class CorkFlipFact extends LitElement {
 
