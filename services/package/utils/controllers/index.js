@@ -19,6 +19,7 @@ import NavController from './NavController.js';
 import PageWidthController from './PageWidthController.js';
 import PopoverController from './PopoverController.js';
 import ScriptPropsController from './ScriptPropsController.js';
+import WaitController from './WaitController.js';
 
 export {
   AppStateController,
@@ -29,5 +30,6 @@ export {
   NavController,
   PageWidthController,
   PopoverController,
-  ScriptPropsController
+  ScriptPropsController,
+  WaitController
 }

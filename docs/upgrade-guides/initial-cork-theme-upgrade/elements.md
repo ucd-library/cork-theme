@@ -48,6 +48,12 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
 | (new) | `cork-percentage-counter`. See [cork-percentage-counter](#cork-percentage-counter). |
 
+## Not moving
+
+- `ucdlib-sils-permalink` and `ucdlib-sils-search-redirect`: they're specific to the library's Primo (SILS) catalog, not the theme, so they're moving to their own repo, with the `SilsPrimoController` they use.
+
+  **Action needed** if your app uses either: don't keep `@ucd-lib/theme-elements` installed just for them. Move them, and `SilsPrimoController`, out of it: use them from their new repo, or copy them into your app until that's available. Then remove `@ucd-lib/theme-elements`.
+
 ## cork-nav-sub
 
 `ucd-theme-subnav` is replaced by `cork-nav-sub`. The old element was an accordion: each item with children had a toggle that expanded them in place. The new one is campus's drill-down menu, the same one `cork-primary-nav` uses, with an optional title above it. The title moves from attributes into the light DOM.

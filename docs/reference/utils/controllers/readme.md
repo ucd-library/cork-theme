@@ -22,3 +22,4 @@ this.ctl = { nav: new controllers.NavController(this) };
 - [PageWidthController](PageWidthController.md): Sets the theme's page width CSS custom property (--page-width), and keeps it current as the window resizes.
 - [PopoverController](PopoverController.md): Lit controller that wires up a button and a popover, using the native Popover API.
 - [ScriptPropsController](ScriptPropsController.md): Lit controller that sets the host's properties from a JSON script tag in its light DOM.
+- [WaitController](WaitController.md): Lit controller with async helpers for waiting: for a time, for the host's next update, for animation frames, or for a host property to reach a value.

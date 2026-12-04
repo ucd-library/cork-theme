@@ -46,5 +46,6 @@ or `docs jsdoc <name>` for one page.
   - [PageWidthController](utils/controllers/PageWidthController.md): Sets the theme's page width CSS custom property (--page-width), and keeps it current as the window resizes.
   - [PopoverController](utils/controllers/PopoverController.md): Lit controller that wires up a button and a popover, using the native Popover API.
   - [ScriptPropsController](utils/controllers/ScriptPropsController.md): Lit controller that sets the host's properties from a JSON script tag in its light DOM.
+  - [WaitController](utils/controllers/WaitController.md): Lit controller with async helpers for waiting: for a time, for the host's next update, for animation frames, or for a host property to reach a value.
 - [layout](utils/layout.md): `toGridRows`
 - [mixins](utils/mixins.md): `MainDomElementMixin`

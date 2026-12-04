@@ -202,6 +202,21 @@ Otherwise, the old call still works. Changes:
 - The property is set in a `<style id="cork-theme-page-width">` tag rather than inline on `<html>`. The `root` and `selector` options set it on a shadow root instead, like `setImageCssCustomProperties()`: `new PageWidthController(this, { root: this.renderRoot })`.
 - The resize listener is now actually removed by `destroy()`, and `init()` no longer adds a second one when called twice.
 
+## WaitController
+
+Async helpers for waiting: `wait(ms)`, `waitForUpdate()` (requests a host update and waits for it), `waitForFrames(n)`, and `waitForHostPropertyValue(prop, value)`.
+
+```js
+import { WaitController } from '@ucd-lib/cork-theme/utils/controllers';
+
+this.ctl = { wait: new WaitController(this) };
+await this.ctl.wait.waitForFrames(2);
+```
+
+- The file is `WaitController.js`, and the class is its default export. Import it from `utils/controllers`, as before.
+- `waitForHostPropertyValue` takes its timeout as an option: `waitForHostPropertyValue('loaded', true, { timeout: 2000 })`. A number still works.
+- Its result's `propValue` is now the property's value when the wait ends. It used to be the value when the wait started.
+
 ## AppStateController
 
 New. Calls back on cork-app-state's `app-state-update` event, without this package importing cork-app-utils: it finds the `AppStateModel` through `window._corkAppUtils.Registery`. If no `AppStateModel` is registered, it does nothing.
@@ -219,9 +234,20 @@ new AppStateController(this, { callback: this._onAppStateUpdate, shouldInit: () 
 ## Not moving
 
 - `PopStateObserverController`: `popstate` doesn't fire on `pushState`, so it misses SPA link clicks. Use `AppStateController` with cork-app-state, or a plain `popstate` listener.
+- `BreakPointsController`: use [MediaQueryController](#mediaquerycontroller), with the breakpoints in `styles/breakpoints.js`. Its `isDesktop()` (992px and up, by default) is campus's `mediumUp` breakpoint, and unlike the old controller, `MediaQueryController` re-renders the host when the window crosses it:
 
-## Not yet moved
+  ```js
+  // Before
+  this.breakPoints = new BreakPointsController(this);
+  if ( this.breakPoints.isMobile() ) { … }
 
-- `BreakPointsController`
-- `SilsPrimoController`
-- `WaitController`
+  // After
+  import { MediaQueryController } from '@ucd-lib/cork-theme/utils/controllers';
+  import { mediaQueries } from '@ucd-lib/cork-theme/styles/breakpoints.js';
+
+  this.ctl = { mediumUp: new MediaQueryController(this, mediaQueries.mediumUp) };
+  if ( !this.ctl.mediumUp.matches ) { … }   // was isMobile(); isDesktop() is .matches
+  ```
+
+  For another width, use another of `mediaQueries` (e.g. `narrowUp` for 768px), or a query of your own, e.g. `'(min-width: 1100px)'`. Outside a Lit element, `window.matchMedia(mediaQueries.mediumUp).matches` gives the same answer, and `breakpoints` has the widths in px.
+- `SilsPrimoController`: it's specific to the library's Primo (SILS) catalog, not the theme, so it's moving to its own repo, with the `ucdlib-sils-permalink` and `ucdlib-sils-search-redirect` elements that use it. **Action needed** if your app uses it: don't keep `@ucd-lib/theme-elements` installed just for it. Use it from its new repo, or copy it into your app until that's available (see [Elements](elements.md#not-moving)).
