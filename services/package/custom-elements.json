@@ -157,155 +157,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
-          "name": "CorkBrandingBar",
-          "slots": [
-            {
-              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
-              "name": "site-logo"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-branding-bar'",
-                  "description": "Tag name to register. Default: 'cork-branding-bar'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "noSiteLogo",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "attribute": "no-site-logo"
-            },
-            {
-              "kind": "field",
-              "name": "siteName",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "attribute": "site-name"
-            },
-            {
-              "kind": "field",
-              "name": "siteUrl",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "attribute": "site-url"
-            },
-            {
-              "kind": "field",
-              "name": "slogan",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "attribute": "slogan"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "no-site-logo",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "fieldName": "noSiteLogo"
-            },
-            {
-              "name": "site-name",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "fieldName": "siteName"
-            },
-            {
-              "name": "site-url",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "fieldName": "siteUrl"
-            },
-            {
-              "name": "slogan",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "fieldName": "slogan"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-branding-bar"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-branding-bar",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-collapse/cork-collapse.js",
       "declarations": [
         {
@@ -544,6 +395,480 @@
           "declaration": {
             "name": "CorkBrandTextbox",
             "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
+          "name": "CorkBrandingBar",
+          "slots": [
+            {
+              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
+              "name": "site-logo"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-branding-bar'",
+                  "description": "Tag name to register. Default: 'cork-branding-bar'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "noSiteLogo",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "attribute": "no-site-logo"
+            },
+            {
+              "kind": "field",
+              "name": "siteName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "attribute": "site-name"
+            },
+            {
+              "kind": "field",
+              "name": "siteUrl",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "attribute": "site-url"
+            },
+            {
+              "kind": "field",
+              "name": "slogan",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "attribute": "slogan"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "no-site-logo",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "fieldName": "noSiteLogo"
+            },
+            {
+              "name": "site-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "fieldName": "siteName"
+            },
+            {
+              "name": "site-url",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "fieldName": "siteUrl"
+            },
+            {
+              "name": "slogan",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "fieldName": "slogan"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-branding-bar"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-branding-bar",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-employee-teaser/cork-employee-teaser.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A teaser for a library employee, from the library website's directory.\nShown with campus's teaser styles, without needing the theme's global stylesheet.\n\nBy default, it fetches the person whenever email changes, from the directory API at host + apiPath + email.\n\nThe photo sits beside the text, or above it when the element is narrow (a container query, so it follows the element's own width).",
+          "name": "CorkEmployeeTeaser",
+          "members": [
+            {
+              "kind": "field",
+              "name": "url",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "The directory API URL for the current email. The email is URL-encoded, except its"
+            },
+            {
+              "kind": "method",
+              "name": "fetchEmployee",
+              "return": {
+                "type": {
+                  "text": "Promise<Object|null>"
+                }
+              },
+              "description": "Fetches the person for the current email from the directory API, and shows them. Cancels a fetch still in progress.\nWith no email, clears the teaser. Fires the fetch-start, fetch-complete and fetch-error events."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-employee-teaser'",
+                  "description": "Tag name to register. Default: 'cork-employee-teaser'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "email",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Email of the person to show. Attribute: email.",
+              "attribute": "email"
+            },
+            {
+              "kind": "field",
+              "name": "host",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'https://library.ucdavis.edu'",
+              "description": "Origin of the website whose directory to use. Default: 'https://library.ucdavis.edu'. Attribute: host.",
+              "attribute": "host"
+            },
+            {
+              "kind": "field",
+              "name": "apiPath",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'/wp-json/ucdlib-directory/person/'",
+              "description": "Path of the directory's person endpoint, which the email is added to. Default: '/wp-json/ucdlib-directory/person/'. Attribute: api-path.",
+              "attribute": "api-path"
+            },
+            {
+              "kind": "field",
+              "name": "link",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Link for the person's name, instead of their directory profile. Attribute: link.",
+              "attribute": "link"
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "privacy": "public",
+              "type": {
+                "text": "Object"
+              },
+              "default": "null",
+              "description": "The directory's response for the person, or null. Set by a fetch, or set it yourself. See API response for property names. Attribute: data."
+            },
+            {
+              "kind": "field",
+              "name": "noAutoFetch",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Doesn't fetch when email changes. Call fetchEmployee() instead. Attribute: no-auto-fetch.",
+              "attribute": "no-auto-fetch"
+            },
+            {
+              "kind": "field",
+              "name": "emailMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most email addresses to show. Default: all. 0 shows none. Attribute: email-max.",
+              "attribute": "email-max"
+            },
+            {
+              "kind": "field",
+              "name": "phoneMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most phone numbers to show. Default: all. 0 shows none. Attribute: phone-max.",
+              "attribute": "phone-max"
+            },
+            {
+              "kind": "field",
+              "name": "websiteMax",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most websites to show. Default: all. 0 shows none. Attribute: website-max.",
+              "attribute": "website-max"
+            },
+            {
+              "kind": "field",
+              "name": "headingLevel",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "The heading level of the person's name, 2-6. Default: 3. Attribute: heading-level.",
+              "attribute": "heading-level"
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Employee information could not be loaded.'",
+              "description": "Shown when a fetch fails. Default: 'Employee information could not be loaded.' Attribute: error-text.",
+              "attribute": "error-text"
+            },
+            {
+              "kind": "field",
+              "name": "noErrorText",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows nothing when a fetch fails. The error event still fires. Attribute: no-error-text.",
+              "attribute": "no-error-text"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when a fetch starts. detail: { email, url }. Bubbles and is composed.",
+              "name": "cork-employee-teaser-fetch-start"
+            },
+            {
+              "description": "Fired when a fetch succeeds. detail: { email, data }. Bubbles and is composed.",
+              "name": "cork-employee-teaser-fetch-complete"
+            },
+            {
+              "description": "Fired when a fetch fails: a network error, an error response (e.g. 404 for an unknown email), or bad JSON. detail: { email, error, status }, where status is the response's HTTP status, if there was a response. Bubbles and is composed. A fetch replaced by a newer one (e.g. email changed again) fires no complete or error.",
+              "name": "cork-employee-teaser-fetch-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "email",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Email of the person to show. Attribute: email.",
+              "fieldName": "email"
+            },
+            {
+              "name": "host",
+              "type": {
+                "text": "string"
+              },
+              "default": "'https://library.ucdavis.edu'",
+              "description": "Origin of the website whose directory to use. Default: 'https://library.ucdavis.edu'. Attribute: host.",
+              "fieldName": "host"
+            },
+            {
+              "name": "api-path",
+              "type": {
+                "text": "string"
+              },
+              "default": "'/wp-json/ucdlib-directory/person/'",
+              "description": "Path of the directory's person endpoint, which the email is added to. Default: '/wp-json/ucdlib-directory/person/'. Attribute: api-path.",
+              "fieldName": "apiPath"
+            },
+            {
+              "name": "link",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Link for the person's name, instead of their directory profile. Attribute: link.",
+              "fieldName": "link"
+            },
+            {
+              "name": "no-auto-fetch",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Doesn't fetch when email changes. Call fetchEmployee() instead. Attribute: no-auto-fetch.",
+              "fieldName": "noAutoFetch"
+            },
+            {
+              "name": "email-max",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most email addresses to show. Default: all. 0 shows none. Attribute: email-max.",
+              "fieldName": "emailMax"
+            },
+            {
+              "name": "phone-max",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most phone numbers to show. Default: all. 0 shows none. Attribute: phone-max.",
+              "fieldName": "phoneMax"
+            },
+            {
+              "name": "website-max",
+              "type": {
+                "text": "number"
+              },
+              "default": "undefined",
+              "description": "The most websites to show. Default: all. 0 shows none. Attribute: website-max.",
+              "fieldName": "websiteMax"
+            },
+            {
+              "name": "heading-level",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "The heading level of the person's name, 2-6. Default: 3. Attribute: heading-level.",
+              "fieldName": "headingLevel"
+            },
+            {
+              "name": "error-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Employee information could not be loaded.'",
+              "description": "Shown when a fetch fails. Default: 'Employee information could not be loaded.' Attribute: error-text.",
+              "fieldName": "errorText"
+            },
+            {
+              "name": "no-error-text",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows nothing when a fetch fails. The error event still fires. Attribute: no-error-text.",
+              "fieldName": "noErrorText"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-employee-teaser"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkEmployeeTeaser",
+            "module": "package/elements/cork-employee-teaser/cork-employee-teaser.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-employee-teaser",
+          "declaration": {
+            "name": "CorkEmployeeTeaser",
+            "module": "package/elements/cork-employee-teaser/cork-employee-teaser.js"
           }
         }
       ]
@@ -789,6 +1114,154 @@
           "declaration": {
             "name": "CorkFlipFact",
             "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
+          "name": "CorkFooterCollapse",
+          "slots": [
+            {
+              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-footer-collapse'",
+                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle"
+            },
+            {
+              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-footer-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-footer-collapse",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
           }
         }
       ]
@@ -1282,154 +1755,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
-          "name": "CorkFooterCollapse",
-          "slots": [
-            {
-              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-footer-collapse'",
-                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
-            }
-          ],
-          "events": [
-            {
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle"
-            },
-            {
-              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-footer-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-footer-collapse",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-markdown/cork-markdown.js",
       "declarations": [
         {
@@ -1543,137 +1868,6 @@
           "declaration": {
             "name": "CorkMarkdown",
             "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
-          "name": "CorkNavLite",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-lite'",
-                  "description": "Tag name to register. Default: 'cork-nav-lite'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
-            },
-            {
-              "kind": "field",
-              "name": "copyFromPrimaryNav",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "attribute": "copy-from-primary-nav"
-            },
-            {
-              "kind": "field",
-              "name": "primaryNavMaxItems",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "attribute": "primary-nav-max-items"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "copy-from-primary-nav",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "fieldName": "copyFromPrimaryNav"
-            },
-            {
-              "name": "primary-nav-max-items",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "fieldName": "primaryNavMaxItems"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-lite"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-lite",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
           }
         }
       ]
@@ -1902,6 +2096,137 @@
           "declaration": {
             "name": "CorkNavFooter",
             "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
+          "name": "CorkNavLite",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-lite'",
+                  "description": "Tag name to register. Default: 'cork-nav-lite'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
+            },
+            {
+              "kind": "field",
+              "name": "copyFromPrimaryNav",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "attribute": "copy-from-primary-nav"
+            },
+            {
+              "kind": "field",
+              "name": "primaryNavMaxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "attribute": "primary-nav-max-items"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "copy-from-primary-nav",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "fieldName": "copyFromPrimaryNav"
+            },
+            {
+              "name": "primary-nav-max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "fieldName": "primaryNavMaxItems"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-lite"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-lite",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
           }
         }
       ]
@@ -2353,357 +2678,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-pager/cork-pager.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A pager for navigating through pages of results. Contains:\n- A previous button\n- A window of page numbers centered on the current page. Window size is determined by element attributes.\n- A next button\n\nItems are links if the pager is configured to make an href, or else buttons that fire cork-pager-item-click.\n\nColors follow campus's --forced-contrast custom property, so the pager adapts on dark backgrounds where appropriate classes are applied, such as 'layout-section--force-contrast'.",
-          "name": "CorkPager",
-          "slots": [
-            {
-              "description": "Not an actual slot. An optional script tag with type=\"text/link-function\", holding a link function expression (see linkFunction). Overrides the link attributes. It's read with new Function, so it needs a Content Security Policy that allows unsafe-eval (or no CSP); otherwise, use linkFunction. Reread when its text changes. See example below.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "getLink",
-              "parameters": [
-                {
-                  "name": "page",
-                  "description": "The page number.",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "return": {
-                "type": {
-                  "text": "string|null"
-                }
-              },
-              "description": "Gets the link for a page. Uses the first of these that's set:\n\n1. The linkFunction property.\n2. A link function in a child script tag with type=\"text/link-function\".\n3. basePath, useHash and pageParam. The page goes at the end of the path, e.g. '/search/2', or '#/search/2' with useHash,\nplus '?' and queryParams, if set. With pageParam, the page goes in that query parameter instead, after queryParams,\ne.g. '/search?q=cats&page=2'. With pageParam and no basePath, the link is only a query string, e.g. '?page=2', which keeps the current path.\n\nWith none of them, pages have no link."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-pager'",
-                  "description": "Tag name to register. Default: 'cork-pager'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "basePath",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "For link construction. Path that page links start with, e.g. '/search' makes '/search/2'. Used when neither linkFunction nor the script tag is set. Combines with useHash, queryParams and pageParam, e.g. '#/search/2', '/search/2?q=cats', or '/search?q=cats&page=2'. Attribute: base-path.",
-              "attribute": "base-path"
-            },
-            {
-              "kind": "field",
-              "name": "queryParams",
-              "privacy": "public",
-              "type": {
-                "text": "Object|URLSearchParams"
-              },
-              "default": "{}",
-              "description": "For link construction. Query parameters added to page links, as a plain object, e.g. { q: 'cats' }, or a URLSearchParams instance. Set a new value to update the links: changing a URLSearchParams in place won't. Attribute: query-params, a query string, e.g. 'q=cats' (a leading '?' is ignored), converted to a URLSearchParams.",
-              "attribute": "query-params"
-            },
-            {
-              "kind": "field",
-              "name": "useHash",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "For link construction. Makes page links hash links, e.g. '#/search/2'. Attribute: use-hash.",
-              "attribute": "use-hash"
-            },
-            {
-              "kind": "field",
-              "name": "pageParam",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "For link construction. Puts the page in this query parameter, rather than at the end of the path, e.g. 'page' makes '/search?page=2'. Replaces the parameter if queryParams has it. Attribute: page-param.",
-              "attribute": "page-param"
-            },
-            {
-              "kind": "field",
-              "name": "navAriaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Pagination'",
-              "description": "Label for the nav. Default: 'Pagination'. Attribute: nav-aria-label.",
-              "attribute": "nav-aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "linkFunction",
-              "privacy": "public",
-              "type": {
-                "text": "Function"
-              },
-              "default": "null",
-              "description": "For link construction. Called with (page, pager), returns the link, or nothing for no link. Overrides the script tag and the link attributes. Property only."
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
-            },
-            {
-              "kind": "field",
-              "name": "currentPage",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "The current page. Default: 1. Attribute: current-page.",
-              "attribute": "current-page"
-            },
-            {
-              "kind": "field",
-              "name": "maxPage",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "The number of pages. Default: 1. Attribute: max-page.",
-              "attribute": "max-page"
-            },
-            {
-              "kind": "field",
-              "name": "visibleLinkCount",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "How many page numbers to show, including the first and last. Default: 7. Attribute: visible-link-count.",
-              "attribute": "visible-link-count"
-            },
-            {
-              "kind": "field",
-              "name": "noEllipses",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "By default, the first and last pages are always shown, and an ellipses stands in for each run of hidden pages (a run of just one page shows that page instead). This shows only a window of visibleLinkCount pages, without the first and last pages and ellipses. Attribute: no-ellipses.",
-              "attribute": "no-ellipses"
-            },
-            {
-              "kind": "field",
-              "name": "staticEllipses",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Makes ellipses plain text, rather than links to the hidden page next to the shown ones. Attribute: static-ellipses.",
-              "attribute": "static-ellipses"
-            },
-            {
-              "kind": "field",
-              "name": "onlyMini",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Always shows the mini view: prev, \"Page X of Y\", and next. Attribute: only-mini.",
-              "attribute": "only-mini"
-            },
-            {
-              "kind": "field",
-              "name": "noMini",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "By default, the pager switches to the mini view below 768px wide (the element's own width, not the window's). This turns that off. Attribute: no-mini.",
-              "attribute": "no-mini"
-            },
-            {
-              "kind": "field",
-              "name": "noMaxOnMini",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Leaves \"of Y\" out of the mini view's \"Page X of Y\". Attribute: no-max-on-mini.",
-              "attribute": "no-max-on-mini"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-pager-item-click",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when a page, ellipses, prev or next link or button is clicked, whether or not the pager has links. Bubbles and is composed. Not fired for disabled buttons, or for link clicks with a modifier key or a non-primary button (e.g. ctrl/cmd-click to open a new tab), which are left to the browser. - detail.item: the clicked PagerItem (see below). - detail.page: the page it goes to. The pager doesn't change currentPage itself: set it in response, or from your router. - detail.originalEvent: the click event, e.g. to call preventDefault() on a link for an SPA router."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "current-page",
-              "type": {
-                "text": "number"
-              },
-              "description": "The current page. Default: 1. Attribute: current-page.",
-              "fieldName": "currentPage"
-            },
-            {
-              "name": "max-page",
-              "type": {
-                "text": "number"
-              },
-              "description": "The number of pages. Default: 1. Attribute: max-page.",
-              "fieldName": "maxPage"
-            },
-            {
-              "name": "visible-link-count",
-              "type": {
-                "text": "number"
-              },
-              "description": "How many page numbers to show, including the first and last. Default: 7. Attribute: visible-link-count.",
-              "fieldName": "visibleLinkCount"
-            },
-            {
-              "name": "no-ellipses",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "By default, the first and last pages are always shown, and an ellipses stands in for each run of hidden pages (a run of just one page shows that page instead). This shows only a window of visibleLinkCount pages, without the first and last pages and ellipses. Attribute: no-ellipses.",
-              "fieldName": "noEllipses"
-            },
-            {
-              "name": "static-ellipses",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Makes ellipses plain text, rather than links to the hidden page next to the shown ones. Attribute: static-ellipses.",
-              "fieldName": "staticEllipses"
-            },
-            {
-              "name": "only-mini",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Always shows the mini view: prev, \"Page X of Y\", and next. Attribute: only-mini.",
-              "fieldName": "onlyMini"
-            },
-            {
-              "name": "no-mini",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "By default, the pager switches to the mini view below 768px wide (the element's own width, not the window's). This turns that off. Attribute: no-mini.",
-              "fieldName": "noMini"
-            },
-            {
-              "name": "no-max-on-mini",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Leaves \"of Y\" out of the mini view's \"Page X of Y\". Attribute: no-max-on-mini.",
-              "fieldName": "noMaxOnMini"
-            },
-            {
-              "name": "base-path",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "For link construction. Path that page links start with, e.g. '/search' makes '/search/2'. Used when neither linkFunction nor the script tag is set. Combines with useHash, queryParams and pageParam, e.g. '#/search/2', '/search/2?q=cats', or '/search?q=cats&page=2'. Attribute: base-path.",
-              "fieldName": "basePath"
-            },
-            {
-              "name": "query-params",
-              "type": {
-                "text": "Object|URLSearchParams"
-              },
-              "default": "{}",
-              "description": "For link construction. Query parameters added to page links, as a plain object, e.g. { q: 'cats' }, or a URLSearchParams instance. Set a new value to update the links: changing a URLSearchParams in place won't. Attribute: query-params, a query string, e.g. 'q=cats' (a leading '?' is ignored), converted to a URLSearchParams.",
-              "fieldName": "queryParams"
-            },
-            {
-              "name": "use-hash",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "For link construction. Makes page links hash links, e.g. '#/search/2'. Attribute: use-hash.",
-              "fieldName": "useHash"
-            },
-            {
-              "name": "page-param",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "For link construction. Puts the page in this query parameter, rather than at the end of the path, e.g. 'page' makes '/search?page=2'. Replaces the parameter if queryParams has it. Attribute: page-param.",
-              "fieldName": "pageParam"
-            },
-            {
-              "name": "nav-aria-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Pagination'",
-              "description": "Label for the nav. Default: 'Pagination'. Attribute: nav-aria-label.",
-              "fieldName": "navAriaLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-pager"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPager",
-            "module": "package/elements/cork-pager/cork-pager.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-pager",
-          "declaration": {
-            "name": "CorkPager",
-            "module": "package/elements/cork-pager/cork-pager.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-nav-tabs/cork-nav-tabs.js",
       "declarations": [
         {
@@ -3110,6 +3084,357 @@
           "declaration": {
             "name": "CorkPanelMobileCollapse",
             "module": "package/elements/cork-panel-mobile-collapse/cork-panel-mobile-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-pager/cork-pager.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A pager for navigating through pages of results. Contains:\n- A previous button\n- A window of page numbers centered on the current page. Window size is determined by element attributes.\n- A next button\n\nItems are links if the pager is configured to make an href, or else buttons that fire cork-pager-item-click.\n\nColors follow campus's --forced-contrast custom property, so the pager adapts on dark backgrounds where appropriate classes are applied, such as 'layout-section--force-contrast'.",
+          "name": "CorkPager",
+          "slots": [
+            {
+              "description": "Not an actual slot. An optional script tag with type=\"text/link-function\", holding a link function expression (see linkFunction). Overrides the link attributes. It's read with new Function, so it needs a Content Security Policy that allows unsafe-eval (or no CSP); otherwise, use linkFunction. Reread when its text changes. See example below.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "getLink",
+              "parameters": [
+                {
+                  "name": "page",
+                  "description": "The page number.",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "string|null"
+                }
+              },
+              "description": "Gets the link for a page. Uses the first of these that's set:\n\n1. The linkFunction property.\n2. A link function in a child script tag with type=\"text/link-function\".\n3. basePath, useHash and pageParam. The page goes at the end of the path, e.g. '/search/2', or '#/search/2' with useHash,\nplus '?' and queryParams, if set. With pageParam, the page goes in that query parameter instead, after queryParams,\ne.g. '/search?q=cats&page=2'. With pageParam and no basePath, the link is only a query string, e.g. '?page=2', which keeps the current path.\n\nWith none of them, pages have no link."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-pager'",
+                  "description": "Tag name to register. Default: 'cork-pager'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "basePath",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For link construction. Path that page links start with, e.g. '/search' makes '/search/2'. Used when neither linkFunction nor the script tag is set. Combines with useHash, queryParams and pageParam, e.g. '#/search/2', '/search/2?q=cats', or '/search?q=cats&page=2'. Attribute: base-path.",
+              "attribute": "base-path"
+            },
+            {
+              "kind": "field",
+              "name": "queryParams",
+              "privacy": "public",
+              "type": {
+                "text": "Object|URLSearchParams"
+              },
+              "default": "{}",
+              "description": "For link construction. Query parameters added to page links, as a plain object, e.g. { q: 'cats' }, or a URLSearchParams instance. Set a new value to update the links: changing a URLSearchParams in place won't. Attribute: query-params, a query string, e.g. 'q=cats' (a leading '?' is ignored), converted to a URLSearchParams.",
+              "attribute": "query-params"
+            },
+            {
+              "kind": "field",
+              "name": "useHash",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For link construction. Makes page links hash links, e.g. '#/search/2'. Attribute: use-hash.",
+              "attribute": "use-hash"
+            },
+            {
+              "kind": "field",
+              "name": "pageParam",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For link construction. Puts the page in this query parameter, rather than at the end of the path, e.g. 'page' makes '/search?page=2'. Replaces the parameter if queryParams has it. Attribute: page-param.",
+              "attribute": "page-param"
+            },
+            {
+              "kind": "field",
+              "name": "navAriaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Pagination'",
+              "description": "Label for the nav. Default: 'Pagination'. Attribute: nav-aria-label.",
+              "attribute": "nav-aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "linkFunction",
+              "privacy": "public",
+              "type": {
+                "text": "Function"
+              },
+              "default": "null",
+              "description": "For link construction. Called with (page, pager), returns the link, or nothing for no link. Overrides the script tag and the link attributes. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
+            },
+            {
+              "kind": "field",
+              "name": "currentPage",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page. Default: 1. Attribute: current-page.",
+              "attribute": "current-page"
+            },
+            {
+              "kind": "field",
+              "name": "maxPage",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages. Default: 1. Attribute: max-page.",
+              "attribute": "max-page"
+            },
+            {
+              "kind": "field",
+              "name": "visibleLinkCount",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many page numbers to show, including the first and last. Default: 7. Attribute: visible-link-count.",
+              "attribute": "visible-link-count"
+            },
+            {
+              "kind": "field",
+              "name": "noEllipses",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "By default, the first and last pages are always shown, and an ellipses stands in for each run of hidden pages (a run of just one page shows that page instead). This shows only a window of visibleLinkCount pages, without the first and last pages and ellipses. Attribute: no-ellipses.",
+              "attribute": "no-ellipses"
+            },
+            {
+              "kind": "field",
+              "name": "staticEllipses",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes ellipses plain text, rather than links to the hidden page next to the shown ones. Attribute: static-ellipses.",
+              "attribute": "static-ellipses"
+            },
+            {
+              "kind": "field",
+              "name": "onlyMini",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Always shows the mini view: prev, \"Page X of Y\", and next. Attribute: only-mini.",
+              "attribute": "only-mini"
+            },
+            {
+              "kind": "field",
+              "name": "noMini",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "By default, the pager switches to the mini view below 768px wide (the element's own width, not the window's). This turns that off. Attribute: no-mini.",
+              "attribute": "no-mini"
+            },
+            {
+              "kind": "field",
+              "name": "noMaxOnMini",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leaves \"of Y\" out of the mini view's \"Page X of Y\". Attribute: no-max-on-mini.",
+              "attribute": "no-max-on-mini"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-pager-item-click",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when a page, ellipses, prev or next link or button is clicked, whether or not the pager has links. Bubbles and is composed. Not fired for disabled buttons, or for link clicks with a modifier key or a non-primary button (e.g. ctrl/cmd-click to open a new tab), which are left to the browser. - detail.item: the clicked PagerItem (see below). - detail.page: the page it goes to. The pager doesn't change currentPage itself: set it in response, or from your router. - detail.originalEvent: the click event, e.g. to call preventDefault() on a link for an SPA router."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "current-page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The current page. Default: 1. Attribute: current-page.",
+              "fieldName": "currentPage"
+            },
+            {
+              "name": "max-page",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of pages. Default: 1. Attribute: max-page.",
+              "fieldName": "maxPage"
+            },
+            {
+              "name": "visible-link-count",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many page numbers to show, including the first and last. Default: 7. Attribute: visible-link-count.",
+              "fieldName": "visibleLinkCount"
+            },
+            {
+              "name": "no-ellipses",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "By default, the first and last pages are always shown, and an ellipses stands in for each run of hidden pages (a run of just one page shows that page instead). This shows only a window of visibleLinkCount pages, without the first and last pages and ellipses. Attribute: no-ellipses.",
+              "fieldName": "noEllipses"
+            },
+            {
+              "name": "static-ellipses",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Makes ellipses plain text, rather than links to the hidden page next to the shown ones. Attribute: static-ellipses.",
+              "fieldName": "staticEllipses"
+            },
+            {
+              "name": "only-mini",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Always shows the mini view: prev, \"Page X of Y\", and next. Attribute: only-mini.",
+              "fieldName": "onlyMini"
+            },
+            {
+              "name": "no-mini",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "By default, the pager switches to the mini view below 768px wide (the element's own width, not the window's). This turns that off. Attribute: no-mini.",
+              "fieldName": "noMini"
+            },
+            {
+              "name": "no-max-on-mini",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Leaves \"of Y\" out of the mini view's \"Page X of Y\". Attribute: no-max-on-mini.",
+              "fieldName": "noMaxOnMini"
+            },
+            {
+              "name": "base-path",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For link construction. Path that page links start with, e.g. '/search' makes '/search/2'. Used when neither linkFunction nor the script tag is set. Combines with useHash, queryParams and pageParam, e.g. '#/search/2', '/search/2?q=cats', or '/search?q=cats&page=2'. Attribute: base-path.",
+              "fieldName": "basePath"
+            },
+            {
+              "name": "query-params",
+              "type": {
+                "text": "Object|URLSearchParams"
+              },
+              "default": "{}",
+              "description": "For link construction. Query parameters added to page links, as a plain object, e.g. { q: 'cats' }, or a URLSearchParams instance. Set a new value to update the links: changing a URLSearchParams in place won't. Attribute: query-params, a query string, e.g. 'q=cats' (a leading '?' is ignored), converted to a URLSearchParams.",
+              "fieldName": "queryParams"
+            },
+            {
+              "name": "use-hash",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For link construction. Makes page links hash links, e.g. '#/search/2'. Attribute: use-hash.",
+              "fieldName": "useHash"
+            },
+            {
+              "name": "page-param",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For link construction. Puts the page in this query parameter, rather than at the end of the path, e.g. 'page' makes '/search?page=2'. Replaces the parameter if queryParams has it. Attribute: page-param.",
+              "fieldName": "pageParam"
+            },
+            {
+              "name": "nav-aria-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Pagination'",
+              "description": "Label for the nav. Default: 'Pagination'. Attribute: nav-aria-label.",
+              "fieldName": "navAriaLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-pager"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPager",
+            "module": "package/elements/cork-pager/cork-pager.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-pager",
+          "declaration": {
+            "name": "CorkPager",
+            "module": "package/elements/cork-pager/cork-pager.js"
           }
         }
       ]

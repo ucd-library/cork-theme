@@ -125,7 +125,8 @@ class Styles {
   /**
    * @description Builds our stylesheet, ucdlib-sass/style-ucdlib.scss to css/style-ucdlib.css.
    * Images become custom properties (see _resolveImages), and a subset of Font Awesome with just the icons it uses
-   * is added at the top (see _iconFont). The icon font is also written on its own, to css/font-awesome-subset.css.
+   * is added at the top (see _iconFont). The icon font is also written on its own, to css/font-awesome-subset.css,
+   * which the lit build also writes as js/font-awesome-subset.css.js.
    * Also builds css/fonts.css from ucdlib-sass/fonts.scss: the theme fonts, which style-ucdlib.css leaves out,
    * loaded from the hosted cork-theme app.
    * @param {Object} opts - Command options (none yet).
@@ -498,6 +499,23 @@ ${fontFaces.join('\n')}
         quiet: true
       });
       count++;
+    }
+
+    // The Font Awesome subset from ucdlib-css, as a module for elements that show campus's icons without the global stylesheet.
+    // A shadow root ignores @font-face, so they adopt it into the document
+    const iconSource = 'css/font-awesome-subset.css';
+    try {
+      const iconCss = await fs.readFile(path.join(STYLES_DIR, iconSource), 'utf8');
+      const dest = 'js/font-awesome-subset.css.js';
+      await this._write(dest, this._toLitModule(iconCss.replace(/^\/\*[\s\S]*?\*\/\s*/, '')), {
+        command: 'lit',
+        source: `${iconSource} (built by ucdlib-css)`,
+        importPath: `${STYLES_IMPORT_PATH}/${dest}`,
+        quiet: true
+      });
+      count++;
+    } catch (e) {
+      console.warn(`Warning: ${iconSource} not found, so js/font-awesome-subset.css.js wasn't written. Run ucdlib-css first.`);
     }
     console.log(`Wrote ${count} modules to styles/js/`);
   }

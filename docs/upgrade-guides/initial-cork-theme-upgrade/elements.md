@@ -39,6 +39,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | `ucd-theme-list-accordion` | `cork-accordion`. See [cork-accordion](#cork-accordion). |
 | `ucd-theme-brand-textbox` | `cork-brand-textbox`. See [cork-brand-textbox](#cork-brand-textbox). |
 | `ucd-theme-collapse` | `cork-collapse`. See [cork-collapse](#cork-collapse). |
+| `ucdlib-author-profile` | `cork-employee-teaser`. See [cork-employee-teaser](#cork-employee-teaser). |
 | `ucd-theme-image-gallery` | `cork-image-gallery`. See [cork-image-gallery](#cork-image-gallery). |
 | `ucd-theme-slim-select` | `cork-select`. See [cork-select](#cork-select). |
 | (new element; replaces the `.slideshow` class with hand-rolled JS) | `cork-slideshow`. See [cork-slideshow](#cork-slideshow). |
@@ -840,3 +841,43 @@ The `<select>` itself now also fires native `change` and `input` events when the
 - Web Awesome registers `wa-select` when it's imported. An app that also loads its own copy of Web Awesome's select will get a registration error.
 
 See the [reference](../../reference/elements/cork-select.md) for every property.
+
+## cork-employee-teaser
+
+Replaces `ucdlib-author-profile`. It still shows a person from the library website's directory, fetched by email, but it's been rewritten: it uses campus's teaser styles (`vm-teaser`), and doesn't need the theme's global stylesheet.
+
+### Steps
+
+1. Change the import to `@ucd-lib/cork-theme/elements/cork-employee-teaser`, and the tag:
+
+   ```html
+   <!-- Before -->
+   <ucdlib-author-profile email="someone@ucdavis.edu" sidebar></ucdlib-author-profile>
+
+   <!-- After -->
+   <cork-employee-teaser email="someone@ucdavis.edu"></cork-employee-teaser>
+   ```
+
+2. Check `host`. It's the whole origin of the website whose directory to use, and now defaults to `https://library.ucdavis.edu`, instead of the page's own origin, so apps on other hosts can usually drop it.
+3. Remove `sidebar`. The layout now follows the element's own width: the photo is beside the text, or above it when the element is narrow.
+4. If your code read the old per-field properties (e.g. `nameFirst`, `contactEmail`), read `data` instead: the directory's response, as is.
+
+### Changes
+
+| Old | New |
+| --- | --- |
+| A property per field (`nameFirst`, `nameLast`, `positionTitle`, `contactEmail`, …) | `data`, the directory's response. Set it yourself to show a person without a fetch. |
+| `link`, set from the response | `link` overrides the name's link. By default it's the person's directory profile. |
+| `sidebar` | Removed. A container query stacks the photo above the text when the element is narrower than 400px. |
+| `host` defaulted to the page's origin | Defaults to `https://library.ucdavis.edu`. |
+| A grey loading skeleton | Nothing is shown while loading. |
+| "Person does not exist!" on an error | "Employee information could not be loaded." Change it with `error-text`, or show nothing with `no-error-text`. |
+| No events | `cork-employee-teaser-fetch-start` (`{ email, url }`), `-fetch-complete` (`{ email, data }`) and `-fetch-error` (`{ email, error, status }`). |
+| Always fetched when `email` changed | Still does, unless `no-auto-fetch` is set. Then call `fetchEmployee()`. |
+| The first phone and email, and an appointment link | Every email, phone and website (the website wasn't shown before), and the appointment link, in the library website's order. Limit them with `email-max`, `phone-max` and `website-max` (`0` shows none). Labels, `ariaLabel` and `additionalText` from the directory are used. |
+| — | The person's library (e.g. Shields Library), on a line below the contact links. |
+| Position and one department | Position and every department (`departments`). |
+| Photo alt text "First_Last_Img" | Empty alt text: the name is right beside the photo. |
+| Name in an `h4` | An `h3`. Change it with `heading-level`. |
+
+See the [reference](../../reference/elements/cork-employee-teaser.md) for every property.

@@ -6,8 +6,7 @@
 import { WaitController } from '@ucd-lib/cork-theme/utils/controllers';
 ```
 
-Lit controller with async helpers for waiting: for a time, for the host's next update, for animation frames,
-or for a host property to reach a value.
+Lit controller with async helpers for common waiting tasks.
 
 ## Contents
 

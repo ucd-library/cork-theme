@@ -11,6 +11,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-brand-textbox](elements/cork-brand-textbox.md): A box with a brand color background, with an optional button that collapses it to a slim bar.
 - [cork-branding-bar](elements/cork-branding-bar.md): The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage.
 - [cork-collapse](elements/cork-collapse.md): A box with a title bar that shows and hides its content.
+- [cork-employee-teaser](elements/cork-employee-teaser.md): A teaser for a library employee, from the library website's directory.
 - [cork-flip-fact](elements/cork-flip-fact.md): A square card with a stat and icon on the front, that flips to show more about it on the back.
 - [cork-footer-collapse](elements/cork-footer-collapse.md): Content for the page footer, with an optional title above it, that collapses on narrow screens like [`cork-nav-footer`](elements/cork-nav-footer.md).
 - [cork-header](elements/cork-header.md): The primary site header component that accepts various slotted header components and controls their visibility in the nav tray.
@@ -46,6 +47,6 @@ or `docs jsdoc <name>` for one page.
   - [PageWidthController](utils/controllers/PageWidthController.md): Sets the theme's page width CSS custom property (--page-width), and keeps it current as the window resizes.
   - [PopoverController](utils/controllers/PopoverController.md): Lit controller that wires up a button and a popover, using the native Popover API.
   - [ScriptPropsController](utils/controllers/ScriptPropsController.md): Lit controller that sets the host's properties from a JSON script tag in its light DOM.
-  - [WaitController](utils/controllers/WaitController.md): Lit controller with async helpers for waiting: for a time, for the host's next update, for animation frames, or for a host property to reach a value.
+  - [WaitController](utils/controllers/WaitController.md): Lit controller with async helpers for common waiting tasks.
 - [layout](utils/layout.md): `toGridRows`
 - [mixins](utils/mixins.md): `MainDomElementMixin`

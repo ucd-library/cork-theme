@@ -10,6 +10,7 @@ import * as corkAccordion from './cork-accordion.js';
 import * as corkBrandTextbox from './cork-brand-textbox.js';
 import * as corkBrandingBar from './cork-branding-bar.js';
 import * as corkCollapse from './cork-collapse.js';
+import * as corkEmployeeTeaser from './cork-employee-teaser.js';
 import * as corkFooterCollapse from './cork-footer-collapse.js';
 import * as corkFlipFact from './cork-flip-fact.js';
 import * as corkHeader from './cork-header.js';
@@ -37,6 +38,7 @@ export default {
   'cork-brand-textbox': corkBrandTextbox,
   'cork-branding-bar': corkBrandingBar,
   'cork-collapse': corkCollapse,
+  'cork-employee-teaser': corkEmployeeTeaser,
   'cork-footer-collapse': corkFooterCollapse,
   'cork-flip-fact': corkFlipFact,
   'cork-header': corkHeader,
