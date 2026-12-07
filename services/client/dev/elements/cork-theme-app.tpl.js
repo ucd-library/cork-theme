@@ -21,6 +21,7 @@ return html`
       <cork-theme-page-utils page-id="utils"></cork-theme-page-utils>
       <cork-theme-page-utils-single page-id="utils-single"></cork-theme-page-utils-single>
       <cork-theme-page-controllers-single page-id="controllers-single"></cork-theme-page-controllers-single>
+      <cork-theme-page-extensions-single page-id="extensions-single"></cork-theme-page-extensions-single>
     </cork-pages>
   </main>
   ${renderFooter.call(this)}
@@ -106,7 +107,7 @@ function renderHeader(){
       </ul>
     </cork-primary-nav>
     <cork-quick-links highlight two-columns header-component-label="Extensions">
-      <a href="#">Cork App Utils</a>
+      <a href="/extensions/cork-app-utils">Cork App Utils</a>
       <a href="#">Cork Icon</a>
       <a href="#">Cork Build</a>
       <a href="#">SPA Middleware</a>

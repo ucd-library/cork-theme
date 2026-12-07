@@ -33,3 +33,22 @@ local_dev_exec() {
 
   docker compose -f "$LOCAL_DEV_COMPOSE_FILE" exec $tty_flag "$service" "$@"
 }
+
+# Points the app container's node_modules/@ucd-lib/cork-theme at the local package (/services), so extensions that depend on
+# cork-theme use the local copy, not the published one npm installs for them. npm replaces the link when it installs, so run this after it.
+# usage: link_local_cork_theme
+link_local_cork_theme() {
+  local_dev_exec app sh -c 'mkdir -p /services/node_modules/@ucd-lib && rm -rf /services/node_modules/@ucd-lib/cork-theme && ln -s /services /services/node_modules/@ucd-lib/cork-theme'
+}
+
+# The local dev compose override, written by link-extension.sh to mount sibling extension checkouts. Gitignored.
+LOCAL_DEV_OVERRIDE_FILE="$LOCAL_DEV_DIR/compose.override.yaml"
+
+# Prints the extensions in services/package-tools/extensions.json, one per line: slug, package name and repo folder, separated by spaces.
+# usage: list_extensions
+list_extensions() {
+  local_dev_exec app node -e '
+    const list = JSON.parse(require("fs").readFileSync("/services/package-tools/extensions.json", "utf8"));
+    list.forEach(ext => console.log([ext.slug, ext.name, ext.repo || ext.slug].join(" ")));
+  '
+}

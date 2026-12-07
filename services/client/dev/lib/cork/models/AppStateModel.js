@@ -38,6 +38,9 @@ class AppStateModelImpl extends AppStateModel {
         page += '-single';
       }
 
+      // one page for the extension list, each extension's index, and its other pages
+      if ( page === 'extensions' ) page = 'extensions-single';
+
       if ( page === 'utils-single' && update.location.path?.[1] === 'controllers' && update.location.path?.length === 3 ) {
         page = 'controllers-single';
       }

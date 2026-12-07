@@ -15,6 +15,7 @@ if( !Array.isArray(configs) ) configs = [configs];
 
 configs.forEach((config, index) => {
   webpackUtils.addCssLoader(config);
+  webpackUtils.watchExtensions(config);
 });
 
 export default configs;

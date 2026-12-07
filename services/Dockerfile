@@ -19,6 +19,9 @@ COPY services/package.json .
 COPY services/package-lock.json .
 RUN npm install
 
+# Extensions that depend on cork-theme get the local package, not the published one npm installs for them
+RUN mkdir -p node_modules/@ucd-lib && rm -rf node_modules/@ucd-lib/cork-theme && ln -s /services node_modules/@ucd-lib/cork-theme
+
 # Copy source code
 COPY services/client ./client
 COPY services/package ./package

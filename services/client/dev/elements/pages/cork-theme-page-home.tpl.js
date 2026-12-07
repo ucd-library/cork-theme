@@ -59,7 +59,7 @@ export function render() {
                   </div>
                   <div class="alignable-promo__buttons">
                     <a href="#" class="btn btn--primary btn--round">Get Started</a>
-                    <a href="/docs/" class="btn btn--invert  btn--round">I'm an AI agent!</a>
+                    <a href="/llms.txt" class="btn btn--invert  btn--round">I'm an AI agent!</a>
                   </div>
                 </div>
               </div>

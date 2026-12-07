@@ -150,11 +150,83 @@ import AppStateController from './AppStateController.js';
 
 The indexes, `docs/reference/readme.md` and `docs/reference/utils/controllers/readme.md`, are rebuilt every time.
 
+`docs run-all` also builds the extensions' pages (see [Extensions](#extensions)) and `docs/llms.txt`, an index of every markdown page with its URL on the docs site (served at `/llms.txt`), so a person or an AI agent can find any page from one file. Build them alone with `docs extensions` and `docs llms`.
+
 #### Custom Element Manifest
 
 `docs cem` builds `services/package/custom-elements.json`, the [Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest) for the elements. It's published with the package (`customElements` in `package.json`), and read by tools such as IDE custom data generators, Storybook and api-viewer. It's made by `@custom-elements-manifest/analyzer`, with the config and plugins in `services/package-tools/lib/cem/`. 
 
 The analyzer's own plugins are extended with ours, which read this package's patterns: tag names from `static define()`, superclasses from `Mixin(LitElement).with(...)`, lowercase primitive types (`boolean`, not `Boolean`), and no private (`_`) members.
+
+### Extensions
+
+Extensions are packages that work with cork-theme, and are part of the overall UC Davis Library front-end stack, but are installed separately, such as `@ucd-lib/cork-app-utils`. cork-theme never imports one: elements reach them loosely, e.g. `AppStateController` finds cork-app-state through cork-app-utils' global registry, and does nothing without it. cork-theme declares the versions it works with as optional `peerDependencies` in `services/package.json`.
+
+Their docs are part of the docs site, under the Extensions menu, generated from the version installed here.
+
+#### Adding an extension
+
+1. Install it as a dev dependency: `./devops/cmds/run-npm.sh install --save-dev @ucd-lib/cork-app-utils`
+2. List it in `services/package-tools/extensions.json`:
+
+   ```json
+   { "name": "@ucd-lib/cork-app-utils", "slug": "cork-app-utils", "repo": "cork-app-utils" }
+   ```
+
+   `slug` is its folder in the docs (`docs/reference/extensions/<slug>/`) and its URL (`/extensions/<slug>`). `repo` is the folder name of its local checkout, for `link-extension.sh`.
+3. In the extension, say what to document, with a `corkTheme` field in its `package.json`:
+
+   ```json
+   "corkTheme": {
+     "title": "Cork App Utils",
+     "docs": ["index.js", "lib/*.js"],
+     "guides": ["README.md"]
+   }
+   ```
+
+   - `docs`: globs of the source files to document. Each file with documented exports gets a page. Write its JSDoc as cork-theme's is written.
+   - `guides`: markdown files to copy in. The default is `README.md`. Images they link to are copied with them, and links to other files in the repo point to the repo (from `repository` in its `package.json`).
+   - `elements` and `demos` are reserved, for extensions with elements.
+
+   Until a release of the extension has the field, `extensions.json` can hold a `fallback` with the same keys.
+4. Add it to the Extensions menu (the `cork-quick-links` in `services/client/dev/elements/cork-theme-app.tpl.js`), linking to `/extensions/<slug>`.
+5. Generate the docs: `./devops/cmds/run-package-tool.sh docs run-all` (or `docs extensions <slug>` for just its pages).
+
+#### cork-theme's own notes about an extension
+
+Write them in `docs/extensions/<slug>/`, which the generator never touches, so it will not be automatically overwritten. `readme.md` is shown at the top of the extension's index page, under "With cork-theme", with its own title left out. Any other pages are linked from the index page. Use them for what's only true in cork-theme, e.g. which elements work with the extension, or other ways cork-theme offers to do the same thing.
+
+#### Developing an extension locally
+
+Clone it next to the cork-theme directory (e.g. `../cork-app-utils`), then:
+
+```bash
+./devops/cmds/link-extension.sh cork-app-utils   # or several, or --all
+./devops/cmds/link-extension.sh --status
+./devops/cmds/link-extension.sh --unlink         # back to the installed versions
+```
+
+This mounts the checkout over the installed copy in the container's `node_modules`, so the docs site, its watch and `docs extensions` use your working copy. The checkout's own `node_modules` is hidden, and its dependencies come from the container's install: if you add a dependency to the extension, install it in the container too. The mounts are written to `devops/compose/cork-theme-local-dev/compose.override.yaml` (gitignored), which docker compose reads with `compose.yaml`. Linking recreates the container, so start `start-app.sh` and `watch-client.sh` again afterwards. Set `CORK_EXTENSIONS_DIR` if your checkouts aren't next to cork-theme.
+
+In the container, `node_modules/@ucd-lib/cork-theme` points to the local package (`/services`), so an extension that depends on cork-theme uses your local copy, not the published one npm installs for it. `run-npm.sh` and the Dockerfile put the link back after each install.
+
+#### Releasing an extension's changes to the docs site
+
+Release the extension, then:
+
+```bash
+./devops/cmds/update-extension.sh cork-app-utils   # or --all
+```
+
+It installs the latest release, regenerates the docs, warns if the new version is outside cork-theme's peer range for it, and lists what changed. Review, commit and deploy. Each extension's index page records the version it documents, and `docs jsdoc` warns when that isn't the installed version.
+
+#### Peer ranges
+
+cork-theme declares a caret range for each extension it works with, e.g. `"@ucd-lib/cork-app-state": "^3.0.0"`. Change it when an extension has a major release (widen it, e.g. `"^3.0.0 || ^4.0.0"`, or move it, which is a breaking change for apps on the old version), or when cork-theme starts needing something added in a minor release (raise the floor). `update-extension.sh` warns about the first.
+
+### Docs in the npm package
+
+The published package includes the docs, under `docs/`: the reference (with extensions), the extension notes, the upgrade guides and `llms.txt`. `npm pack` and `npm publish` copy them from the repo's `docs/` into `services/docs/` (gitignored) just before packing, and remove them after.
 
 ### Element Demos
 

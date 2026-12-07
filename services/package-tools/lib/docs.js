@@ -7,8 +7,16 @@ import { parse } from 'comment-parser';
 const PACKAGE_DIR = fileURLToPath(new URL('../../package/', import.meta.url));
 const ELEMENTS_DIR = path.join(PACKAGE_DIR, 'elements');
 const UTILS_DIR = path.join(PACKAGE_DIR, 'utils');
-const REFERENCE_DIR = fileURLToPath(new URL('../../../docs/reference/', import.meta.url));
+const DOCS_DIR = fileURLToPath(new URL('../../../docs/', import.meta.url));
+const REFERENCE_DIR = path.join(DOCS_DIR, 'reference');
 const SERVICES_DIR = path.dirname(PACKAGE_DIR.replace(/\/$/, ''));
+
+// Extensions: the packages documented alongside the theme (see extensions()), and cork-theme's own hand-written docs about them
+const EXTENSIONS_CONFIG = fileURLToPath(new URL('../extensions.json', import.meta.url));
+const THEME_EXTENSION_DOCS_DIR = path.join(DOCS_DIR, 'extensions');
+
+// How an extension's generated index page records the version it documents, e.g. '**Documented version:** 6.6.0'
+const VERSION_STAMP = /^\*\*Documented version:\*\* (\S+)/m;
 const CEM_CONFIG = fileURLToPath(new URL('./cem/custom-elements-manifest.config.js', import.meta.url));
 
 // How apps import the package, via its exports
@@ -76,13 +84,16 @@ const NOT_METHODS = ['if', 'for', 'while', 'switch', 'return', 'catch', 'functio
 class Docs {
 
   /**
-   * @description Runs every docs build. Add new builds here as they are created.
+   * @description Runs every docs build: extension pages, then the package's reference pages (whose index lists the extensions),
+   * the Custom Elements Manifest, and docs/llms.txt (which lists every page). Add new builds here as they are created.
    * @param {Object} opts - Command options, passed to each build.
    * @returns {Promise<void>}
    */
   async runAll(opts={}) {
+    await this.extensions([], opts);
     await this.jsdoc([], opts);
     await this.cem(opts);
+    await this.llms(opts);
   }
 
   /**
@@ -103,9 +114,430 @@ class Docs {
   }
 
   /**
+   * @description Builds the reference pages for the extensions listed in extensions.json, into docs/reference/extensions/<slug>/,
+   * from the version installed in node_modules (or the extension's local checkout, when linked with devops/cmds/link-extension.sh).
+   *
+   * What's documented comes from the corkTheme field in the extension's package.json, or the entry's fallback if it has none:
+   * - title: the extension's name on its pages.
+   * - docs: globs of the source files to document, relative to the package. Each file with documented exports gets a page.
+   * - guides: markdown files to copy in, e.g. README.md (the default when there's no guides list).
+   *
+   * The extension's index page has its version, then cork-theme's own notes about it, from docs/extensions/<slug>/readme.md if there is one,
+   * then its guides, any other pages in docs/extensions/<slug>/, and its reference pages. The folder is cleared first.
+   * @param {String[]} slugs - Extensions to build, by slug (e.g. 'cork-app-utils'). Empty builds all.
+   * @param {Object} opts - Command options.
+   * @param {Boolean} opts.check - Only check that each extension's pages document its installed version, without building.
+   * @returns {Promise<void>}
+   */
+  async extensions(slugs=[], opts={}) {
+    const extensions = await this._loadExtensions();
+    const unknown = slugs.filter(slug => !extensions.some(ext => ext.slug === slug));
+    if ( unknown.length ) {
+      console.error(`Unknown extension: ${unknown.join(', ')}. Listed in package-tools/extensions.json:\n  ${extensions.map(ext => ext.slug).join('\n  ')}`);
+      process.exitCode = 1;
+      return;
+    }
+
+    for ( const ext of extensions ) {
+      if ( slugs.length && !slugs.includes(ext.slug) ) continue;
+      if ( opts.check ) {
+        await this._checkExtensionVersion(ext);
+        continue;
+      }
+      await this._buildExtension(ext);
+    }
+  }
+
+  /**
+   * @description Writes docs/llms.txt: an index of every markdown page in docs/, with its title and URL on the docs site,
+   * so a person or an AI agent can find any page from one file. Pages are grouped by their top folder.
+   * @param {Object} opts - Command options (none yet).
+   * @returns {Promise<void>}
+   */
+  async llms(opts={}) {
+    const files = (await this._listMarkdown(DOCS_DIR)).sort();
+    const groups = new Map();
+    for ( const file of files ) {
+      const rel = path.relative(DOCS_DIR, file).split(path.sep).join('/');
+      const group = rel.includes('/') ? rel.split('/')[0] : '';
+      const markdown = await fs.readFile(file, 'utf8');
+      const title = markdown.match(/^# (.+)$/m)?.[1].trim() || rel;
+      if ( !groups.has(group) ) groups.set(group, []);
+      groups.get(group).push(`- [${title}](/docs/${rel})`);
+    }
+
+    // Known groups first, in this order, then any others
+    const headings = { '': 'Overview', reference: 'Reference', 'upgrade-guides': 'Upgrade guides', extensions: 'Extension notes (also shown on each extension\'s reference page)' };
+    const order = Object.keys(headings);
+    const sorted = [...groups].sort(([a], [b]) => (order.indexOf(a) + 1 || order.length + 1) - (order.indexOf(b) + 1 || order.length + 1));
+    const out = [
+      '# Cork Theme',
+      '',
+      '> @ucd-lib/cork-theme: the UC Davis Library\'s brand theme for web applications. Styles, Lit web components and JS utilities,',
+      '> built on the official UC Davis styles. Every page below is markdown. Extensions (packages that work with the theme) are under Reference.',
+      ''
+    ];
+    for ( const [group, lines] of sorted ) {
+      out.push(`## ${headings[group] || this._capitalize(group)}`, '', ...lines, '');
+    }
+    await fs.writeFile(path.join(DOCS_DIR, 'llms.txt'), out.join('\n'));
+    console.log('Wrote docs/llms.txt');
+  }
+
+  /**
+   * @description Lists the markdown files in a folder and its subfolders.
+   * @param {String} dir - Absolute path.
+   * @returns {Promise<String[]>} Absolute paths.
+   */
+  async _listMarkdown(dir) {
+    const out = [];
+    for ( const entry of await fs.readdir(dir, { withFileTypes: true }) ) {
+      const full = path.join(dir, entry.name);
+      if ( entry.isDirectory() ) out.push(...await this._listMarkdown(full));
+      else if ( entry.name.endsWith('.md') ) out.push(full);
+    }
+    return out;
+  }
+
+  /**
+   * @description Reads the extension list, package-tools/extensions.json.
+   * @returns {Promise<Object[]>} Each { name, slug, repo, fallback }: the package name, the folder its pages go in,
+   * its sibling checkout's folder name (for link-extension.sh), and what to document if its package.json has no corkTheme field.
+   */
+  async _loadExtensions() {
+    return JSON.parse(await fs.readFile(EXTENSIONS_CONFIG, 'utf8'));
+  }
+
+  /**
+   * @description Reads an installed extension's package.json, and what to document from its corkTheme field (or the list's fallback).
+   * @param {Object} ext - An entry from extensions.json.
+   * @param {Object} opts - Options.
+   * @param {Boolean} opts.quiet - Doesn't log that the fallback is used.
+   * @returns {Promise<Object>} { dir, pkg, version, manifest, repoUrl }, where dir is the package's folder,
+   * and repoUrl its repository's web address (or '' if its package.json has none).
+   * @throws {Error} If the extension isn't installed, or has nothing to document.
+   */
+  async _extensionInfo(ext, opts={}) {
+    const dir = path.join(SERVICES_DIR, 'node_modules', ext.name);
+    let pkg;
+    try {
+      pkg = JSON.parse(await fs.readFile(path.join(dir, 'package.json'), 'utf8'));
+    } catch (e) {
+      throw new Error(`${ext.name} isn't installed. Install it with ./devops/cmds/run-npm.sh install --save-dev ${ext.name}`);
+    }
+    const manifest = pkg.corkTheme || ext.fallback;
+    if ( !manifest ) throw new Error(`${ext.name} has no corkTheme field in its package.json, and no fallback in extensions.json`);
+    if ( !pkg.corkTheme && !opts.quiet ) console.log(`${ext.name} ${pkg.version} has no corkTheme field: using the fallback in extensions.json`);
+
+    let repoUrl = typeof pkg.repository === 'string' ? pkg.repository : pkg.repository?.url || '';
+    repoUrl = repoUrl.replace(/^git\+/, '').replace(/^git:\/\//, 'https://').replace(/\.git$/, '').replace(/^github:/, 'https://github.com/');
+    if ( /^[\w-]+\/[\w.-]+$/.test(repoUrl) ) repoUrl = `https://github.com/${repoUrl}`;
+    return { dir, pkg, version: pkg.version, manifest, repoUrl };
+  }
+
+  /**
+   * @description Warns if an extension's generated pages document a different version than the one installed.
+   * @param {Object} ext - An entry from extensions.json.
+   * @returns {Promise<Boolean>} Whether they match. False if the extension or its pages are missing.
+   */
+  async _checkExtensionVersion(ext) {
+    let info, index;
+    try {
+      info = await this._extensionInfo(ext, { quiet: true });
+      index = await fs.readFile(path.join(REFERENCE_DIR, 'extensions', ext.slug, 'readme.md'), 'utf8');
+    } catch (e) {
+      console.warn(`${ext.slug}: ${e.code === 'ENOENT' ? 'no generated pages' : e.message}. Run ./devops/cmds/run-package-tool.sh docs extensions ${ext.slug}`);
+      return false;
+    }
+    const documented = index.match(VERSION_STAMP)?.[1];
+    if ( documented === info.version ) return true;
+    console.warn(`${ext.slug}: the pages document ${documented || 'an unknown version'}, but ${info.version} is installed. Run ./devops/cmds/run-package-tool.sh docs extensions ${ext.slug}`);
+    return false;
+  }
+
+  /**
+   * @description Builds one extension's pages. See extensions().
+   * @param {Object} ext - An entry from extensions.json.
+   * @returns {Promise<void>}
+   */
+  async _buildExtension(ext) {
+    const info = await this._extensionInfo(ext);
+    const destDir = `extensions/${ext.slug}`;
+    const outDir = path.join(REFERENCE_DIR, destDir);
+    const title = info.manifest.title || ext.slug;
+
+    // Source pages: one per documented file
+    const files = await this._globPackage(info.dir, info.manifest.docs || []);
+    const counts = {};
+    files.forEach(file => counts[path.basename(file, '.js')] = (counts[path.basename(file, '.js')] || 0) + 1);
+    let pages = files.map(file => {
+      const rel = path.relative(info.dir, file).split(path.sep).join('/');
+      const base = path.basename(file, '.js');
+      // A file name used twice keeps its folders, e.g. lib/index.md
+      const name = counts[base] > 1 ? rel.replace(/\.js$/, '') : base;
+      return { name, kind: 'util-file', files: [file], dest: `${destDir}/${name}.md`, rel };
+    });
+    for ( const page of pages ) {
+      page.symbols = [];
+      for ( const file of page.files ) page.symbols.push(...await this._parseFile(file));
+    }
+    pages = pages.filter(page => page.symbols.length);
+
+    // Symbols take the names the package's main entry exports them as, e.g. lib/Registry.js's default export, registery, is Registry.
+    // A page with a default export is named after it, e.g. lib/lru-store.js is LruStore
+    const mainExports = await this._mainExports(info);
+    for ( const page of pages ) {
+      for ( const symbol of page.symbols ) {
+        const exported = mainExports.find(e => e.file === page.rel && (symbol.isDefault ? e.imported === 'default' : e.imported === symbol.name));
+        if ( exported ) symbol.name = exported.name;
+      }
+      const main = page.symbols.find(symbol => symbol.isDefault);
+      if ( main && counts[path.basename(page.rel, '.js')] === 1 ) {
+        page.name = main.name;
+        page.dest = `${destDir}/${main.name}.md`;
+      }
+    }
+    pages.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    for ( const page of pages ) page.imports = await this._extensionImportLines(page, ext, { ...info, mainExports });
+
+    await fs.rm(outDir, { recursive: true, force: true });
+
+    const previousLinks = this._links;
+    this._links = this._buildLinks(pages);
+    for ( const page of pages ) {
+      this._linkPrefix = '../'.repeat(page.dest.split('/').length - 1);
+      await this._write(page.dest, await this._renderPage(page), { sources: [`${ext.name}/${page.rel}`], command: 'docs extensions' });
+    }
+    this._linkPrefix = '';
+    this._links = previousLinks;
+
+    // Guides, copied in, with their local images
+    const guidePaths = info.manifest.guides || ['README.md'];
+    const guides = [];
+    for ( const guidePath of guidePaths ) {
+      const source = path.join(info.dir, guidePath);
+      let markdown;
+      try {
+        markdown = await fs.readFile(source, 'utf8');
+      } catch (e) {
+        if ( info.manifest.guides ) console.warn(`${ext.slug}: guide ${guidePath} not found`);
+        continue;
+      }
+      const fileName = path.basename(guidePath).toLowerCase();
+      const dest = `${destDir}/guides/${fileName}`;
+      markdown = await this._localizeGuide(markdown, { sourceDir: path.dirname(source), packageDir: info.dir, outDir: path.join(outDir, 'guides'), repoUrl: info.repoUrl });
+      await this._write(dest, markdown, { sources: [`${ext.name}/${guidePath}`], command: 'docs extensions' });
+      const guideTitle = fileName === 'readme.md' ? 'Overview' : (markdown.match(/^# (.+)$/m)?.[1].trim() || fileName);
+      guides.push({ title: guideTitle, href: `guides/${fileName}` });
+    }
+
+    const index = await this._renderExtensionIndex({ ext, info, title, pages, guides });
+    await this._write(`${destDir}/readme.md`, index, { sources: [ext.name, `docs/extensions/${ext.slug}`], command: 'docs extensions' });
+  }
+
+  /**
+   * @description Finds the files in a package matching any of a list of globs, leaving out node_modules.
+   * @param {String} dir - The package's folder.
+   * @param {String[]} globs - Globs relative to the package, e.g. 'lib/*.js'. A glob starting with ! leaves out the files it matches,
+   * e.g. '!lib/globals.js'.
+   * @returns {Promise<String[]>} Absolute paths, sorted, without duplicates.
+   */
+  async _globPackage(dir, globs) {
+    const found = new Set();
+    const exclude = ['node_modules/**', '**/node_modules/**', ...globs.filter(g => g.startsWith('!')).map(g => g.slice(1))];
+    for ( const pattern of globs.filter(g => !g.startsWith('!')) ) {
+      for await ( const file of fs.glob(pattern, { cwd: dir, exclude }) ) {
+        found.add(path.join(dir, file));
+      }
+    }
+    return [...found].sort();
+  }
+
+  /**
+   * @description The import statements for an extension page's symbols. A symbol the package's main entry exports is imported by name
+   * from the package. Any other symbol is imported from its own file, e.g. '@ucd-lib/cork-app-utils/lib/Mixin.js'.
+   * @param {Object} page - An extension page, with its symbols and rel (the file's path in the package).
+   * @param {Object} ext - Its entry from extensions.json.
+   * @param {Object} info - From _extensionInfo, plus mainExports (from _mainExports).
+   * @returns {Promise<String[]>} Import statements, one per import path.
+   */
+  async _extensionImportLines(page, ext, info) {
+    const exportedNames = info.mainExports.map(e => e.name);
+
+    const byPath = new Map();
+    for ( const symbol of page.symbols.filter(symbol => symbol.file && symbol.kind !== 'typedef') ) {
+      const fromMain = exportedNames.includes(symbol.name);
+      const importPath = fromMain ? ext.name : `${ext.name}/${page.rel}`;
+      const names = byPath.get(importPath) || { named: [], default: null };
+      if ( !fromMain && symbol.isDefault ) names.default = symbol.name;
+      else names.named.push(symbol.name);
+      byPath.set(importPath, names);
+    }
+    return [...byPath].map(([importPath, names]) => {
+      const parts = [names.default, names.named.length ? `{ ${names.named.join(', ')} }` : ''].filter(Boolean);
+      return `import ${parts.join(', ')} from '${importPath}';`;
+    });
+  }
+
+  /**
+   * @description Lists what an extension's main entry exports by name, and where each comes from, by following its imports:
+   * e.g. import Registry from './lib/Registry.js' with export { Registry } is { name: 'Registry', imported: 'default', file: 'lib/Registry.js' }.
+   * Handles default and named imports, export { ... } lists (with as), and export { ... } from.
+   * @param {Object} info - From _extensionInfo.
+   * @returns {Promise<Object[]>} Exports, each with name (as exported), imported (the name in its source file, or 'default'),
+   * and file (the source file's path in the package, or null if it's declared in the main entry).
+   */
+  async _mainExports(info) {
+    const mainFile = typeof info.pkg.exports === 'string' ? info.pkg.exports : (info.pkg.exports?.['.'] || info.pkg.main || 'index.js');
+    const mainPath = path.join(info.dir, typeof mainFile === 'string' ? mainFile : 'index.js');
+    let main = '';
+    try {
+      main = await fs.readFile(mainPath, 'utf8');
+    } catch (e) {
+      return [];
+    }
+    const relFile = spec => path.relative(info.dir, path.resolve(path.dirname(mainPath), spec)).split(path.sep).join('/');
+    const splitList = list => list.split(',').map(item => item.trim()).filter(Boolean).map(item => {
+      const [from, as] = item.split(/\s+as\s+/);
+      return { from, as: as || from };
+    });
+
+    // Local names, from imports
+    const locals = {};
+    for ( const [, defaultName, list, spec] of main.matchAll(/^import\s+(?:([\w$]+)\s*,?\s*)?(?:\{([^}]*)\}\s*)?from\s*['"]([^'"]+)['"]/gm) ) {
+      if ( !spec.startsWith('.') ) continue;
+      if ( defaultName ) locals[defaultName] = { imported: 'default', file: relFile(spec) };
+      if ( list ) splitList(list).forEach(item => locals[item.as] = { imported: item.from, file: relFile(spec) });
+    }
+
+    const out = [];
+    for ( const [, list, spec] of main.matchAll(/^export\s*\{([^}]*)\}(?:\s*from\s*['"]([^'"]+)['"])?/gm) ) {
+      for ( const item of splitList(list) ) {
+        if ( spec ) out.push({ name: item.as, imported: item.from, file: spec.startsWith('.') ? relFile(spec) : null });
+        else out.push({ name: item.as, imported: locals[item.from]?.imported ?? item.from, file: locals[item.from]?.file ?? null });
+      }
+    }
+    return out;
+  }
+
+  /**
+   * @description Fixes a copied guide's relative links. Images inside the package are copied next to the guide.
+   * Links to other files point to them in the extension's repository, or become plain text if it has none. Absolute links and anchors are kept.
+   * @param {String} markdown - The guide.
+   * @param {Object} opts - Options.
+   * @param {String} opts.sourceDir - The guide's folder in the package.
+   * @param {String} opts.packageDir - The package's folder.
+   * @param {String} opts.outDir - Where the guide is written.
+   * @param {String} opts.repoUrl - The repository's web address, or ''.
+   * @returns {Promise<String>} The guide, with its links fixed.
+   */
+  async _localizeGuide(markdown, opts={}) {
+    const copies = [];
+    const fixed = markdown.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g, (match, bang, text, href, rest) => {
+      if ( /^([a-z]+:|#|\/)/i.test(href) ) return match;
+      const [file, hash = ''] = href.split('#');
+      const source = path.resolve(opts.sourceDir, file);
+      const rel = path.relative(opts.packageDir, source).split(path.sep).join('/');
+      if ( rel.startsWith('..') ) return bang ? match : text;
+      if ( bang ) {
+        const name = path.basename(source);
+        copies.push({ source, dest: path.join(opts.outDir, name) });
+        return `![${text}](${name}${rest})`;
+      }
+      if ( !opts.repoUrl ) return text;
+      return `[${text}](${opts.repoUrl}/blob/HEAD/${rel}${hash ? `#${hash}` : ''}${rest})`;
+    });
+    for ( const copy of copies ) {
+      try {
+        await fs.mkdir(path.dirname(copy.dest), { recursive: true });
+        await fs.copyFile(copy.source, copy.dest);
+      } catch (e) {
+        console.warn(`Guide image not found: ${copy.source}`);
+      }
+    }
+    return fixed;
+  }
+
+  /**
+   * @description Moves a markdown file's relative links from its own folder to another, so it can be shown from there,
+   * e.g. cork-theme's notes about an extension, shown on the extension's generated index page.
+   * @param {String} markdown - The markdown.
+   * @param {String} fromDir - The file's folder.
+   * @param {String} toDir - The folder of the page it's shown on.
+   * @returns {String}
+   */
+  _rebaseLinks(markdown, fromDir, toDir) {
+    return markdown.replace(/(!?\[[^\]]*\]\()([^)\s]+)/g, (match, start, href) => {
+      if ( /^([a-z]+:|#|\/)/i.test(href) ) return match;
+      const rel = path.relative(toDir, path.resolve(fromDir, href)).split(path.sep).join('/');
+      return start + rel;
+    });
+  }
+
+  /**
+   * @description Renders an extension's index page: its title, package and version, cork-theme's notes about it (from
+   * docs/extensions/<slug>/readme.md, under "With cork-theme", with its own title left out and its headings moved down a level),
+   * then its guides, cork-theme's other pages about it, and its reference pages.
+   * @param {Object} opts - Options.
+   * @param {Object} opts.ext - Its entry from extensions.json.
+   * @param {Object} opts.info - From _extensionInfo.
+   * @param {String} opts.title - Its title.
+   * @param {Object[]} opts.pages - Its reference pages, with their symbols.
+   * @param {Object[]} opts.guides - Its guides, each { title, href }.
+   * @returns {Promise<String>} Markdown.
+   */
+  async _renderExtensionIndex(opts={}) {
+    const { ext, info, title, pages, guides } = opts;
+    const pageDir = path.join(REFERENCE_DIR, 'extensions', ext.slug);
+    const themeDir = path.join(THEME_EXTENSION_DOCS_DIR, ext.slug);
+    const out = [`# ${title}`, ''];
+    if ( info.pkg.description ) out.push(this._escape(info.pkg.description), '');
+    out.push(`**Package:** \`${ext.name}\`${info.repoUrl ? ` ([repository](${info.repoUrl}))` : ''}`, '');
+    out.push(`**Documented version:** ${info.version}`, '');
+    out.push('An extension: it works with cork-theme, but isn\'t part of it. Install it separately:', '');
+    out.push('```bash', `npm install ${ext.name}`, '```', '');
+
+    let themePages = [];
+    try {
+      themePages = (await fs.readdir(themeDir)).filter(file => file.endsWith('.md')).sort();
+    } catch (e) {}
+
+    if ( themePages.includes('readme.md') ) {
+      let note = await fs.readFile(path.join(themeDir, 'readme.md'), 'utf8');
+      note = note.replace(/^# .+\n+/, '').replace(/^(#{1,5}) /gm, '#$1 ');
+      out.push('## With cork-theme', '', this._rebaseLinks(note.trim(), themeDir, pageDir), '');
+    }
+
+    if ( guides.length ) {
+      out.push('## Guides', '');
+      guides.forEach(guide => out.push(`- [${guide.title}](${guide.href})`));
+      out.push('');
+    }
+
+    const others = themePages.filter(file => file !== 'readme.md');
+    if ( others.length ) {
+      out.push('## From cork-theme', '');
+      for ( const file of others ) {
+        const markdown = await fs.readFile(path.join(themeDir, file), 'utf8');
+        const pageTitle = markdown.match(/^# (.+)$/m)?.[1].trim() || file;
+        out.push(`- [${pageTitle}](${path.relative(pageDir, path.join(themeDir, file)).split(path.sep).join('/')})`);
+      }
+      out.push('');
+    }
+
+    out.push('## Reference', '');
+    if ( !pages.length ) out.push('No documented exports yet.');
+    for ( const page of pages ) {
+      const description = this._mainSymbol(page)?.doc.description || '';
+      out.push(`- [${page.name}](${page.dest.slice(`extensions/${ext.slug}/`.length)}): ${this._escape(this._firstSentence(description))}`);
+    }
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
+
+  /**
    * @description Builds markdown reference pages from the JSDoc in package/elements and package/utils, into docs/reference.
    * One page per element, and one per util folder, except the folders in SPLIT_UTILS, which get a page per source file and an index page.
-   * Only the public API is documented: members starting with _, blocks tagged @private,
+   * Only the public API is documented: names starting with _ (unless tagged @protected), blocks tagged @private,
    * lifecycle callbacks (see ELEMENT_LIFECYCLE and CONTROLLER_LIFECYCLE), static define(), shadowRootOptions and observedAttributes (see STATIC_EXCLUDED), and top-level functions that aren't exported are left out.
    * The indexes (docs/reference/readme.md, and each split folder's readme.md) are always rebuilt from every source.
    * @param {String[]} names - Pages to build: element names (e.g. 'cork-header'), util folders (e.g. 'controllers', which for a split folder
@@ -144,7 +576,32 @@ class Docs {
       await this._write(page.dest, markdown, { sources: page.kind === 'util-index' ? [`package/utils/${page.folder}`] : page.files });
     }
     this._linkPrefix = '';
-    await this._write('readme.md', this._renderIndex(pages), { sources: ['package/elements', 'package/utils'] });
+    const extensions = await this._extensionIndexEntries();
+    await this._write('readme.md', this._renderIndex(pages, { extensions }), { sources: ['package/elements', 'package/utils', 'package-tools/extensions.json'] });
+  }
+
+  /**
+   * @description The extensions for the reference index: each listed extension that has generated pages, with its title and description
+   * from its index page. Also warns if any extension's pages document a different version than the one installed (see _checkExtensionVersion).
+   * @returns {Promise<Object[]>} Each { slug, title, description }.
+   */
+  async _extensionIndexEntries() {
+    const entries = [];
+    for ( const ext of await this._loadExtensions() ) {
+      let index;
+      try {
+        index = await fs.readFile(path.join(REFERENCE_DIR, 'extensions', ext.slug, 'readme.md'), 'utf8');
+      } catch (e) {
+        console.warn(`${ext.slug}: no generated pages. Run ./devops/cmds/run-package-tool.sh docs extensions ${ext.slug}`);
+        continue;
+      }
+      await this._checkExtensionVersion(ext);
+      const body = index.replace(/^<!--[\s\S]*?-->\s*/, '');
+      const title = body.match(/^# (.+)$/m)?.[1].trim() || ext.slug;
+      const description = body.split('\n').slice(1).find(line => line.trim() && !line.startsWith('**') && !line.startsWith('#'))?.trim() || '';
+      entries.push({ slug: ext.slug, title, description });
+    }
+    return entries;
   }
 
   /**
@@ -272,6 +729,9 @@ class Docs {
   /**
    * @description Parses a source file's doc blocks into the symbols it documents.
    * A block's symbol is found from the first code line after it (see _identify). An indented method belongs to the class or const above it.
+   * Names starting with _ are left out, unless tagged @protected.
+   * A class that isn't exported, but whose instance is (e.g. let registry = new Registry(); export default registry), has its methods
+   * documented on the instance.
    * Functions imported from a sibling *.tpl.js file are followed, and their JSDoc added to the file's class (see _followTplImports).
    * @param {String} file - Absolute path.
    * @returns {Promise<Object[]>} Symbols, each with kind ('class', 'function', 'const' or 'typedef'), name, doc (see _normalizeDoc),
@@ -281,6 +741,8 @@ class Docs {
     const source = await fs.readFile(file, 'utf8');
     const lines = source.split('\n');
     const symbols = [];
+    // Classes that aren't exported, whose members may belong to an exported instance
+    const hiddenClasses = [];
     let container = null;
 
     for ( const block of parseComments(source) ) {
@@ -293,9 +755,10 @@ class Docs {
       }
 
       const end = block.source.at(-1).number;
-      const line = lines.slice(end + 1).find(line => line.trim());
+      const next = lines.slice(end + 1).filter(line => line.trim());
+      const line = next[0];
       const id = line ? this._identify(line) : null;
-      if ( !id || id.name.startsWith('_') ) continue;
+      if ( !id || (id.name.startsWith('_') && !doc.protected) ) continue;
 
       if ( id.kind === 'method' ) {
         const excluded = CONTROLLER_LIFECYCLE.includes(id.name)
@@ -304,16 +767,24 @@ class Docs {
         if ( container && !excluded ) container.members.push({ ...id, doc });
         continue;
       }
+
+      // A subclass, or a mixin, e.g. const MyMixin = superclass => class extends superclass {, possibly over two lines
+      const isSubclass = (id.kind === 'class' && /\bextends\b/.test(line))
+        || (id.kind === 'const' && /=>\s*class\b[^{]*\bextends\b/.test(next.slice(0, 2).join(' ')));
+      container = { ...id, doc, members: [], tplFunctions: [], file, isSubclass };
+
       if ( !this._isExported(source, id.name) ) {
-        container = null;
+        if ( id.kind === 'class' ) hiddenClasses.push(container);
+        else container = null;
         continue;
       }
-      container = {
-        ...id, doc, members: [], tplFunctions: [], file,
-        isDefault: this._isDefaultExport(source, id.name),
-        isSubclass: id.kind === 'class' && /\bextends\b/.test(line)
-      };
+      container.isDefault = this._isDefaultExport(source, id.name);
       symbols.push(container);
+    }
+
+    for ( const symbol of symbols.filter(symbol => symbol.kind === 'const') ) {
+      const cls = hiddenClasses.find(cls => new RegExp(`\\b${symbol.name}\\s*=\\s*new\\s+${cls.name}\\s*\\(`).test(source));
+      if ( cls ) symbol.members.push(...cls.members);
     }
 
     await this._followTplImports(source, file, symbols);
@@ -323,7 +794,7 @@ class Docs {
   /**
    * @description Works out what a doc block documents from the first code line after it.
    * @param {String} line - The code line.
-   * @returns {Object|null} kind ('class', 'function', 'const' or 'method') and name. Methods also have isStatic and isGetter.
+   * @returns {Object|null} kind ('class', 'function', 'const' or 'method') and name. Methods also have isStatic, isGetter and isSetter.
    * Null if the line isn't a declaration, e.g. a property assignment in a constructor.
    */
   _identify(line) {
@@ -338,7 +809,7 @@ class Docs {
 
     match = line.match(/^\s+(static\s+)?(?:async\s+)?(get\s+|set\s+)?([\w$]+)\s*\(/);
     if ( match && !NOT_METHODS.includes(match[3]) ) {
-      return { kind: 'method', name: match[3], isStatic: !!match[1], isGetter: match[2]?.trim() === 'get' };
+      return { kind: 'method', name: match[3], isStatic: !!match[1], isGetter: match[2]?.trim() === 'get', isSetter: match[2]?.trim() === 'set' };
     }
     return null;
   }
@@ -439,10 +910,12 @@ class Docs {
    * @classdesc and the untagged description become the description, and @examples becomes @example.
    * @class, @method, @function and @type are ignored; names come from the code.
    * @param {Object} block - A comment-parser block.
-   * @returns {Object} description, params, returns, properties, slots, cssParts, cssProperties, events, examples (see _parseExample), typedef, and private.
+   * @returns {Object} description, params, returns, properties, slots, cssParts, cssProperties, events, examples (see _parseExample), typedef,
+   * private, and protected (@protected: documented even if its name starts with _, e.g. a mixin method apps call or override).
    */
   _normalizeDoc(block) {
     const doc = {
+      protected: false,
       description: block.description.trim(),
       params: [],
       returns: null,
@@ -471,6 +944,7 @@ class Docs {
       else if ( name === 'returns' || name === 'return' ) doc.returns = { type: tag.type, description: this._stripDash(this._tagText(tag)) };
       else if ( name === 'typedef' ) doc.typedef = { name: tag.name, type: tag.type };
       else if ( name === 'private' ) doc.private = true;
+      else if ( name === 'protected' ) doc.protected = true;
     }
     return doc;
   }
@@ -572,7 +1046,7 @@ class Docs {
     } else {
       const intro = page.kind === 'util' ? await this._fileIntro(path.join(UTILS_DIR, page.folder, 'index.js')) : { lines: [] };
       out.push(...intro.lines);
-      const imports = intro.hasExamples ? [] : await this._importLines(page);
+      const imports = intro.hasExamples ? [] : (page.imports || await this._importLines(page));
       if ( imports.length ) out.push('```js', ...imports, '```', '');
       // The contents go just above the first heading, i.e. after a main symbol's description
       const firstHeading = Math.max(0, body.findIndex(line => /^#{2,6} /.test(line)));
@@ -747,14 +1221,15 @@ class Docs {
   }
 
   /**
-   * @description A symbol's heading text, e.g. 'NavController', 'focus(opts)', 'static define(tagName)' or 'static get drillDownStyles'.
+   * @description A symbol's heading text, e.g. 'NavController', 'focus(opts)', 'static define(tagName)', 'static get drillDownStyles'
+   * or 'set value'.
    * @param {Object} symbol - A symbol or member.
    * @returns {String}
    */
   _title(symbol) {
     if ( symbol.kind === 'class' || symbol.kind === 'typedef' ) return symbol.name;
-    const prefix = (symbol.isStatic ? 'static ' : '') + (symbol.isGetter ? 'get ' : '');
-    if ( symbol.isGetter ) return prefix + symbol.name;
+    const prefix = (symbol.isStatic ? 'static ' : '') + (symbol.isGetter ? 'get ' : '') + (symbol.isSetter ? 'set ' : '');
+    if ( symbol.isGetter || symbol.isSetter ) return prefix + symbol.name;
     const args = symbol.doc.params.filter(p => !p.name.includes('.')).map(p => p.name);
     if ( symbol.kind === 'const' && !args.length ) return symbol.name;
     return `${prefix}${symbol.name}(${args.join(', ')})`;
@@ -820,11 +1295,13 @@ class Docs {
   /**
    * @description Renders docs/reference/readme.md: each element with the first sentence of its description, and each util folder
    * with the names it documents. A split folder links to its index page, with its file pages nested below it, each with the first sentence
-   * of its main symbol's description.
+   * of its main symbol's description. Then each extension with generated pages (see extensions()).
    * @param {Object[]} pages - Every page from _listPages, with its symbols.
+   * @param {Object} opts - Options.
+   * @param {Object[]} opts.extensions - Extensions to list, from _extensionIndexEntries.
    * @returns {String} Markdown.
    */
-  _renderIndex(pages) {
+  _renderIndex(pages, opts={}) {
     const out = [
       '# Reference',
       '',
@@ -851,17 +1328,22 @@ class Docs {
         out.push(`  - [${child.name}](${child.dest}): ${this._escape(this._firstSentence(description))}`);
       });
     }
+    const extensions = opts.extensions || [];
+    if ( extensions.length ) {
+      out.push('', '## Extensions', '', 'Packages that work with cork-theme, installed separately.', '');
+      extensions.forEach(ext => out.push(`- [${ext.title}](extensions/${ext.slug}/readme.md)${ext.description ? `: ${this._firstSentence(ext.description)}` : ''}`));
+    }
     return out.join('\n') + '\n';
   }
 
   /**
-   * @description The first sentence of a description, on one line.
+   * @description The first sentence of a description, on one line. The dots in e.g. and i.e. don't end it.
    * @param {String} text - The description.
    * @returns {String}
    */
   _firstSentence(text) {
     const flat = text.replace(/\s+/g, ' ').trim();
-    const match = flat.match(/^.*?[.!?](?=\s|$)/);
+    const match = flat.match(/^.*?(?<!\b(?:e\.g|i\.e))[.!?](?=\s|$)/);
     return match ? match[0] : flat;
   }
 
@@ -872,11 +1354,12 @@ class Docs {
    * @param {Object} opts - Options.
    * @param {String[]} opts.sources - Source files or folders, absolute or relative to services/. Listed in the header comment.
    * @param {Boolean} opts.quiet - Don't log the write.
+   * @param {String} opts.command - The package-tools command named in the header comment. Default: 'docs jsdoc'.
    * @returns {Promise<void>}
    */
   async _write(dest, markdown, opts={}) {
     const sources = (opts.sources || []).map(source => path.isAbsolute(source) ? path.relative(SERVICES_DIR, source) : source);
-    const header = `<!-- Autogenerated by \`package-tools docs jsdoc\` from ${sources.join(', ')}. Do not edit by hand. -->`;
+    const header = `<!-- Autogenerated by \`package-tools ${opts.command || 'docs jsdoc'}\` from ${sources.join(', ')}. Do not edit by hand. -->`;
 
     const destPath = path.join(REFERENCE_DIR, dest);
     await fs.mkdir(path.dirname(destPath), { recursive: true });

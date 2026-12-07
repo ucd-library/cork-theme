@@ -1,0 +1,12 @@
+[
+  {
+    "name": "@ucd-lib/cork-app-utils",
+    "slug": "cork-app-utils",
+    "repo": "cork-app-utils",
+    "fallback": {
+      "title": "Cork App Utils",
+      "docs": ["index.js", "lib/*.js", "!lib/globals.js", "!lib/BaseMixin.js"],
+      "guides": ["README.md"]
+    }
+  }
+]

@@ -49,7 +49,7 @@ The selected value, or values with multiple, from the select. '' if none.
 
 **Returns:** `String\|String[]`
 
-### value(value)
+### set value
 
 Selects the options with these values, in the select and the menu. Fires no events.
 
