@@ -946,3 +946,58 @@ Replaces `ucdlib-range-slider`. It looks the same: a histogram, a slider, two nu
 - Web Awesome registers `wa-slider` when it's imported. An app that also loads its own copy of Web Awesome's slider will get a registration error.
 
 See the [reference](../../reference/elements/cork-range-slider.md) for every property.
+
+## cork-modal
+
+New, with no old equivalent. A modal dialog: a box over the page, with a title, scrolling content and a row of buttons. It's a native `<dialog>` opened with `showModal()`, so the browser keeps focus inside it and puts it above everything else, with no z-index needed.
+
+```html
+<cork-modal heading="Renew your books?">
+  <p>Right Ho, Jeeves and two other books will be due in three weeks.</p>
+  <button type="button" class="btn btn--invert" data-cork-modal-close>Cancel</button>
+  <button type="button" class="btn btn--primary" onclick="renewBooks()">Renew</button>
+</cork-modal>
+```
+
+- Open it with `show()`, or the `open` attribute, and close it with `close()`, or from a button (or anything) inside it with the `data-cork-modal-close` attribute. The close button and the Escape key close it too, unless `cork-modal-close-request` is prevented.
+- Direct child buttons go in the `actions` slot, at the bottom, and the first direct child `h1`-`h6` in the `heading` slot, unless they have a `slot` attribute. The content and buttons keep the page's styles. A button in the actions slot can submit a form in the content, with `type="submit"` and `form="<the form's id>"`. See the reference's form example.
+- Only the content scrolls, so the title and buttons stay in view.
+- A `category-brand--<name>` class on a `.btn--primary` or `.btn--invert` button, on an element around it, or on the modal colors it, as campus's `alignable-promo__buttons` does. This needs the theme's global stylesheet.
+
+See the [reference](../../reference/elements/cork-modal.md) for every property, slot and event.
+
+## cork-app-modal
+
+Replaces the `cork-app-dialog-modal` element that apps copied from one another, and the dialog methods they added to their `AppStateModel`. It's in cork-app-utils, not cork-theme, since it's driven by a cork-app-utils model, `CorkModalModel`, and it's built on `cork-modal`.
+
+### Steps
+
+1. Update `@ucd-lib/cork-app-utils`, which has the element, and install `lit` and `@ucd-lib/cork-theme` if the app doesn't have them already.
+2. Replace the app's `<cork-app-dialog-modal>` with `<cork-app-modal>`, and its import with:
+
+   ```js
+   import '@ucd-lib/cork-app-utils/elements/cork-app-modal';
+   ```
+
+3. Replace the `AppStateModel` calls. The options keep their names (`title`, `content`, `actions`, `data`, `actionCallback`, `fullWidth` and `reloadLast`):
+
+   | Old | New |
+   | --- | --- |
+   | `this.AppStateModel.showDialogModal(opts)` | `this.CorkModalModel.show(opts)` |
+   | `this.AppStateModel.closeDialogModal()` | `this.CorkModalModel.close()` |
+   | `this.AppStateModel.requestDialogUpdate()` | `this.CorkModalModel.requestUpdate()` |
+
+   Elements inject the model with `this._injectModel('CorkModalModel')`. It can also be imported: `import { CorkModalModel } from '@ucd-lib/cork-app-utils'`.
+4. Rename the handlers: `_onAppDialogAction(e)` becomes `_onAppModalAction(e)`, and `_onAppDialogClose` becomes `_onAppModalClose`. `e.action` and `e.data` are the same.
+5. Delete the old element, and the dialog methods and events from the app's `AppStateModel` and `AppStateStore`.
+
+### Changes
+
+- `CorkModalModel.setLoading(true)` replaces setting `loading` on the element from an `actionCallback`.
+- The close button and the Escape key send the dismiss action (or the `customDismissAction`) even when no button has the `dismiss` value. Before, the close button did nothing then.
+- An action's new `form` option makes its button submit a form in the content: e.g. `{ text: 'Save', value: 'save', form: 'book-form' }`. The action is sent once the form is valid, with its values as `e.data.formData`.
+- The content is rebuilt each time the modal opens, so a form starts empty.
+- `reloadLast` now reopens the last modal as it was. Before, closing cleared it, so there was nothing to reload.
+- No JavaScript sizes the content: the dialog is at most the window's height, and only the content scrolls.
+
+See the [reference](../../reference/extensions/cork-app-utils/elements/cork-app-modal.md) for every option, and [CorkModalModel](../../reference/extensions/cork-app-utils/CorkModalModel.md).

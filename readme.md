@@ -179,14 +179,23 @@ Their docs are part of the docs site, under the Extensions menu, generated from 
    ```json
    "corkTheme": {
      "title": "Cork App Utils",
-     "docs": ["index.js", "lib/*.js"],
-     "guides": ["README.md"]
+     "docs": ["index.js", "lib/*.js", "!lib/globals.js"],
+     "guides": ["README.md"],
+     "elements": ["elements/*/*.js", "!**/*.tpl.js", "!**/index.js"],
+     "demos": ["demos/*.js"]
    }
    ```
 
-   - `docs`: globs of the source files to document. Each file with documented exports gets a page. Write its JSDoc as cork-theme's is written.
-   - `guides`: markdown files to copy in. The default is `README.md`. Images they link to are copied with them, and links to other files in the repo point to the repo (from `repository` in its `package.json`).
-   - `elements` and `demos` are reserved, for extensions with elements.
+   - `docs`: globs of the source files to document. A glob starting with `!` leaves files out, e.g. internal ones. Each file with documented exports gets a page. Write its JSDoc as cork-theme's is written.
+   - `guides`: markdown files to copy in. The default is `README.md`. When a guide is copied in:
+     - images it links to are copied with it;
+     - links to the docs site (`https://cork-theme.library.ucdavis.edu/...`) become relative links to the generated pages, so they work on any host, including localhost. So a README can link to the docs site for people reading it on GitHub;
+     - links to other files in the repo point to the repo (from `repository` in its `package.json`);
+     - text between `<!-- cork-theme:skip -->` and `<!-- /cork-theme:skip -->` is left out, for parts only useful in the repo itself, such as a link to the docs site. GitHub and npm don't show the comments.
+   - `elements`: globs of the extension's element files, each in a folder named by its tag (`elements/<tag>/<tag>.js`), as cork-theme's are. Each gets an element page, written as cork-theme's elements are (with `static define()`, and JSDoc with `@slot`, `@event` and the rest), at `docs/reference/extensions/<slug>/elements/<tag>.md`. They're also run through cork-theme's manifest analyzer into the extension's `custom-elements.json` in the same folder. The docs site shows them at `/elements/<tag>`, with a demo and knobs, like cork-theme's own.
+   - `demos`: globs of demo modules for those elements, each named by its tag (`demos/<tag>.js`), with the same exports as cork-theme's (see [Element Demos](#element-demos)). They're imported from the installed package, so the extension's `package.json` must let them be imported, e.g. with an `exports` entry of `"./*": "./*"`.
+
+   `docs extensions` also writes `services/client/dev/extensions.generated.js`, which gives the docs site the extensions' manifests, element pages and demos. Commit it with the docs.
 
    Until a release of the extension has the field, `extensions.json` can hold a `fallback` with the same keys.
 4. Add it to the Extensions menu (the `cork-quick-links` in `services/client/dev/elements/cork-theme-app.tpl.js`), linking to `/extensions/<slug>`.
@@ -244,3 +253,4 @@ A demo module can export:
 | `backgroundMenu` | `Boolean` | Shows a Background menu above the demo, which puts the element in a campus section background (`layout-section--<name>` with `layout-section--force-contrast`). For elements that adapt to sections. | `cork-collapse` |
 | `categoryBrandMenu` | `Boolean` | Shows a Category Brand menu above the demo, which adds a campus category brand class (`category-brand--<name>`) to the element's markup. For elements that support brand classes. | `cork-brand-textbox` |
 | `outputClass` | `String` | Classes put on the demo output area, around the element, for elements that rely on a campus wrapper's styles. The area then drops its own white background, so the wrapper's shows. | `cork-footer-collapse` and `cork-nav-footer` use `footer`, campus's footer |
+| `actions` | `Array` | Buttons shown above the demo, each `{ label, run(element) }`, which call `run` with the demo element. For elements that need something done to them to show, since the demo renders only the element itself. | `cork-modal` opens the modal |

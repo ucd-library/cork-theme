@@ -13,4 +13,10 @@ In an SPA without cork-app-state, call each element's method from your router in
 
 [AppStateController](../../reference/utils/controllers/AppStateController.md) calls back when cork-app-state's location changes. It finds the app state model through cork-app-utils' global registry, so your element doesn't import either package, and does nothing when cork-app-state isn't registered. Use it in elements that should work with or without cork-app-state.
 
+To reach other models the same way, use `getModel()` and `getRegistry()` from [Registry](../../reference/utils/registry.md) (`@ucd-lib/cork-theme/utils/registry`). They return null when cork-app-utils, or the model, isn't there, and find the registry under both its current name and the misspelled one older cork-app-utils versions use.
+
 In an app that always uses cork-app-utils, its own `LitCorkUtils` mixin is the usual way to connect elements to models: see the reference below.
+
+## The app modal
+
+cork-app-utils' [cork-app-modal](../../reference/extensions/cork-app-utils/elements/cork-app-modal.md) is built on cork-theme's [cork-modal](../../reference/elements/cork-modal.md). Use cork-app-modal for an app-wide modal opened through `CorkModalModel.show()`, and cork-modal directly for a modal written in a page's markup or an element's template.

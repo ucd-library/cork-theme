@@ -1,4 +1,5 @@
 import fs from 'fs/promises';
+import os from 'os';
 import path from 'path';
 import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
@@ -14,6 +15,16 @@ const SERVICES_DIR = path.dirname(PACKAGE_DIR.replace(/\/$/, ''));
 // Extensions: the packages documented alongside the theme (see extensions()), and cork-theme's own hand-written docs about them
 const EXTENSIONS_CONFIG = fileURLToPath(new URL('../extensions.json', import.meta.url));
 const THEME_EXTENSION_DOCS_DIR = path.join(DOCS_DIR, 'extensions');
+
+// Written by docs extensions for the docs site: the extensions' element manifests, element doc paths and demos (see _writeClientExtensions)
+const CLIENT_EXTENSIONS_MODULE = path.join(SERVICES_DIR, 'client', 'dev', 'extensions.generated.js');
+
+// The published docs site. An extension's guides can link to it, e.g. from its README for people on GitHub; when a guide is copied in,
+// those links become relative links to the generated pages, so they work on any host (see _siteLinkToDoc)
+const DOCS_SITE_URL = 'https://cork-theme.library.ucdavis.edu';
+
+// Marks text in a guide that's only for its own repository, e.g. a link to the docs site, which is left out when the guide is copied in
+const GUIDE_SKIP = /<!--\s*cork-theme:skip\s*-->[\s\S]*?<!--\s*\/cork-theme:skip\s*-->/g;
 
 // How an extension's generated index page records the version it documents, e.g. '**Documented version:** 6.6.0'
 const VERSION_STAMP = /^\*\*Documented version:\*\* (\S+)/m;
@@ -121,9 +132,14 @@ class Docs {
    * - title: the extension's name on its pages.
    * - docs: globs of the source files to document, relative to the package. Each file with documented exports gets a page.
    * - guides: markdown files to copy in, e.g. README.md (the default when there's no guides list).
+   * - elements: globs of the extension's element files, e.g. elements/<tag>/<tag>.js. Each gets an element page, at elements/<tag>.md, named by
+   *   its folder, with a line under its title saying which extension it's from, and they're analyzed into the extension's custom-elements.json, for the docs site's element pages and demos.
+   * - demos: globs of demo modules for the docs site, named by tag, e.g. demos/cork-app-modal.js. They export what cork-theme's own
+   *   demo modules do (see services/client/dev/demos/index.js).
    *
    * The extension's index page has its version, then cork-theme's own notes about it, from docs/extensions/<slug>/readme.md if there is one,
-   * then its guides, any other pages in docs/extensions/<slug>/, and its reference pages. The folder is cleared first.
+   * then its guides, any other pages in docs/extensions/<slug>/, its elements, and its reference pages. The folder is cleared first.
+   * Then services/client/dev/extensions.generated.js is rewritten for every extension (see _writeClientExtensions).
    * @param {String[]} slugs - Extensions to build, by slug (e.g. 'cork-app-utils'). Empty builds all.
    * @param {Object} opts - Command options.
    * @param {Boolean} opts.check - Only check that each extension's pages document its installed version, without building.
@@ -146,6 +162,7 @@ class Docs {
       }
       await this._buildExtension(ext);
     }
+    if ( !opts.check ) await this._writeClientExtensions(extensions);
   }
 
   /**
@@ -300,16 +317,36 @@ class Docs {
     pages.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
     for ( const page of pages ) page.imports = await this._extensionImportLines(page, ext, { ...info, mainExports });
 
-    await fs.rm(outDir, { recursive: true, force: true });
+    // Element pages: one per element file, named by its folder, which is its tag, e.g. elements/cork-app-modal/cork-app-modal.js
+    const elementFiles = await this._globPackage(info.dir, info.manifest.elements || []);
+    const elementPages = [];
+    for ( const file of elementFiles ) {
+      const symbols = await this._parseFile(file);
+      if ( !symbols.some(symbol => symbol.kind === 'class') ) continue;
+      const tag = path.basename(path.dirname(file));
+      const rel = path.relative(info.dir, file).split(path.sep).join('/');
+      elementPages.push({ name: tag, kind: 'element', files: [file], dest: `${destDir}/elements/${tag}.md`, rel, symbols });
+    }
 
+    // Clear the old pages, but keep custom-elements.json until it's replaced: the docs site's bundle imports it, and a watch build
+    // that runs while it's missing fails (see _extensionManifest)
+    await this._clearDir(outDir, { keep: ['custom-elements.json'] });
+    if ( !elementPages.length ) await fs.rm(path.join(outDir, 'custom-elements.json'), { force: true });
+
+    // {@link} targets: the extension's own pages, then cork-theme's, e.g. {@link cork-modal} from an extension element
     const previousLinks = this._links;
-    this._links = this._buildLinks(pages);
-    for ( const page of pages ) {
+    this._links = { ...await this._themeLinks(), ...this._buildLinks([...pages, ...elementPages]) };
+    for ( const page of [...pages, ...elementPages] ) {
       this._linkPrefix = '../'.repeat(page.dest.split('/').length - 1);
-      await this._write(page.dest, await this._renderPage(page), { sources: [`${ext.name}/${page.rel}`], command: 'docs extensions' });
+      let markdown = await this._renderPage(page);
+      // An extension's element is shown with cork-theme's, so say where it comes from, under its title
+      if ( page.kind === 'element' ) {
+        const note = `**From the [${title}](${path.relative(path.dirname(page.dest), destDir) || '.'}/readme.md) extension:** install \`${ext.name}\` separately, as it isn't part of cork-theme.`;
+        markdown = markdown.replace(/^(# .+\n)/, `$1\n${note}\n`);
+      }
+      await this._write(page.dest, markdown, { sources: [`${ext.name}/${page.rel}`], command: 'docs extensions' });
     }
     this._linkPrefix = '';
-    this._links = previousLinks;
 
     // Guides, copied in, with their local images
     const guidePaths = info.manifest.guides || ['README.md'];
@@ -331,8 +368,145 @@ class Docs {
       guides.push({ title: guideTitle, href: `guides/${fileName}` });
     }
 
-    const index = await this._renderExtensionIndex({ ext, info, title, pages, guides });
+    if ( elementPages.length ) await this._extensionManifest(info, elementPages.map(page => page.files[0]), outDir);
+
+    // the index's summaries can hold {@link} tags too
+    this._linkPrefix = '../'.repeat(`${destDir}/readme.md`.split('/').length - 1);
+    const index = await this._renderExtensionIndex({ ext, info, title, pages, elementPages, guides });
+    this._linkPrefix = '';
+    this._links = previousLinks;
     await this._write(`${destDir}/readme.md`, index, { sources: [ext.name, `docs/extensions/${ext.slug}`], command: 'docs extensions' });
+  }
+
+  /**
+   * @description The {@link} targets for cork-theme's own pages (see _buildLinks), for extension pages to link to. Worked out once per run.
+   * @returns {Promise<Object>}
+   */
+  async _themeLinks() {
+    if ( this._themeLinksCache ) return this._themeLinksCache;
+    const pages = await this._listPages();
+    for ( const page of pages ) {
+      page.symbols = [];
+      for ( const file of page.files ) page.symbols.push(...await this._parseFile(file));
+    }
+    this._themeLinksCache = this._buildLinks(pages);
+    return this._themeLinksCache;
+  }
+
+  /**
+   * @description Empties a folder, creating it if it's missing.
+   * @param {String} dir - The folder.
+   * @param {Object} opts - Options.
+   * @param {String[]} opts.keep - Names of files at the top of the folder to leave in place.
+   * @returns {Promise<void>}
+   */
+  async _clearDir(dir, opts={}) {
+    const keep = opts.keep || [];
+    await fs.mkdir(dir, { recursive: true });
+    for ( const name of await fs.readdir(dir) ) {
+      if ( keep.includes(name) ) continue;
+      await fs.rm(path.join(dir, name), { recursive: true, force: true });
+    }
+  }
+
+  /**
+   * @description Writes an extension's Custom Elements Manifest, custom-elements.json, to its folder in docs/reference, by running the
+   * manifest analyzer on its element files, with cork-theme's config and plugins (see cem()). Run from the extension's folder, so module
+   * paths are relative to the package, e.g. elements/cork-app-modal/cork-app-modal.js.
+   * @param {Object} info - From _extensionInfo.
+   * @param {String[]} files - The element files, absolute paths.
+   * @param {String} outDir - The extension's folder in docs/reference.
+   * @returns {Promise<void>}
+   */
+  async _extensionManifest(info, files, outDir) {
+    const cli = path.join(SERVICES_DIR, 'node_modules', '@custom-elements-manifest', 'analyzer', 'cem.js');
+    const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'cork-theme-cem-'));
+    try {
+      const globs = files.map(file => path.relative(info.dir, file).split(path.sep).join('/'));
+      // the analyzer joins its output folder to its working folder, so it's given relative to the package
+      const args = [cli, 'analyze', '--config', CEM_CONFIG, '--globs', ...globs, '--outdir', path.relative(info.dir, tmp), '--quiet'];
+      await new Promise((resolve, reject) => {
+        const child = spawn(process.execPath, args, { cwd: info.dir, stdio: 'inherit' });
+        child.on('error', reject);
+        child.on('close', code => code === 0 ? resolve() : reject(new Error(`cem analyze exited with code ${code}`)));
+      });
+      // renamed into place, so it's never missing or half written while a watch build reads it
+      await fs.mkdir(outDir, { recursive: true });
+      const staged = path.join(outDir, '.custom-elements.json.tmp');
+      await fs.copyFile(path.join(tmp, 'custom-elements.json'), staged);
+      await fs.rename(staged, path.join(outDir, 'custom-elements.json'));
+      console.log(`Wrote ${path.relative(DOCS_DIR, path.join(outDir, 'custom-elements.json'))}`);
+    } finally {
+      await fs.rm(tmp, { recursive: true, force: true });
+    }
+  }
+
+  /**
+   * @description Writes services/client/dev/extensions.generated.js, which gives the docs site what it needs to show extension elements:
+   * - manifests: each extension's custom-elements.json, from its folder in docs/reference, merged with cork-theme's on element pages;
+   * - elements: each extension element's doc path, by tag, so /elements/<tag> loads the extension's page;
+   * - demos: each extension's demo modules, by tag, imported from the installed package.
+   * It's rebuilt from every listed extension, from the pages already generated, so building one extension keeps the others.
+   * @param {Object[]} extensions - Every entry from extensions.json.
+   * @returns {Promise<void>}
+   */
+  async _writeClientExtensions(extensions) {
+    const imports = [];
+    const manifests = [];
+    const elements = {};
+    const demos = {};
+    const fromClient = file => path.relative(path.dirname(CLIENT_EXTENSIONS_MODULE), file).split(path.sep).join('/');
+
+    for ( const [i, ext] of extensions.entries() ) {
+      const refDir = path.join(REFERENCE_DIR, 'extensions', ext.slug);
+      const manifestFile = path.join(refDir, 'custom-elements.json');
+      try {
+        await fs.access(manifestFile);
+        imports.push(`import manifest${i} from '${fromClient(manifestFile)}';`);
+        manifests.push(`manifest${i}`);
+      } catch (e) {}
+
+      try {
+        for ( const file of (await fs.readdir(path.join(refDir, 'elements'))).filter(file => file.endsWith('.md')).sort() ) {
+          elements[file.replace(/\.md$/, '')] = { extension: ext.slug, doc: `reference/extensions/${ext.slug}/elements/${file}` };
+        }
+      } catch (e) {}
+
+      let info;
+      try {
+        info = await this._extensionInfo(ext, { quiet: true });
+      } catch (e) {
+        continue;
+      }
+      for ( const file of await this._globPackage(info.dir, info.manifest.demos || []) ) {
+        const tag = path.basename(file, '.js');
+        const name = `demo${Object.keys(demos).length}`;
+        imports.push(`import * as ${name} from '${ext.name}/${path.relative(info.dir, file).split(path.sep).join('/')}';`);
+        demos[tag] = name;
+      }
+    }
+
+    const out = [
+      '// Autogenerated by `package-tools docs extensions`. Do not edit by hand.',
+      '// The extensions\' element manifests, element doc paths and demos, for the docs site. See package-tools/lib/docs.js _writeClientExtensions.',
+      ...imports,
+      '',
+      `export const manifests = [${manifests.join(', ')}];`,
+      '',
+      `export const elements = ${JSON.stringify(elements, null, 2)};`,
+      '',
+      `export const demos = {${Object.entries(demos).map(([tag, name]) => `\n  '${tag}': ${name}`).join(',')}${Object.keys(demos).length ? '\n' : ''}};`,
+      ''
+    ];
+    // only when it changes, so a docs run doesn't set off a watch rebuild for nothing
+    const content = out.join('\n');
+    let current = '';
+    try {
+      current = await fs.readFile(CLIENT_EXTENSIONS_MODULE, 'utf8');
+    } catch (e) {}
+    if ( current === content ) return;
+    await fs.writeFile(CLIENT_EXTENSIONS_MODULE, content);
+    console.log(`Wrote ${path.relative(SERVICES_DIR, CLIENT_EXTENSIONS_MODULE)}`);
   }
 
   /**
@@ -421,8 +595,10 @@ class Docs {
   }
 
   /**
-   * @description Fixes a copied guide's relative links. Images inside the package are copied next to the guide.
-   * Links to other files point to them in the extension's repository, or become plain text if it has none. Absolute links and anchors are kept.
+   * @description Prepares a guide for copying in. Text between <!-- cork-theme:skip --> and <!-- /cork-theme:skip --> is left out.
+   * Images inside the package are copied next to the guide. Links to the docs site (DOCS_SITE_URL) become relative links to the generated
+   * page (see _siteLinkToDoc). Other relative links point to the file in the extension's repository, or become plain text if it has none.
+   * Other absolute links, and anchors, are kept.
    * @param {String} markdown - The guide.
    * @param {Object} opts - Options.
    * @param {String} opts.sourceDir - The guide's folder in the package.
@@ -432,8 +608,17 @@ class Docs {
    * @returns {Promise<String>} The guide, with its links fixed.
    */
   async _localizeGuide(markdown, opts={}) {
+    markdown = markdown.replace(GUIDE_SKIP, '').replace(/\n{3,}/g, '\n\n');
+
+    // Docs site links, worked out first, since the replace callback below can't wait
+    const siteLinks = {};
+    for ( const [, href] of markdown.matchAll(/\]\(([^)\s]+)/g) ) {
+      if ( href.startsWith(DOCS_SITE_URL) ) siteLinks[href] = await this._siteLinkToDoc(href, opts.outDir);
+    }
+
     const copies = [];
     const fixed = markdown.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)([^)]*)\)/g, (match, bang, text, href, rest) => {
+      if ( siteLinks[href] ) return `${bang}[${text}](${siteLinks[href]}${rest})`;
       if ( /^([a-z]+:|#|\/)/i.test(href) ) return match;
       const [file, hash = ''] = href.split('#');
       const source = path.resolve(opts.sourceDir, file);
@@ -456,6 +641,46 @@ class Docs {
       }
     }
     return fixed;
+  }
+
+  /**
+   * @description Turns a docs site link into a relative link to the markdown page it shows, from a folder in docs/reference,
+   * e.g. https://cork-theme.library.ucdavis.edu/extensions/cork-app-utils/BaseModel#methods from its guides folder is ../BaseModel.md#methods.
+   * The docs site turns relative links to .md files into its own routes, so the link works on any host, e.g. localhost.
+   * Site paths are mapped as the site's routes are (see DOC_ROUTES in the client's MarkdownController), to the first file that exists.
+   * A path with no file (e.g. a page that hasn't been generated yet) becomes a link from the site root, e.g. /elements/cork-header.
+   * @param {String} href - The link, starting with DOCS_SITE_URL.
+   * @param {String} fromDir - The folder of the page the link is on.
+   * @returns {Promise<String>}
+   */
+  async _siteLinkToDoc(href, fromDir) {
+    const url = new URL(href);
+    const sitePath = url.pathname.replace(/\/+$/, '') || '/';
+    const parts = sitePath.split('/').filter(Boolean);
+    const candidates = [];
+    if ( parts[0] === 'elements' && parts.length === 2 ) {
+      candidates.push(`reference/elements/${parts[1]}.md`);
+      // or an extension's element
+      try {
+        for ( const slug of await fs.readdir(path.join(REFERENCE_DIR, 'extensions')) ) candidates.push(`reference/extensions/${slug}/elements/${parts[1]}.md`);
+      } catch (e) {}
+    }
+    if ( parts[0] === 'utils' && parts.length === 2 ) candidates.push(`reference/utils/${parts[1]}.md`, `reference/utils/${parts[1]}/readme.md`);
+    if ( parts[0] === 'utils' && parts.length === 3 ) candidates.push(`reference/utils/${parts[1]}/${parts[2]}.md`);
+    if ( parts[0] === 'extensions' && parts.length === 2 ) candidates.push(`reference/extensions/${parts[1]}/readme.md`);
+    if ( parts[0] === 'extensions' && parts[2] === 'notes' && parts.length === 4 ) candidates.push(`extensions/${parts[1]}/${parts[3]}.md`);
+    if ( parts[0] === 'extensions' && parts.length > 2 ) candidates.push(`reference/extensions/${parts[1]}/${parts.slice(2).join('/')}.md`);
+
+    for ( const candidate of candidates ) {
+      const file = path.join(DOCS_DIR, candidate);
+      try {
+        await fs.access(file);
+      } catch (e) {
+        continue;
+      }
+      return path.relative(fromDir, file).split(path.sep).join('/') + url.hash;
+    }
+    return sitePath + url.search + url.hash;
   }
 
   /**
@@ -488,6 +713,7 @@ class Docs {
    */
   async _renderExtensionIndex(opts={}) {
     const { ext, info, title, pages, guides } = opts;
+    const elementPages = opts.elementPages || [];
     const pageDir = path.join(REFERENCE_DIR, 'extensions', ext.slug);
     const themeDir = path.join(THEME_EXTENSION_DOCS_DIR, ext.slug);
     const out = [`# ${title}`, ''];
@@ -521,6 +747,15 @@ class Docs {
         const markdown = await fs.readFile(path.join(themeDir, file), 'utf8');
         const pageTitle = markdown.match(/^# (.+)$/m)?.[1].trim() || file;
         out.push(`- [${pageTitle}](${path.relative(pageDir, path.join(themeDir, file)).split(path.sep).join('/')})`);
+      }
+      out.push('');
+    }
+
+    if ( elementPages.length ) {
+      out.push('## Elements', '');
+      for ( const page of elementPages ) {
+        const description = this._mainSymbol(page)?.doc.description || '';
+        out.push(`- [${page.name}](${page.dest.slice(`extensions/${ext.slug}/`.length)}): ${this._escape(this._firstSentence(description))}`);
       }
       out.push('');
     }
@@ -728,7 +963,7 @@ class Docs {
 
   /**
    * @description Parses a source file's doc blocks into the symbols it documents.
-   * A block's symbol is found from the first code line after it (see _identify). An indented method belongs to the class or const above it.
+   * A block's symbol is found from the first code line after it, skipping // comments (see _identify). An indented method belongs to the class or const above it.
    * Names starting with _ are left out, unless tagged @protected.
    * A class that isn't exported, but whose instance is (e.g. let registry = new Registry(); export default registry), has its methods
    * documented on the instance.
@@ -755,7 +990,8 @@ class Docs {
       }
 
       const end = block.source.at(-1).number;
-      const next = lines.slice(end + 1).filter(line => line.trim());
+      // the code after the block, skipping blank lines and // comments
+      const next = lines.slice(end + 1).filter(line => line.trim() && !line.trim().startsWith('//'));
       const line = next[0];
       const id = line ? this._identify(line) : null;
       if ( !id || (id.name.startsWith('_') && !doc.protected) ) continue;
@@ -783,7 +1019,8 @@ class Docs {
     }
 
     for ( const symbol of symbols.filter(symbol => symbol.kind === 'const') ) {
-      const cls = hiddenClasses.find(cls => new RegExp(`\\b${symbol.name}\\s*=\\s*new\\s+${cls.name}\\s*\\(`).test(source));
+      // e.g. registry = new Registry(), or model = Registry.models.Name || new Name()
+      const cls = hiddenClasses.find(cls => new RegExp(`\\b${symbol.name}\\s*=[^;]*\\bnew\\s+${cls.name}\\s*\\(`).test(source));
       if ( cls ) symbol.members.push(...cls.members);
     }
 
@@ -910,7 +1147,7 @@ class Docs {
    * @classdesc and the untagged description become the description, and @examples becomes @example.
    * @class, @method, @function and @type are ignored; names come from the code.
    * @param {Object} block - A comment-parser block.
-   * @returns {Object} description, params, returns, properties, slots, cssParts, cssProperties, events, examples (see _parseExample), typedef,
+   * @returns {Object} description, params, returns, properties, slots, cssParts, cssProperties, events, examples (see _parseExample), see (@see texts), typedef,
    * private, and protected (@protected: documented even if its name starts with _, e.g. a mixin method apps call or override).
    */
   _normalizeDoc(block) {
@@ -925,6 +1162,7 @@ class Docs {
       cssProperties: [],
       events: [],
       examples: [],
+      see: [],
       typedef: null,
       private: false
     };
@@ -935,6 +1173,8 @@ class Docs {
 
       if ( name === 'description' ) doc.description = [doc.description, this._tagText(tag)].filter(Boolean).join('\n');
       else if ( name === 'example' ) doc.examples.push(this._parseExample(this._tagText(tag)));
+      // comment-parser reads a leading {@link ...} as the tag's type, so put it back
+      else if ( name === 'see' ) doc.see.push([tag.type ? `{${tag.type}}` : '', this._tagText(tag)].filter(Boolean).join(' '));
       else if ( name === 'param' ) doc.params.push(entry);
       else if ( name === 'property' ) doc.properties.push(entry);
       else if ( name === 'slot' ) doc.slots.push({ ...entry, name: entry.name === '-' ? '' : entry.name });
@@ -1147,7 +1387,7 @@ class Docs {
   }
 
   /**
-   * @description Renders a symbol: its heading, description, tables, members, template functions and examples. Empty sections are left out.
+   * @description Renders a symbol: its heading, description, tables, members, template functions, examples, and @see tags as See also. Empty sections are left out.
    * @param {Object} symbol - A symbol from _parseFile, or a member.
    * @param {Number} level - Heading level of the symbol. Its sections are one level lower.
    * @param {Object} opts - Options.
@@ -1203,6 +1443,12 @@ class Docs {
     if ( doc.examples.length ) {
       out.push(`${sections} Examples`, '');
       out.push(...this._renderExamples(doc.examples));
+    }
+    // @see: a bare name is linked, e.g. @see CorkModalModel; anything else is prose, which can hold {@link} tags
+    if ( doc.see.length ) {
+      out.push(`${sections} See also`, '');
+      doc.see.forEach(text => out.push(`- ${this._escape(/^[\w$#.-]+$/.test(text) ? `{@link ${text}}` : text)}`));
+      out.push('');
     }
     return out;
   }

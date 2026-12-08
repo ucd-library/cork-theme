@@ -17,7 +17,21 @@ The same as MixinB(MixinA(Base)).
 
 ## Contents
 
+- [Methods](#methods)
+  - [with(mixins)](#withmixins)
 - [Examples](#examples)
+
+## Methods
+
+### with(mixins)
+
+Applies the mixins in order, each wrapping the class before it.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `mixins` | `...Function` | Mixins: functions that take a class and return a class that extends it. |
+
+**Returns:** `Class` - The new class.
 
 ## Examples
 

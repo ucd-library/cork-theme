@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-app-modal/cork-app-modal.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The app's modal dialog, opened from anywhere in the app with {@link CorkModalModelshow |CorkModalModel.show()},\nand built on cork-theme's {@link cork-modal }. Put one on the page, e.g. in the app's main element. It has no attributes to set: the title, content and\nbuttons all come from show().\n\nA button press sends app-modal-action on the EventBus, with the button's action and the data given to show(), so any\nLitCorkUtils element that injects CorkModalModel can handle it with _onAppModalAction(e). The close button and the Escape key\nsend the 'dismiss' action, or the action marked customDismissAction.\n\nFor examples of opening it, handling its buttons, forms and loading states, see {@link CorkModalModel }.\n\nIt renders into the page, not a shadow root, so the content and buttons get the page's styles.\nNeeds lit and",
+          "name": "CorkAppModal",
+          "members": [
+            {
+              "kind": "field",
+              "name": "modalEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The cork-modal the element renders."
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "description": "Opens the modal with the current options."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "opts",
+                  "default": "{}",
+                  "description": "Options.",
+                  "type": {
+                    "text": "@param {string} opts.reason - Passed on as cork-modal-close's detail.reason. Default: 'method'\n   "
+                  }
+                }
+              ],
+              "description": "Closes the modal. Sends app-modal-close with fromSelf: true, unless the model asked for the close."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-app-modal'",
+                  "description": "Tag name to register. Default: 'cork-app-modal'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the modal is loading. Buttons with disableOnLoading are disabled, and show a spinner, while it is. Set by {@link CorkModalModel#setLoading|CorkModalModel.setLoading()}, and turned off whenever the modal opens. Attribute: loading.",
+              "attribute": "loading",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the modal is loading. Buttons with disableOnLoading are disabled, and show a spinner, while it is. Set by {@link CorkModalModel#setLoading|CorkModalModel.setLoading()}, and turned off whenever the modal opens. Attribute: loading.",
+              "fieldName": "loading"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "LitCorkUtils",
+              "module": "../../lib/LitCorkUtils.js"
+            },
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-app-modal"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkAppModal",
+            "module": "elements/cork-app-modal/cork-app-modal.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-app-modal",
+          "declaration": {
+            "name": "CorkAppModal",
+            "module": "elements/cork-app-modal/cork-app-modal.js"
+          }
+        }
+      ]
+    }
+  ]
+}

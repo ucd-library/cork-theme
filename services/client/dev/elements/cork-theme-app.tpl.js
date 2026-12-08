@@ -86,6 +86,8 @@ function renderHeader(){
                 <li><a href='/elements/cork-employee-teaser'>Employee Teaser</a></li>
                 <li><a href='/elements/cork-flip-fact'>Flip Fact</a></li>
                 <li><a href='/elements/cork-markdown'>Markdown Renderer</a></li>
+                <li><a href='/elements/cork-modal'>Modal</a></li>
+                <li><a href='/elements/cork-app-modal'>App Modal</a></li>
                 <li><a href='/elements/cork-percentage-counter'>Percentage Counter</a></li>
                 <li><a href='/elements/cork-range-slider'>Range Slider</a></li>
                 <li><a href='/elements/cork-select'>Select</a></li>
@@ -102,6 +104,7 @@ function renderHeader(){
             <li><a href="/utils/mixins">Mixins</a></li>
             <li><a href="/utils/assets">Assets</a></li>
             <li><a href="/utils/layout">Layout</a></li>
+            <li><a href="/utils/registry">Registry</a></li>
           </ul>
         </li>
       </ul>

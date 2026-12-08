@@ -1,8 +1,11 @@
+import { getModel } from '@ucd-lib/cork-theme/utils/registry';
+
 /**
  * @class AppStateController
  * @description Lit controller that calls back on @ucd-lib/cork-app-state's app-state-update event, if it exists.
  * 
  * Use it if you are unsure whether cork-app-state is registered, or if you want to avoid a direct dependency on it. If cork-app-state is not registered, the controller does nothing.
+
  *
  * @param {LitElement} host - 'this' from a Lit element
  * @param {Object} opts - Options.
@@ -57,11 +60,11 @@ export default class AppStateController {
   }
 
   /**
-   * @description Gets cork-app-state's AppStateModel from cork-app-utils' global registry.
+   * @description Gets cork-app-state's AppStateModel from cork-app-utils' global registry (see getModel in utils/registry).
    * @returns {Object|null} The model, or null if none is registered.
    */
   getAppStateModel(){
-    return window._corkAppUtils?.Registery?.models?.AppStateModel || null;
+    return getModel('AppStateModel');
   }
 
   /**

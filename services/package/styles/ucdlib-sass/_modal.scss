@@ -1,0 +1,23 @@
+//------------------------------------
+//  Modal
+//------------------------------------
+
+// Brand-colored buttons in cork-modal's actions slot, as in campus's .alignable-promo__buttons:
+// a category-brand--<name> class on a button, or on an element around it in the slot, colors it from --category-brand.
+// Without a brand class, the colors are campus's usual button colors.
+// The slot's row is in cork-modal's shadow DOM, so a light DOM wrapper class like .alignable-promo__buttons can't reach the buttons.
+// cork-app-modal puts each button in a div in the slot, with its color option's brand class on the div.
+
+cork-modal > .btn--primary[slot="actions"],
+cork-modal > [slot="actions"] .btn--primary {
+  --btn-arrow-color: var(--forced-scheme-contrast, #fff);
+  background-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  color: var(--forced-scheme-contrast, var(--category-brand-contrast-color, #022851));
+}
+
+cork-modal > .btn--invert[slot="actions"],
+cork-modal > [slot="actions"] .btn--invert {
+  --btn-arrow-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  border-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  color: var(--forced-scheme, #022851);
+}

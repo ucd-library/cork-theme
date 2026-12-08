@@ -30,7 +30,7 @@ Use it if you are unsure whether cork-app-state is registered, or if you want to
 
 ### getAppStateModel()
 
-Gets cork-app-state's AppStateModel from cork-app-utils' global registry.
+Gets cork-app-state's AppStateModel from cork-app-utils' global registry (see getModel in utils/registry).
 
 **Returns:** `Object\|null` - The model, or null if none is registered.
 

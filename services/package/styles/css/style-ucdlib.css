@@ -11747,6 +11747,20 @@ cork-nav-footer:not(:defined) :is(h1, h2, h3, h4, h5, h6, [data-heading]) {
     outline-offset: -4px;
   }
 }
+cork-modal > .btn--primary[slot=actions],
+cork-modal > [slot=actions] .btn--primary {
+  --btn-arrow-color: var(--forced-scheme-contrast, #fff);
+  background-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  color: var(--forced-scheme-contrast, var(--category-brand-contrast-color, #022851));
+}
+
+cork-modal > .btn--invert[slot=actions],
+cork-modal > [slot=actions] .btn--invert {
+  --btn-arrow-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  border-color: var(--forced-scheme, var(--category-brand, #ffbf00));
+  color: var(--forced-scheme, #022851);
+}
+
 cork-image-gallery > a {
   position: relative;
   display: block;

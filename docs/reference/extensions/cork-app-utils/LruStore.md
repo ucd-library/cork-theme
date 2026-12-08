@@ -6,11 +6,10 @@
 import { LruStore } from '@ucd-lib/cork-app-utils';
 ```
 
-A least-recently-used cache: a key/value store with a maximum size. A key's timestamp is updated when it's set
-or read. When the store grows past its maximum, the least recently used keys are removed, a second after the last set().
+A key/value least-recently-used (LRU) cache for use in a cork-app-utils BaseStore.
+A key's timestamp is updated when it's set or read, and when the store grows past its maximum, the least recently used keys are removed.
 
-Use them in a BaseStore's data. BaseStore.init() gives each one an event, named after it, which BaseStore.set() emits.
-Clear them with purge(), or across models with clearCache().
+When used within Basestore.data, BaseStore.init() gives each one an event, named after it, which BaseStore.set() emits.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -104,4 +103,20 @@ if ( entry?.state === 'loaded' ) console.log(entry.payload);
 // after a change, remove one entry, or all of them
 BookStore.data.get.remove(id);
 BookStore.data.search.purge();
+```
+
+**Clearing with clearCache utility**
+
+```js
+// clears by LruStore name, across registered models, without importing their stores
+import { clearCache } from '@ucd-lib/cork-app-utils';
+
+// one LruStore in BookModel's store
+clearCache({ target: [{ model: 'BookModel', store: 'book.search' }] });
+
+// every LruStore in BookModel's store
+clearCache({ target: [{ model: 'BookModel' }] });
+
+// every LruStore in every model, except these
+clearCache({ skipStores: ['book.get'] });
 ```

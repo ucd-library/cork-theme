@@ -4,6 +4,116 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-collapse/cork-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
+          "name": "CorkCollapse",
+          "slots": [
+            {
+              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-collapse'",
+                  "description": "Tag name to register. Default: 'cork-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-collapse-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-collapse",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-accordion/cork-accordion.js",
       "declarations": [
         {
@@ -157,6 +267,140 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
+          "name": "CorkBrandTextbox",
+          "slots": [
+            {
+              "description": "The box's content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-brand-textbox'",
+                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "attribute": "collapsible"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "attribute": "button-label"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-brand-textbox-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "class"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "button-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "fieldName": "buttonLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-brand-textbox"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-brand-textbox",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
       "declarations": [
         {
@@ -300,250 +544,6 @@
           "declaration": {
             "name": "CorkBrandingBar",
             "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-collapse/cork-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
-          "name": "CorkCollapse",
-          "slots": [
-            {
-              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-collapse'",
-                  "description": "Tag name to register. Default: 'cork-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-collapse-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "fieldName": "open"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-collapse",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
-          "name": "CorkBrandTextbox",
-          "slots": [
-            {
-              "description": "The box's content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-brand-textbox'",
-                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "attribute": "collapsible"
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "buttonLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "attribute": "button-label"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-brand-textbox-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "class"
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "fieldName": "collapsible"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "fieldName": "collapsed"
-            },
-            {
-              "name": "button-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "fieldName": "buttonLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-brand-textbox"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-brand-textbox",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
           }
         }
       ]
@@ -1874,19 +1874,102 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
+      "path": "package/elements/cork-modal/cork-modal.js",
       "declarations": [
         {
           "kind": "class",
-          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
-          "name": "CorkNavLite",
+          "description": "A modal dialog: a box over the page, with a title, scrolling content and a row of buttons.\nIt's a native dialog, opened with showModal(), so the browser keeps focus inside it, puts it above everything else on the page,\nand returns focus to where it was when it closes. The page doesn't scroll while it's open.\n\nThe content and the buttons are slotted, so they keep the page's styles.\nThe dialog closes from its close button, the Escape key, a click on an element with the data-cork-modal-close attribute, or code.",
+          "name": "CorkModal",
+          "cssProperties": [
+            {
+              "description": "The widest the dialog grows to fit its content. Not applied with full-width. Default: 50rem",
+              "name": "--cork-modal-max-width"
+            },
+            {
+              "description": "The color over the page behind the dialog. Default: rgb(0 0 0 / 50%)",
+              "name": "--cork-modal-backdrop"
+            },
+            {
+              "description": "The dialog's corner radius. Default: 1rem",
+              "name": "--cork-modal-border-radius"
+            },
+            {
+              "description": "The color of the lines under the title and above the buttons. Default: var(--black-10)",
+              "name": "--cork-modal-divider"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The dialog.",
+              "name": "dialog"
+            },
+            {
+              "description": "The row with the title and the close button.",
+              "name": "header"
+            },
+            {
+              "description": "The title.",
+              "name": "heading"
+            },
+            {
+              "description": "The close button.",
+              "name": "close-button"
+            },
+            {
+              "description": "The scrolling area around the content.",
+              "name": "content"
+            },
+            {
+              "description": "The row of buttons.",
+              "name": "footer"
+            }
+          ],
           "slots": [
             {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
+              "description": "The content. It scrolls when it's taller than the window allows.",
               "name": ""
+            },
+            {
+              "description": "Markup for the title, instead of the heading attribute, e.g. an h2 with an id that a form in the content can be labelled by. The first direct child h1-h6 is put here automatically, unless it has a slot attribute, the heading attribute is set, or another element has this slot. It keeps the page's styles for that element, so use a campus class such as h4 to match the heading attribute's size.",
+              "name": "heading"
+            },
+            {
+              "description": "Buttons, shown in a row at the bottom, aligned right. The row is hidden when the slot is empty. Direct child buttons are put here automatically, unless they have a slot attribute. Buttons inside other elements, e.g. a form, stay in the content, so wrap the content in a div to keep its buttons there. A button here can submit a form in the content: give it type=\"submit\" and form=\"<the form's id>\". To color a campus .btn--primary or .btn--invert button, give it, an element around it, or the modal a category brand class, e.g. class=\"category-brand--rec-pool\", as in campus's alignable promo buttons. This needs the theme's global stylesheet.",
+              "name": "actions"
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "dialogEle",
+              "return": {
+                "type": {
+                  "text": "HTMLDialogElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The native dialog in the shadow DOM."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "Opens the dialog."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "opts",
+                  "default": "{}",
+                  "description": "Options.",
+                  "type": {
+                    "text": "@param {string} opts.reason - Passed on as cork-modal-close's detail.reason, e.g. 'submit'. Default: 'method'\n   "
+                  }
+                }
+              ],
+              "description": "Closes the dialog. The native dialog closes straight away, and open follows when it has, so nothing that sets open\nin between (e.g. a framework re-rendering from its own state) can keep it open."
+            },
             {
               "kind": "method",
               "name": "define",
@@ -1894,8 +1977,8 @@
               "parameters": [
                 {
                   "name": "tagName",
-                  "default": "'cork-nav-lite'",
-                  "description": "Tag name to register. Default: 'cork-nav-lite'",
+                  "default": "'cork-modal'",
+                  "description": "Tag name to register. Default: 'cork-modal'",
                   "type": {
                     "text": "string"
                   }
@@ -1905,14 +1988,48 @@
             },
             {
               "kind": "field",
-              "name": "headerComponentLabel",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the dialog is showing. Setting it opens or closes the dialog. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "heading",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
+              "default": "''",
+              "description": "The title shown at the top, which also names the dialog for screen readers. Attribute: heading. For markup, use the heading slot instead.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the dialog 95% of the window's width at every size. Otherwise it's 95% on small screens, 75% from 768px, and fits its content from 992px, up to --cork-modal-max-width. Attribute: full-width.",
+              "attribute": "full-width"
+            },
+            {
+              "kind": "field",
+              "name": "noCloseButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the close button. The Escape key still closes the dialog, unless cork-modal-close-request is prevented. Attribute: no-close-button.",
+              "attribute": "no-close-button"
             },
             {
               "kind": "field",
@@ -1920,60 +2037,65 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
-            },
-            {
-              "kind": "field",
-              "name": "copyFromPrimaryNav",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "attribute": "copy-from-primary-nav"
-            },
-            {
-              "kind": "field",
-              "name": "primaryNavMaxItems",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "attribute": "primary-nav-max-items"
+              "default": "{ mutationObserver: new MutationObserverController(this, { childList: true }, this._assignSlots) }"
             }
           ],
           "events": [
             {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
+              "name": "cork-modal-open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the dialog opens. Bubbles and is composed."
+            },
+            {
+              "name": "cork-modal-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the dialog closes. detail.reason: 'close-button', 'escape', a data-cork-modal-close attribute's value ('close-attribute' if it has none), or the reason given to close(), 'method' by default (including when open is set to false). Bubbles and is composed."
+            },
+            {
+              "description": "Fired when the close button or the Escape key would close the dialog. Cancelable: call preventDefault() to keep it open. detail.reason: 'close-button' or 'escape'. Bubbles and is composed.",
+              "name": "cork-modal-close-request"
             }
           ],
           "attributes": [
             {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "copy-from-primary-nav",
+              "name": "open",
               "type": {
                 "text": "boolean"
               },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "fieldName": "copyFromPrimaryNav"
+              "default": "false",
+              "description": "Whether the dialog is showing. Setting it opens or closes the dialog. Attribute: open (reflected).",
+              "fieldName": "open"
             },
             {
-              "name": "primary-nav-max-items",
+              "name": "heading",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "fieldName": "primaryNavMaxItems"
+              "default": "''",
+              "description": "The title shown at the top, which also names the dialog for screen readers. Attribute: heading. For markup, use the heading slot instead.",
+              "fieldName": "heading"
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the dialog 95% of the window's width at every size. Otherwise it's 95% on small screens, 75% from 768px, and fits its content from 992px, up to --cork-modal-max-width. Attribute: full-width.",
+              "fieldName": "fullWidth"
+            },
+            {
+              "name": "no-close-button",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the close button. The Escape key still closes the dialog, unless cork-modal-close-request is prevented. Attribute: no-close-button.",
+              "fieldName": "noCloseButton"
             }
           ],
           "superclass": {
@@ -1981,7 +2103,7 @@
             "package": "lit"
           },
           "customElement": true,
-          "tagName": "cork-nav-lite"
+          "tagName": "cork-modal"
         }
       ],
       "exports": [
@@ -1989,16 +2111,16 @@
           "kind": "js",
           "name": "default",
           "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+            "name": "CorkModal",
+            "module": "package/elements/cork-modal/cork-modal.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "cork-nav-lite",
+          "name": "cork-modal",
           "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+            "name": "CorkModal",
+            "module": "package/elements/cork-modal/cork-modal.js"
           }
         }
       ]
@@ -2227,6 +2349,137 @@
           "declaration": {
             "name": "CorkNavFooter",
             "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
+          "name": "CorkNavLite",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-lite'",
+                  "description": "Tag name to register. Default: 'cork-nav-lite'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
+            },
+            {
+              "kind": "field",
+              "name": "copyFromPrimaryNav",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "attribute": "copy-from-primary-nav"
+            },
+            {
+              "kind": "field",
+              "name": "primaryNavMaxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "attribute": "primary-nav-max-items"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "copy-from-primary-nav",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "fieldName": "copyFromPrimaryNav"
+            },
+            {
+              "name": "primary-nav-max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "fieldName": "primaryNavMaxItems"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-lite"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-lite",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
           }
         }
       ]

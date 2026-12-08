@@ -219,7 +219,7 @@ await this.ctl.wait.waitForFrames(2);
 
 ## AppStateController
 
-New. Calls back on cork-app-state's `app-state-update` event, without this package importing cork-app-utils: it finds the `AppStateModel` through `window._corkAppUtils.Registery`. If no `AppStateModel` is registered, it does nothing.
+New. Calls back on cork-app-state's `app-state-update` event, without this package importing cork-app-utils: it finds the `AppStateModel` through cork-app-utils' global registry, with `getModel()` from `@ucd-lib/cork-theme/utils/registry`. If no `AppStateModel` is registered, it does nothing.
 
 ```js
 new AppStateController(this, { callback: this._onAppStateUpdate, shouldInit: () => !this.noAppStateClose });

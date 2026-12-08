@@ -7,8 +7,8 @@ import { Registry } from '@ucd-lib/cork-app-utils';
 ```
 
 The global model registry. Models add themselves with BaseModel.register(), and elements and other models
-get them by name. It's shared by every copy of cork-app-utils on the page (kept on window._corkAppUtils.Registery,
-spelled so).
+get them by name. It's shared by every copy of cork-app-utils on the page: it's kept on window._corkAppUtils.Registry, and
+also on window._corkAppUtils.Registery, a deprecated misspelling, for code written before version 6.7.
 
 ## Contents
 
@@ -135,4 +135,15 @@ Registry.addLoadHandler(() => {
 // getModel() throws an error if the model isn't registered
 const appState = Registry.models.AppStateModel;
 if ( appState ) appState.setLocation('/search');
+```
+
+**From the window**
+
+```js
+// without importing cork-app-utils, e.g. in the browser console, or in code that can't depend on it
+const registry = window._corkAppUtils?.Registry;
+const book = await registry?.models.BookModel?.get('123');
+
+// versions before 6.7 only have the misspelled name, so check both if you don't know the version
+const anyVersion = window._corkAppUtils?.Registry || window._corkAppUtils?.Registery;
 ```

@@ -17,6 +17,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-header](elements/cork-header.md): The primary site header component that accepts various slotted header components and controls their visibility in the nav tray.
 - [cork-image-gallery](elements/cork-image-gallery.md): A grid of image thumbnails that open full size in a lightbox (PhotoSwipe), with zoom, swipe and captions.
 - [cork-markdown](elements/cork-markdown.md): Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.
+- [cork-modal](elements/cork-modal.md): A modal dialog: a box over the page, with a title, scrolling content and a row of buttons.
 - [cork-nav-footer](elements/cork-nav-footer.md): A footer menu: a flat list of links, with an optional title above it, for the page footer's blue background.
 - [cork-nav-lite](elements/cork-nav-lite.md): A single-level main menu, shown inline in the cork-header bar.
 - [cork-nav-sub](elements/cork-nav-sub.md): A sub menu, rendered as a drill-down, with an optional title above it.
@@ -51,9 +52,10 @@ or `docs jsdoc <name>` for one page.
   - [WaitController](utils/controllers/WaitController.md): Lit controller with async helpers for common waiting tasks.
 - [layout](utils/layout.md): `toGridRows`
 - [mixins](utils/mixins.md): `MainDomElementMixin`
+- [registry](utils/registry.md): `getRegistry`, `getModel`
 
 ## Extensions
 
 Packages that work with cork-theme, installed separately.
 
-- [Cork App Utils](extensions/cork-app-utils/readme.md): Base classes for wiring client app code to event framework
+- [Cork App Utils](extensions/cork-app-utils/readme.md): Utilities for building single-page apps (SPAs) at the UC Davis Library, including a global data flow and notification system.

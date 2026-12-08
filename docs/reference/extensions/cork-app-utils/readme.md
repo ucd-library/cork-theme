@@ -2,7 +2,7 @@
 
 # Cork App Utils
 
-Base classes for wiring client app code to event framework
+Utilities for building single-page apps (SPAs) at the UC Davis Library, including a global data flow and notification system.
 
 **Package:** `@ucd-lib/cork-app-utils` ([repository](https://github.com/ucd-library/cork-app-utils))
 
@@ -29,11 +29,21 @@ In an SPA without cork-app-state, call each element's method from your router in
 
 [AppStateController](../../utils/controllers/AppStateController.md) calls back when cork-app-state's location changes. It finds the app state model through cork-app-utils' global registry, so your element doesn't import either package, and does nothing when cork-app-state isn't registered. Use it in elements that should work with or without cork-app-state.
 
+To reach other models the same way, use `getModel()` and `getRegistry()` from [Registry](../../utils/registry.md) (`@ucd-lib/cork-theme/utils/registry`). They return null when cork-app-utils, or the model, isn't there, and find the registry under both its current name and the misspelled one older cork-app-utils versions use.
+
 In an app that always uses cork-app-utils, its own `LitCorkUtils` mixin is the usual way to connect elements to models: see the reference below.
+
+### The app modal
+
+cork-app-utils' [cork-app-modal](elements/cork-app-modal.md) is built on cork-theme's [cork-modal](../../elements/cork-modal.md). Use cork-app-modal for an app-wide modal opened through `CorkModalModel.show()`, and cork-modal directly for a modal written in a page's markup or an element's template.
 
 ## Guides
 
 - [Overview](guides/readme.md)
+
+## Elements
+
+- [cork-app-modal](elements/cork-app-modal.md): The app's modal dialog, opened from anywhere in the app with [CorkModalModel.show()](../../extensions/cork-app-utils/CorkModalModel.md#showopts), and built on cork-theme's [`cork-modal`](../../elements/cork-modal.md).
 
 ## Reference
 
@@ -41,12 +51,13 @@ In an app that always uses cork-app-utils, its own `LitCorkUtils` mixin is the u
 - [BaseService](BaseService.md): The base class for an app's services.
 - [BaseStore](BaseStore.md): The base class for an app's stores.
 - [clearCache](clearCache.md): Empties the LruStore caches in registered models' stores, so an http request is made again.
+- [CorkModalModel](CorkModalModel.md): The model behind [`cork-app-modal`](../../extensions/cork-app-utils/elements/cork-app-modal.md) (@ucd-lib/cork-app-utils/elements/cork-app-modal): the app's one modal dialog, opened from anywhere in the app with show().
 - [digest](digest.md): Makes a hex digest (hash) of a string or object, e.g. as a store id for a request with many parameters.
 - [EventBus](EventBus.md): The global event bus: a single EventEmitter shared by all models, stores and elements, and by every copy of cork-app-utils on the page (it's kept on window._corkAppUtils.EventBus).
-- [LitCorkUtils](LitCorkUtils.md): A Lit element mixin that connects an element to cork-app-utils models.
+- [LitCorkUtils](LitCorkUtils.md): A Lit element class mixin that connects an element to the cork-app-utils global data flow and notification system.
 - [logger](logger.md): Sets the config for every logger, including ones already made, and starts error reporting if it's enabled.
-- [LruStore](LruStore.md): A least-recently-used cache: a key/value store with a maximum size.
+- [LruStore](LruStore.md): A key/value least-recently-used (LRU) cache for use in a cork-app-utils BaseStore.
 - [Mixin](Mixin.md): Extends a class with one or more mixins, in a readable form: Mixin(Base).with(MixinA, MixinB).
-- [PayloadUtils](PayloadUtils.md): Makes store ids and entries for requests identified by several parameters, e.g. a search's query and page.
+- [PayloadUtils](PayloadUtils.md): Makes store ids and entries for BaseService requests identified by several parameters, e.g. a search's query and page.
 - [Registry](Registry.md): The global model registry.
 - [STATES](STATES.md): The standard states of a store entry (a "state payload").

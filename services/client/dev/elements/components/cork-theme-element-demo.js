@@ -41,6 +41,8 @@ const SECTION_BACKGROUNDS = [
  * e.g. 'footer' for cork-footer-collapse. The area then has no background of its own. Default: ''
  * @property {Boolean} categoryBrandMenu - Shows the Category Brand menu above the demo, for elements that take a category brand class.
  * Disabled while editing the markup. Default: false
+ * @property {Array<{label: String, run: Function}>} actions - Buttons shown above the demo, each calling run(element) with the demo element,
+ * for elements that need something done to them to show, e.g. opening a modal. Default: []
  * @property {Object} manifest - The Custom Elements Manifest. From api-viewer's ManifestMixin.
  * @property {Array} only - Tag names to include from the manifest. From api-viewer's ManifestMixin.
  * @property {String} selected - Tag name of the element to demo. From api-viewer's ManifestMixin.
@@ -55,6 +57,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
       backgroundMenu: {type: Boolean},
       outputClass: {type: String, attribute: 'output-class'},
       categoryBrandMenu: {type: Boolean},
+      actions: {type: Array, attribute: false},
       _editing: {state: true},
       _draft: {state: true},
       _error: {state: true},
@@ -81,6 +84,9 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
     this._sectionBackground = '';
     this.sectionBackgrounds = SECTION_BACKGROUNDS;
     this.categoryBrandMenu = false;
+    this.actions = [];
+    // the rendered demo element, for actions
+    this._component = null;
     this.categoryBrands = Object.values(categoryBrands);
     this._appliedMarkup = '';
     this._hostAttributes = [];
@@ -288,6 +294,15 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
   }
 
   /**
+   * @method _onActionClick
+   * @description Runs a demo action on the demo element.
+   * @param {Object} action - An entry from actions.
+   */
+  _onActionClick(action) {
+    if ( this._component ) action.run(this._component);
+  }
+
+  /**
    * @method _onRendered
    * @description Called when api-demo has rendered the demo element. Fills the attribute knobs from the element's attributes,
    * which api-demo only does for property knobs, and watches the element's attributes to keep the knobs in sync.
@@ -297,6 +312,7 @@ export default class CorkThemeElementDemo extends ApiDemoBase {
   async _onRendered(e) {
     const layout = this.getLayout();
     const component = e.detail?.component;
+    this._component = component || null;
     this._attributeObserver.disconnect();
     if ( component ) this._renderFontAwesome(component);
     if ( layout && component ) {

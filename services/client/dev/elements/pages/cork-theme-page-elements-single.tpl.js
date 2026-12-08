@@ -58,7 +58,8 @@ function renderDemo(){
       background=${demo.background || ''}
       output-class=${demo.outputClass || ''}
       .backgroundMenu=${!!demo.backgroundMenu}
-      .categoryBrandMenu=${!!demo.categoryBrandMenu}>
+      .categoryBrandMenu=${!!demo.categoryBrandMenu}
+      .actions=${demo.actions || []}>
     </cork-theme-element-demo>
   `;
 }

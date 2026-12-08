@@ -19,6 +19,8 @@ const DOC_ROUTES = [
   // Extensions (see package-tools docs extensions): the generated index, guides and reference pages, and cork-theme's own notes,
   // whose readme.md is shown on the index
   [/^\/reference\/extensions\/([^/]+)\/readme\.md$/, '/extensions/$1'],
+  // an extension's element is shown with cork-theme's, at /elements/<tag>
+  [/^\/reference\/extensions\/[^/]+\/elements\/([^/]+)\.md$/, '/elements/$1'],
   [/^\/reference\/extensions\/([^/]+)\/(.+)\.md$/, '/extensions/$1/$2'],
   [/^\/extensions\/([^/]+)\/readme\.md$/, '/extensions/$1'],
   [/^\/extensions\/([^/]+)\/(.+)\.md$/, '/extensions/$1/notes/$2']

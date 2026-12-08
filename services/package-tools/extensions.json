@@ -5,8 +5,23 @@
     "repo": "cork-app-utils",
     "fallback": {
       "title": "Cork App Utils",
-      "docs": ["index.js", "lib/*.js", "!lib/globals.js", "!lib/BaseMixin.js"],
-      "guides": ["README.md"]
+      "docs": [
+        "index.js",
+        "lib/*.js",
+        "!lib/globals.js",
+        "!lib/BaseMixin.js"
+      ],
+      "guides": [
+        "README.md"
+      ],
+      "elements": [
+        "elements/*/*.js",
+        "!**/*.tpl.js",
+        "!**/index.js"
+      ],
+      "demos": [
+        "demos/*.js"
+      ]
     }
   }
 ]

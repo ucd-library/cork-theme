@@ -118,6 +118,12 @@ export function styles() {
       display: flex;
       gap: .5rem;
     }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: .5rem;
+    }
     .demo-menus {
       display: flex;
       flex-wrap: wrap;
@@ -173,6 +179,13 @@ export function styles() {
 
 export function render() {
   return html`
+    ${this.actions?.length ? html`
+      <div class="demo-actions">
+        ${this.actions.map(action => html`
+          <button type="button" class="btn btn--primary btn--sm" @click=${() => this._onActionClick(action)}>${action.label}</button>
+        `)}
+      </div>
+    ` : ''}
     ${this.backgroundMenu || this.categoryBrandMenu ? renderDemoMenus.call(this) : ''}
     <div class="demo-frame">
       ${ApiDemoBase.prototype.render.call(this)}

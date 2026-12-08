@@ -6,12 +6,7 @@
 import { PayloadUtils } from '@ucd-lib/cork-app-utils';
 ```
 
-Makes store ids and entries for requests identified by several parameters, e.g. a search's query and page.
-
-getKey() turns an id object into a string id, from the parts listed in idParts, in that order: { q: 'cats', page: 2 }
-becomes 'q:cats/page:2'. generate() makes a store entry with that id, for BaseStore.set().
-
-Make one per kind of request, usually in its own module, and use it in the service.
+Makes store ids and entries for BaseService requests identified by several parameters, e.g. a search's query and page.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -43,7 +38,9 @@ Make one per kind of request, usually in its own module, and use it in the servi
 ### getKey(ido)
 
 Makes a string id from an id object, from the idParts in order, as part:value joined by the separator.
-With asJson, it's a JSON object of the parts instead. Parts the object doesn't have are left out.
+With asJson, it's a JSON object of the parts instead. Parts the object doesn't have, or that are undefined, are left out.
+
+If none of the parts are set, the id is '', which BaseStore.set() won't take. (With asJson, it's '{}', which works.)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -57,6 +54,7 @@ With asJson, it's a JSON object of the parts instead. Parts the object doesn't h
 const payload = new PayloadUtils({ idParts: ['q', 'page'] });
 payload.getKey({ q: 'cats', page: 2 }); // 'q:cats/page:2'
 payload.getKey({ q: 'cats' });          // 'q:cats'
+payload.getKey({ q: undefined });       // '': BaseStore.set() throws an error for an entry with this id
 
 const jsonPayload = new PayloadUtils({ idParts: ['q', 'page'], asJson: true });
 jsonPayload.getKey({ q: 'cats', page: 2 }); // '{"q":"cats","page":2}'
@@ -67,6 +65,8 @@ jsonPayload.getKey({ q: 'cats', page: 2 }); // '{"q":"cats","page":2}'
 Makes a store entry: { id, state, request, payload, error }, with the id from getKey(). The id object's
 other properties are copied on too, unless the entry already has them, so an element can tell which request an entry
 is for. Throws an error if there's no state and args has none of request, payload or error.
+
+The id object must have at least one of the idParts set, or the entry's id is '', and BaseStore.set() throws an error.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -93,14 +93,15 @@ payload.generate({ q: 'cats', page: 2 }, { payload: results });
 
 ## Examples
 
-**A payload module**
+**A payload application module**
 
 ```js
 // payload.js
+// import this module to each service that needs it.
 import { PayloadUtils } from '@ucd-lib/cork-app-utils';
 
 const payload = new PayloadUtils({
-  idParts: ['q', 'page', 'tags'],
+  idParts: ['action', 'q', 'page', 'tags'],
   customKeyFormat: {
     // the same tags in any order give the same id
     tags: tags => [...tags].sort().join(',')
@@ -125,6 +126,36 @@ async search(q, page=1, tags=[]) {
     () => this.request({
       url: '/api/search',
       qs: { q, page, tags: tags.join(',') },
+      checkCached: () => store.get(id),
+      onUpdate: resp => this.store.set(payload.generate(ido, resp), store)
+    })
+  );
+
+  return store.get(id);
+}
+```
+
+**The id object can't be empty**
+
+```js
+// with none of the idParts set, the id is '', and BaseStore.set() throws 'Cannot set data without an id'.
+// Here, opts can be empty, so action is always set
+import { PayloadUtils } from '@ucd-lib/cork-app-utils';
+
+const payload = new PayloadUtils({ idParts: ['action', 'sort', 'minCount'] });
+
+async getAllBookTags(opts={}) {
+  const ido = { action: 'getAllBookTags', ...opts };
+  // getAllBookTags() gives 'action:getAllBookTags'. Without action, it would be ''
+  // getAllBookTags({ sort: 'count' }) gives 'action:getAllBookTags/sort:count'
+  const id = payload.getKey(ido);
+  const store = this.store.data.tags;
+
+  await this.checkRequesting(
+    id, store,
+    () => this.request({
+      url: '/api/book/tags',
+      qs: opts,
       checkCached: () => store.get(id),
       onUpdate: resp => this.store.set(payload.generate(ido, resp), store)
     })

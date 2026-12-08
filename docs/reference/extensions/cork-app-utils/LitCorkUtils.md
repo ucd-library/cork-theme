@@ -6,16 +6,10 @@
 import { LitCorkUtils } from '@ucd-lib/cork-app-utils';
 ```
 
-A Lit element mixin that connects an element to cork-app-utils models. _injectModel('BookModel') sets
-this.BookModel, and calls the element's handler methods when the model's or its store's events are emitted on the
-EventBus.
+A Lit element class mixin that connects an element to the cork-app-utils global data flow and notification system.
 
-A handler is named after the event: 'book-get-update' calls _onBookGetUpdate(e), with the event's payload, usually a
-store entry: { id, state, payload, error }. Events without a handler are ignored. this.bind can map other events to
-methods. Handlers are attached when the element connects, removed when it disconnects, and skipped while the listening
-property is false.
-
-The element also gets this.logger (see getLogger), named after the element, and emit() and fire() for events.
+Extend this class and call _injectModel() in the constructor to add a model and its callbacks to the element.
+The callbacks are named after the store's events, e.g. 'book-get-update' calls _onBookGetUpdate(e). Handlers are attached when the element connects, and removed when it disconnects.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -222,6 +216,7 @@ customElements.define('book-detail', BookDetail);
 **Using the result instead of an event**
 
 ```js
+// Since a cached event doesn't fire, it is sometimes necessary to use the result of a model call instead of an event.
 async _load() {
   const res = await this.BookModel.get(this.bookId);
   if ( res.state === 'loaded' ) this.book = res.payload;
@@ -239,19 +234,6 @@ constructor() {
 // cork-app-state's AppStateModel emits 'app-state-update'
 _onAppStateUpdate(e) {
   this.bookId = e.location.path[1];
-}
-```
-
-**Other events**
-
-```js
-constructor() {
-  super();
-  this.bind = { 'user-signed-out': '_onSignOut' };
-}
-
-_onSignOut(e) {
-  this.book = null;
 }
 ```
 
