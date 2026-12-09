@@ -1,14 +1,11 @@
 import {AppStateModel} from '@ucd-lib/cork-app-state';
 import AppStateStore from '../stores/AppStateStore.js';
-import config from '../../app-config.js';
 
 class AppStateModelImpl extends AppStateModel {
 
   constructor() {
     super();
     this.store = AppStateStore;
-
-    this.init(config.routes);
 
     this.loaderDelayTime = 750;
     this.loadingRequests = [];

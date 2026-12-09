@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { Lexer } from 'marked';
 import { Registry } from '@ucd-lib/cork-app-utils';
-import AppComponentController from './AppComponentController.js';
+import { AppComponentController } from '@ucd-lib/cork-app-state/controllers';
 import { highlightExtension } from '../lib/prism.js';
 
 import '@ucd-lib/cork-theme/elements/cork-markdown';

@@ -300,9 +300,9 @@ class Docs {
     }
     pages = pages.filter(page => page.symbols.length);
 
-    // Symbols take the names the package's main entry exports them as, e.g. lib/Registry.js's default export, registery, is Registry.
+    // Symbols take the names the package's entries export them as, e.g. lib/Registry.js's default export, registery, is Registry.
     // A page with a default export is named after it, e.g. lib/lru-store.js is LruStore
-    const mainExports = await this._mainExports(info);
+    const mainExports = await this._packageExports(info);
     for ( const page of pages ) {
       for ( const symbol of page.symbols ) {
         const exported = mainExports.find(e => e.file === page.rel && (symbol.isDefault ? e.imported === 'default' : e.imported === symbol.name));
@@ -531,22 +531,22 @@ class Docs {
   }
 
   /**
-   * @description The import statements for an extension page's symbols. A symbol the package's main entry exports is imported by name
-   * from the package. Any other symbol is imported from its own file, e.g. '@ucd-lib/cork-app-utils/lib/Mixin.js'.
+   * @description The import statements for an extension page's symbols. A symbol one of the package's entries exports is imported by
+   * name from that entry: the package itself, or a subpath such as '@ucd-lib/cork-app-state/controllers'. Any other symbol is
+   * imported from its own file, e.g. '@ucd-lib/cork-app-utils/lib/Mixin.js'.
    * @param {Object} page - An extension page, with its symbols and rel (the file's path in the package).
    * @param {Object} ext - Its entry from extensions.json.
-   * @param {Object} info - From _extensionInfo, plus mainExports (from _mainExports).
+   * @param {Object} info - From _extensionInfo, plus mainExports (from _packageExports).
    * @returns {Promise<String[]>} Import statements, one per import path.
    */
   async _extensionImportLines(page, ext, info) {
-    const exportedNames = info.mainExports.map(e => e.name);
-
     const byPath = new Map();
     for ( const symbol of page.symbols.filter(symbol => symbol.file && symbol.kind !== 'typedef') ) {
-      const fromMain = exportedNames.includes(symbol.name);
-      const importPath = fromMain ? ext.name : `${ext.name}/${page.rel}`;
+      // the main entry's exports come first, so it wins over a subpath that exports the same name
+      const exported = info.mainExports.find(e => e.name === symbol.name);
+      const importPath = exported ? exported.importPath : `${ext.name}/${page.rel}`;
       const names = byPath.get(importPath) || { named: [], default: null };
-      if ( !fromMain && symbol.isDefault ) names.default = symbol.name;
+      if ( !exported && symbol.isDefault ) names.default = symbol.name;
       else names.named.push(symbol.name);
       byPath.set(importPath, names);
     }
@@ -557,15 +557,39 @@ class Docs {
   }
 
   /**
+   * @description Lists what an extension exports by name from its main entry and from each named subpath in its package.json exports,
+   * e.g. "./controllers": "./controllers/index.js". Wildcard subpaths, e.g. "./*", are left out. Each export has the import path
+   * to use: the package name, or the package name and subpath, e.g. '@ucd-lib/cork-app-state/controllers'. The main entry's come first.
+   * @param {Object} info - From _extensionInfo.
+   * @returns {Promise<Object[]>} Exports, as from _mainExports, each with importPath.
+   */
+  async _packageExports(info) {
+    const out = (await this._mainExports(info)).map(e => ({ ...e, importPath: info.pkg.name }));
+    const exportsField = info.pkg.exports;
+    if ( !exportsField || typeof exportsField !== 'object' ) return out;
+    for ( const [subpath, target] of Object.entries(exportsField) ) {
+      if ( subpath === '.' || !subpath.startsWith('./') || subpath.includes('*') ) continue;
+      // a plain path, or conditions such as { import, default }
+      const file = typeof target === 'string' ? target : (target?.import || target?.default);
+      if ( typeof file !== 'string' || !file.endsWith('.js') ) continue;
+      const entryExports = await this._mainExports(info, { file });
+      out.push(...entryExports.map(e => ({ ...e, importPath: `${info.pkg.name}/${subpath.slice(2)}` })));
+    }
+    return out;
+  }
+
+  /**
    * @description Lists what an extension's main entry exports by name, and where each comes from, by following its imports:
    * e.g. import Registry from './lib/Registry.js' with export { Registry } is { name: 'Registry', imported: 'default', file: 'lib/Registry.js' }.
    * Handles default and named imports, export { ... } lists (with as), and export { ... } from.
    * @param {Object} info - From _extensionInfo.
+   * @param {Object} opts - Options.
+   * @param {String} opts.file - Another entry file to read instead, e.g. './controllers/index.js' (see _packageExports).
    * @returns {Promise<Object[]>} Exports, each with name (as exported), imported (the name in its source file, or 'default'),
    * and file (the source file's path in the package, or null if it's declared in the main entry).
    */
-  async _mainExports(info) {
-    const mainFile = typeof info.pkg.exports === 'string' ? info.pkg.exports : (info.pkg.exports?.['.'] || info.pkg.main || 'index.js');
+  async _mainExports(info, opts={}) {
+    const mainFile = opts.file || (typeof info.pkg.exports === 'string' ? info.pkg.exports : (info.pkg.exports?.['.'] || info.pkg.main || 'index.js'));
     const mainPath = path.join(info.dir, typeof mainFile === 'string' ? mainFile : 'index.js');
     let main = '';
     try {
@@ -1359,7 +1383,7 @@ class Docs {
    */
   _toc(lines, opts={}) {
     const [top, nested] = opts.levels || [2, 4];
-    const seen = {};
+    const seen = Object.create(null); // no prototype, so a heading such as constructor() isn't mistaken for a seen one
     const out = [];
     let inFence = false;
 

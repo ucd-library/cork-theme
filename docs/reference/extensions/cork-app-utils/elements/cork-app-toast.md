@@ -13,7 +13,6 @@ as basic, each with a console warning.
 
 For examples of showing toasts, types and clearing them, see [`CorkToastModel`](../../../extensions/cork-app-utils/CorkToastModel.md).
 
-It renders into the page, not a shadow root, so a toast's link gets the page's styles.
 Needs lit and @ucd-lib/cork-theme, which are optional peer dependencies of cork-app-utils.
 
 ## Properties

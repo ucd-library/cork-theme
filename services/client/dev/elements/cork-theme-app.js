@@ -1,6 +1,8 @@
 import { LitElement } from 'lit';
 import { render, styles } from "./cork-theme-app.tpl.js";
 
+import config from '../lib/app-config.js';
+
 // global css
 import '../css/index.js';
 
@@ -46,8 +48,7 @@ export default class CorkThemeApp extends Mixin(LitElement)
 
   static get properties() {
     return {
-      page: {type: String},
-      _firstAppStateUpdate : { state: true },
+      page: {type: String}
     }
   }
 
@@ -66,11 +67,12 @@ export default class CorkThemeApp extends Mixin(LitElement)
   }
 
   /**
-   * @description Called after the element's first render. Triggers an AppStateModel refresh
+   * @description Called after the element's first render. Initializes AppStateModel
    * to load the initial page state.
    */
   firstUpdated(){
-    this.AppStateModel.refresh();
+    this.AppStateModel.init(config.routes);
+    this.hideFullSiteLoader();
   }
 
   /**
@@ -81,10 +83,6 @@ export default class CorkThemeApp extends Mixin(LitElement)
    */
   async _onAppStateUpdate(e) {
     this.logger.info('appStateUpdate', e);
-    if ( !this._firstAppStateUpdate ) {
-      this._firstAppStateUpdate = true;
-      this.hideFullSiteLoader();
-    }
     const { page, location } = e;
 
     // const bundleLoadedForFirstTime = await bundleLoader.loadForPage(page);

@@ -167,14 +167,15 @@ Their docs are part of the docs site, under the Extensions menu, generated from 
 #### Adding an extension
 
 1. Install it as a dev dependency: `./devops/cmds/run-npm.sh install --save-dev @ucd-lib/cork-app-utils`
-2. List it in `services/package-tools/extensions.json`:
+2. Clone a working copy to the parent directory of this repo, so they are siblings. (see Developing an extension locally)
+3. List it in `services/package-tools/extensions.json`:
 
    ```json
    { "name": "@ucd-lib/cork-app-utils", "slug": "cork-app-utils", "repo": "cork-app-utils" }
    ```
 
    `slug` is its folder in the docs (`docs/reference/extensions/<slug>/`) and its URL (`/extensions/<slug>`). `repo` is the folder name of its local checkout, for `link-extension.sh`.
-3. In the extension, say what to document, with a `corkTheme` field in its `package.json`:
+4. In the extension, say what to document, with a `corkTheme` field in its `package.json`:
 
    ```json
    "corkTheme": {
@@ -198,8 +199,8 @@ Their docs are part of the docs site, under the Extensions menu, generated from 
    `docs extensions` also writes `services/client/dev/extensions.generated.js`, which gives the docs site the extensions' manifests, element pages and demos. Commit it with the docs.
 
    Until a release of the extension has the field, `extensions.json` can hold a `fallback` with the same keys.
-4. Add it to the Extensions menu (the `cork-quick-links` in `services/client/dev/elements/cork-theme-app.tpl.js`), linking to `/extensions/<slug>`.
-5. Generate the docs: `./devops/cmds/run-package-tool.sh docs run-all` (or `docs extensions <slug>` for just its pages).
+5. Add it to the Extensions menu (the `cork-quick-links` in `services/client/dev/elements/cork-theme-app.tpl.js`), linking to `/extensions/<slug>`.
+6. Generate the docs: `./devops/cmds/run-package-tool.sh docs run-all` (or `docs extensions <slug>` for just its pages).
 
 #### cork-theme's own notes about an extension
 

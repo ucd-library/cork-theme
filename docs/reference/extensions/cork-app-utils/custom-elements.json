@@ -125,7 +125,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The app's toasts: short messages at the bottom of the window, shown one after another from anywhere in the app\nwith {@link CorkToastModelshow |CorkToastModel.show()}, and built on cork-theme's {@link cork-toast }. Put one on the page, e.g. in\nthe app's main element.\n\nToasts are queued: each one shows once the one before has hidden. A toast without text is ignored, and an unknown type is shown\nas basic, each with a console warning.\n\nFor examples of showing toasts, types and clearing them, see {@link CorkToastModel }.\n\nIt renders into the page, not a shadow root, so a toast's link gets the page's styles.\nNeeds lit and",
+          "description": "The app's toasts: short messages at the bottom of the window, shown one after another from anywhere in the app\nwith {@link CorkToastModelshow |CorkToastModel.show()}, and built on cork-theme's {@link cork-toast }. Put one on the page, e.g. in\nthe app's main element.\n\nToasts are queued: each one shows once the one before has hidden. A toast without text is ignored, and an unknown type is shown\nas basic, each with a console warning.\n\nFor examples of showing toasts, types and clearing them, see {@link CorkToastModel }.\n\nNeeds lit and",
           "name": "CorkAppToast",
           "members": [
             {

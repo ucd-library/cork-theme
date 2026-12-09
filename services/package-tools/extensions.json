@@ -23,5 +23,20 @@
         "demos/*.js"
       ]
     }
+  },
+  {
+    "name": "@ucd-lib/cork-app-state",
+    "slug": "cork-app-state",
+    "repo": "cork-app-state",
+    "fallback": {
+      "title": "Cork App State",
+      "docs": [
+        "index.js",
+        "lib/*.js"
+      ],
+      "guides": [
+        "README.md"
+      ]
+    }
   }
 ]
