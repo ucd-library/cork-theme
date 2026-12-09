@@ -2,6 +2,7 @@ import { LitElement } from 'lit';
 import { render, styles } from "./cork-modal.tpl.js";
 
 import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controllers';
+import { assignSlot } from '@ucd-lib/cork-theme/utils/slots';
 
 // How many modals are open, so the page's scrolling is restored only when the last one closes
 let openCount = 0;
@@ -203,14 +204,9 @@ export default class CorkModal extends LitElement {
    * Only adds slot attributes, so the mutations it causes don't loop.
    */
   _assignSlots(){
-    const hasHeading = this.heading || this.querySelector(':scope > [slot="heading"]');
-    if ( !hasHeading ) {
-      const heading = [...this.querySelectorAll(':scope > :is(h1, h2, h3, h4, h5, h6)')].find(el => !el.hasAttribute('slot'));
-      if ( heading ) heading.setAttribute('slot', 'heading');
-    }
-    for ( const button of this.querySelectorAll(':scope > button:not([slot])') ) {
-      button.setAttribute('slot', 'actions');
-    }
+    // the heading attribute is the title, so headings then stay in the content
+    if ( !this.heading ) assignSlot(this, 'h1, h2, h3, h4, h5, h6', 'heading');
+    assignSlot(this, 'button', 'actions', { all: true });
   }
 
   /**

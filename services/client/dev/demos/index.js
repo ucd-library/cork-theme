@@ -36,6 +36,7 @@ import * as corkSearchForm from './cork-search-form.js';
 import * as corkSearchTray from './cork-search-tray.js';
 import * as corkSelect from './cork-select.js';
 import * as corkSlideshow from './cork-slideshow.js';
+import * as corkToast from './cork-toast.js';
 
 // extensions' demos (see package-tools docs extensions), then cork-theme's own, which win for the same tag
 export default {
@@ -67,5 +68,6 @@ export default {
   'cork-search-form': corkSearchForm,
   'cork-search-tray': corkSearchTray,
   'cork-select': corkSelect,
-  'cork-slideshow': corkSlideshow
+  'cork-slideshow': corkSlideshow,
+  'cork-toast': corkToast
 };

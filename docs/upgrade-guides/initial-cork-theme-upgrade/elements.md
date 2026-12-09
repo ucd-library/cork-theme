@@ -1001,3 +1001,47 @@ Replaces the `cork-app-dialog-modal` element that apps copied from one another, 
 - No JavaScript sizes the content: the dialog is at most the window's height, and only the content scrolls.
 
 See the [reference](../../reference/extensions/cork-app-utils/elements/cork-app-modal.md) for every option, and [CorkModalModel](../../reference/extensions/cork-app-utils/CorkModalModel.md).
+
+## cork-toast
+
+New, with no old equivalent. A toast: a short message at the bottom of the window, which hides itself after a few seconds. It's at the bottom left by default, and `position` puts it at the bottom center or right. It's a popover in the browser's top layer, so it shows above everything, with no z-index needed.
+
+```html
+<cork-toast type="success">
+  Right Ho, Jeeves was added to your list.
+  <a href="/lists">See your list</a>
+</cork-toast>
+```
+
+- Show it with `show()`, which resolves when it hides, or the `open` attribute. `duration` sets how long it shows (5000ms by default, 0 to keep it until closed).
+- `type` is `basic`, `success` or `error`, each with its own icon and color. `color` (a brand color name), `alert` and the `icon` slot make other kinds.
+- Screen readers announce it when it shows: errors straight away, others politely. Its timer pauses while the pointer is over it or focus is in it, and it has a close button, unless `no-close-button` is set.
+- While a modal dialog is open, the browser makes the toast inert: it shows, but can't be used, and isn't announced. Show it after the modal closes.
+
+See the [reference](../../reference/elements/cork-toast.md) for every property, slot and event.
+
+## cork-app-toast
+
+Replaces the `cork-app-toast` element that apps copied from one another, and the `showToast()` method they added to their `AppStateModel`. It's in cork-app-utils, not cork-theme, since it's driven by a cork-app-utils model, `CorkToastModel`, and it's built on `cork-toast`.
+
+### Steps
+
+1. Update `@ucd-lib/cork-app-utils`, which has the element, and install `lit` and `@ucd-lib/cork-theme` if the app doesn't have them already.
+2. Replace the app's own `<cork-app-toast>` element with the one from cork-app-utils. The tag name is the same, so only the import changes:
+
+   ```js
+   import '@ucd-lib/cork-app-utils/elements/cork-app-toast';
+   ```
+
+3. Replace `this.AppStateModel.showToast(text, opts)` with `this.CorkToastModel.show(text, opts)`. The options keep their names (`type`, `link`, `displayTime`, `animationTime` and `showOnPageLoad`). Elements inject the model with `this._injectModel('CorkToastModel')`, or import it: `import { CorkToastModel } from '@ucd-lib/cork-app-utils'`.
+4. Delete the old element, `showToast()` and `toastOnPageLoad` from the app's `AppStateModel`, and the `APP_TOAST_SHOW` event from its `AppStateStore`.
+
+### Changes
+
+- `showOnPageLoad` is handled by the model: the toast shows once cork-app-state's location changes. The app no longer needs to show `toastOnPageLoad` itself.
+- An unknown `type` shows as `basic`, with a console warning. Before, the toast was dropped.
+- Types can be added, or the built-in ones replaced, with `CorkToastModel.registerType()`.
+- `CorkToastModel.clear()` hides the toast showing now, and drops the rest.
+- The error icon is an exclamation, not an X, since the toast now has an X close button.
+
+See the [reference](../../reference/extensions/cork-app-utils/elements/cork-app-toast.md), and [CorkToastModel](../../reference/extensions/cork-app-utils/CorkToastModel.md) for examples.

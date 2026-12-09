@@ -91,6 +91,8 @@ function renderHeader(){
                 <li><a href='/elements/cork-percentage-counter'>Percentage Counter</a></li>
                 <li><a href='/elements/cork-range-slider'>Range Slider</a></li>
                 <li><a href='/elements/cork-select'>Select</a></li>
+                <li><a href='/elements/cork-toast'>Toast</a></li>
+                <li><a href='/elements/cork-app-toast'>App Toast</a></li>
               </ul>
             </li>
           </ul>
@@ -105,6 +107,7 @@ function renderHeader(){
             <li><a href="/utils/assets">Assets</a></li>
             <li><a href="/utils/layout">Layout</a></li>
             <li><a href="/utils/registry">Registry</a></li>
+            <li><a href="/utils/slots">Slots</a></li>
           </ul>
         </li>
       </ul>

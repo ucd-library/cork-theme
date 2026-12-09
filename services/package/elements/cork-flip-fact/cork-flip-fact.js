@@ -1,6 +1,7 @@
 import { LitElement } from 'lit';
 import { render, styles } from "./cork-flip-fact.tpl.js";
 import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controllers';
+import { ICON_SELECTOR, assignSlot } from '@ucd-lib/cork-theme/utils/slots';
 
 // Slots whose text content sets a property. Key is the slot name, value is the property.
 const TEXT_SLOTS = {
@@ -8,14 +9,6 @@ const TEXT_SLOTS = {
   'label': 'label',
   'back-label': 'backLabel'
 };
-
-// Direct children that are put in the icon slot automatically: cork-icon, ucdlib-icon and Font Awesome.
-// svg.svg-inline--fa is what Font Awesome's SVG+JS mode replaces an <i class="fa-solid ..."> with.
-const ICON_SELECTOR = [
-  'cork-icon', 'ucdlib-icon', 'svg.svg-inline--fa',
-  '.fa-solid', '.fa-regular', '.fa-brands', '.fa-light', '.fa-thin', '.fa-duotone', '.fa-sharp',
-  '.fa', '.fas', '.far', '.fab'
-].join(', ');
 
 // Marks the copy of the icon the element puts in the back-icon slot.
 const CLONE_ATTRIBUTE = 'data-cork-flip-fact-clone';
@@ -181,9 +174,7 @@ export default class CorkFlipFact extends LitElement {
    * @description Puts the first direct child icon with no slot attribute in the icon slot, if the slot is empty.
    */
   _slotIcon(){
-    if ( this.querySelector(':scope > [slot="icon"]') ) return;
-    const icon = [...this.querySelectorAll(`:scope > :is(${ICON_SELECTOR})`)].find(el => !el.hasAttribute('slot'));
-    if ( icon ) icon.setAttribute('slot', 'icon');
+    assignSlot(this, ICON_SELECTOR, 'icon');
   }
 
   /**

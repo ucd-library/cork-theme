@@ -18,6 +18,7 @@
     "./utils/assets": "./package/utils/assets/index.js",
     "./utils/layout": "./package/utils/layout/index.js",
     "./utils/registry": "./package/utils/registry/index.js",
+    "./utils/slots": "./package/utils/slots/index.js",
     "./elements/*.js": "./package/elements/*.js",
     "./elements/*": "./package/elements/*/index.js",
     "./*": "./package/*"

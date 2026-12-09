@@ -118,6 +118,150 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-app-toast/cork-app-toast.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The app's toasts: short messages at the bottom of the window, shown one after another from anywhere in the app\nwith {@link CorkToastModelshow |CorkToastModel.show()}, and built on cork-theme's {@link cork-toast }. Put one on the page, e.g. in\nthe app's main element.\n\nToasts are queued: each one shows once the one before has hidden. A toast without text is ignored, and an unknown type is shown\nas basic, each with a console warning.\n\nFor examples of showing toasts, types and clearing them, see {@link CorkToastModel }.\n\nIt renders into the page, not a shadow root, so a toast's link gets the page's styles.\nNeeds lit and",
+          "name": "CorkAppToast",
+          "members": [
+            {
+              "kind": "field",
+              "name": "toastEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The cork-toast the element renders."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-app-toast'",
+                  "description": "Tag name to register. Default: 'cork-app-toast'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "defaultDisplayTime",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds a toast shows for, unless its options or type say otherwise. Default: 5000. Attribute: default-display-time.",
+              "attribute": "default-display-time"
+            },
+            {
+              "kind": "field",
+              "name": "defaultAnimationTime",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "300",
+              "description": "Milliseconds a toast takes to slide in and out, unless its options say otherwise. Default: 300. Attribute: default-animation-time.",
+              "attribute": "default-animation-time"
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'bottom-left'",
+              "description": "Where the toasts appear: 'bottom-left' (the default), 'bottom-center' or 'bottom-right'. Attribute: position.",
+              "attribute": "position"
+            },
+            {
+              "kind": "field",
+              "name": "queue",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "default-display-time",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds a toast shows for, unless its options or type say otherwise. Default: 5000. Attribute: default-display-time.",
+              "fieldName": "defaultDisplayTime"
+            },
+            {
+              "name": "default-animation-time",
+              "type": {
+                "text": "number"
+              },
+              "default": "300",
+              "description": "Milliseconds a toast takes to slide in and out, unless its options say otherwise. Default: 300. Attribute: default-animation-time.",
+              "fieldName": "defaultAnimationTime"
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "string"
+              },
+              "default": "'bottom-left'",
+              "description": "Where the toasts appear: 'bottom-left' (the default), 'bottom-center' or 'bottom-right'. Attribute: position.",
+              "fieldName": "position"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "LitCorkUtils",
+              "module": "../../lib/LitCorkUtils.js"
+            },
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-app-toast"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkAppToast",
+            "module": "elements/cork-app-toast/cork-app-toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-app-toast",
+          "declaration": {
+            "name": "CorkAppToast",
+            "module": "elements/cork-app-toast/cork-app-toast.js"
+          }
+        }
+      ]
     }
   ]
 }

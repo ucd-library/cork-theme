@@ -38,11 +38,14 @@
 - [cork-search-tray](/docs/reference/elements/cork-search-tray.md)
 - [cork-select](/docs/reference/elements/cork-select.md)
 - [cork-slideshow](/docs/reference/elements/cork-slideshow.md)
+- [cork-toast](/docs/reference/elements/cork-toast.md)
 - [BaseModel](/docs/reference/extensions/cork-app-utils/BaseModel.md)
 - [BaseService](/docs/reference/extensions/cork-app-utils/BaseService.md)
 - [BaseStore](/docs/reference/extensions/cork-app-utils/BaseStore.md)
 - [CorkModalModel](/docs/reference/extensions/cork-app-utils/CorkModalModel.md)
+- [CorkToastModel](/docs/reference/extensions/cork-app-utils/CorkToastModel.md)
 - [EventBus](/docs/reference/extensions/cork-app-utils/EventBus.md)
+- [IdGenerator](/docs/reference/extensions/cork-app-utils/IdGenerator.md)
 - [LitCorkUtils](/docs/reference/extensions/cork-app-utils/LitCorkUtils.md)
 - [LruStore](/docs/reference/extensions/cork-app-utils/LruStore.md)
 - [Mixin](/docs/reference/extensions/cork-app-utils/Mixin.md)
@@ -52,6 +55,7 @@
 - [clearCache](/docs/reference/extensions/cork-app-utils/clearCache.md)
 - [digest](/docs/reference/extensions/cork-app-utils/digest.md)
 - [cork-app-modal](/docs/reference/extensions/cork-app-utils/elements/cork-app-modal.md)
+- [cork-app-toast](/docs/reference/extensions/cork-app-utils/elements/cork-app-toast.md)
 - [Cork App Utils](/docs/reference/extensions/cork-app-utils/guides/readme.md)
 - [logger](/docs/reference/extensions/cork-app-utils/logger.md)
 - [Cork App Utils](/docs/reference/extensions/cork-app-utils/readme.md)
@@ -71,6 +75,7 @@
 - [Layout](/docs/reference/utils/layout.md)
 - [Mixins](/docs/reference/utils/mixins.md)
 - [Registry](/docs/reference/utils/registry.md)
+- [Slots](/docs/reference/utils/slots.md)
 
 ## Upgrade guides
 

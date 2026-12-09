@@ -35,6 +35,7 @@ or `docs jsdoc <name>` for one page.
 - [cork-search-tray](elements/cork-search-tray.md): Lays out the cork-header's search tray when it has more than just a search form.
 - [cork-select](elements/cork-select.md): A select menu with campus's styles, built on Web Awesome's select (wa-select), from a native select element.
 - [cork-slideshow](elements/cork-slideshow.md): A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.
+- [cork-toast](elements/cork-toast.md): A toast: a short message that appears at the bottom of the window (left, center or right), and hides itself after a few seconds.
 
 ## Utils
 
@@ -53,6 +54,7 @@ or `docs jsdoc <name>` for one page.
 - [layout](utils/layout.md): `toGridRows`
 - [mixins](utils/mixins.md): `MainDomElementMixin`
 - [registry](utils/registry.md): `getRegistry`, `getModel`
+- [slots](utils/slots.md): `ICON_SELECTOR`, `assignSlot`
 
 ## Extensions
 

@@ -65,6 +65,8 @@ Start a new kind of data with the [CLI](#cli), then see the reference for [BaseM
 - **[clearCache](../clearCache.md):** empties cached data across models, e.g. after a save.
 - **[digest](../digest.md)** and **[PayloadUtils](../PayloadUtils.md):** make store ids for requests.
 - **[Modal](../elements/cork-app-modal.md):** `cork-app-modal`, an app-wide modal dialog opened with `CorkModalModel.show()` from anywhere in the app. Import it from `@ucd-lib/cork-app-utils/elements/cork-app-modal`. It needs `lit` and `@ucd-lib/cork-theme`.
+- **[Toast](../elements/cork-app-toast.md):** `cork-app-toast`, the app's toast messages, queued and shown one after another with `CorkToastModel.show()` from anywhere in the app. Import it from `@ucd-lib/cork-app-utils/elements/cork-app-toast`. It needs `lit` and `@ucd-lib/cork-theme`.
+- **[IdGenerator](../IdGenerator.md):** makes element ids that won't collide with other pages' in an SPA, e.g. to link a label to its input.
 - **[Mixin](../Mixin.md):** applies mixins to a class, as in `Mixin(LitElement).with(LitCorkUtils)`.
 
 ## CLI

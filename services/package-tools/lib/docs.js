@@ -328,8 +328,7 @@ class Docs {
       elementPages.push({ name: tag, kind: 'element', files: [file], dest: `${destDir}/elements/${tag}.md`, rel, symbols });
     }
 
-    // Clear the old pages, but keep custom-elements.json until it's replaced: the docs site's bundle imports it, and a watch build
-    // that runs while it's missing fails (see _extensionManifest)
+    // Clear the old pages, but keep custom-elements.json until it's replaced, so it's only rewritten when it changes (see _extensionManifest)
     await this._clearDir(outDir, { keep: ['custom-elements.json'] });
     if ( !elementPages.length ) await fs.rm(path.join(outDir, 'custom-elements.json'), { force: true });
 
@@ -430,11 +429,16 @@ class Docs {
         child.on('error', reject);
         child.on('close', code => code === 0 ? resolve() : reject(new Error(`cem analyze exited with code ${code}`)));
       });
-      // renamed into place, so it's never missing or half written while a watch build reads it
+      // Only written when it changes. The docs site gets it through extensions.generated.js (see _writeClientExtensions)
       await fs.mkdir(outDir, { recursive: true });
-      const staged = path.join(outDir, '.custom-elements.json.tmp');
-      await fs.copyFile(path.join(tmp, 'custom-elements.json'), staged);
-      await fs.rename(staged, path.join(outDir, 'custom-elements.json'));
+      const dest = path.join(outDir, 'custom-elements.json');
+      const content = await fs.readFile(path.join(tmp, 'custom-elements.json'), 'utf8');
+      let current = '';
+      try {
+        current = await fs.readFile(dest, 'utf8');
+      } catch (e) {}
+      if ( current === content ) return;
+      await fs.writeFile(dest, content);
       console.log(`Wrote ${path.relative(DOCS_DIR, path.join(outDir, 'custom-elements.json'))}`);
     } finally {
       await fs.rm(tmp, { recursive: true, force: true });
@@ -443,7 +447,7 @@ class Docs {
 
   /**
    * @description Writes services/client/dev/extensions.generated.js, which gives the docs site what it needs to show extension elements:
-   * - manifests: each extension's custom-elements.json, from its folder in docs/reference, merged with cork-theme's on element pages;
+   * - manifests: each extension's custom-elements.json, from its folder in docs/reference, copied in, and merged with cork-theme's on element pages;
    * - elements: each extension element's doc path, by tag, so /elements/<tag> loads the extension's page;
    * - demos: each extension's demo modules, by tag, imported from the installed package.
    * It's rebuilt from every listed extension, from the pages already generated, so building one extension keeps the others.
@@ -455,15 +459,14 @@ class Docs {
     const manifests = [];
     const elements = {};
     const demos = {};
-    const fromClient = file => path.relative(path.dirname(CLIENT_EXTENSIONS_MODULE), file).split(path.sep).join('/');
 
     for ( const [i, ext] of extensions.entries() ) {
       const refDir = path.join(REFERENCE_DIR, 'extensions', ext.slug);
       const manifestFile = path.join(refDir, 'custom-elements.json');
+      // inlined rather than imported from docs/, which the dev container mounts separately: the watch build doesn't see changes
+      // there, so an imported manifest would go stale
       try {
-        await fs.access(manifestFile);
-        imports.push(`import manifest${i} from '${fromClient(manifestFile)}';`);
-        manifests.push(`manifest${i}`);
+        manifests.push(JSON.stringify(JSON.parse(await fs.readFile(manifestFile, 'utf8'))));
       } catch (e) {}
 
       try {
@@ -491,7 +494,7 @@ class Docs {
       '// The extensions\' element manifests, element doc paths and demos, for the docs site. See package-tools/lib/docs.js _writeClientExtensions.',
       ...imports,
       '',
-      `export const manifests = [${manifests.join(', ')}];`,
+      `export const manifests = [${manifests.join(',\n')}];`,
       '',
       `export const elements = ${JSON.stringify(elements, null, 2)};`,
       '',

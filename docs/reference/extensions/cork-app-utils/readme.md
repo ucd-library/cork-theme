@@ -37,6 +37,10 @@ In an app that always uses cork-app-utils, its own `LitCorkUtils` mixin is the u
 
 cork-app-utils' [cork-app-modal](elements/cork-app-modal.md) is built on cork-theme's [cork-modal](../../elements/cork-modal.md). Use cork-app-modal for an app-wide modal opened through `CorkModalModel.show()`, and cork-modal directly for a modal written in a page's markup or an element's template.
 
+### The app toasts
+
+cork-app-utils' [cork-app-toast](elements/cork-app-toast.md) is built on cork-theme's [cork-toast](../../elements/cork-toast.md). Use cork-app-toast for an app-wide queue of toasts shown through `CorkToastModel.show()`, and cork-toast directly for a single toast in a page's markup or an element's template.
+
 ## Guides
 
 - [Overview](guides/readme.md)
@@ -44,6 +48,7 @@ cork-app-utils' [cork-app-modal](elements/cork-app-modal.md) is built on cork-th
 ## Elements
 
 - [cork-app-modal](elements/cork-app-modal.md): The app's modal dialog, opened from anywhere in the app with [CorkModalModel.show()](../../extensions/cork-app-utils/CorkModalModel.md#showopts), and built on cork-theme's [`cork-modal`](../../elements/cork-modal.md).
+- [cork-app-toast](elements/cork-app-toast.md): The app's toasts: short messages at the bottom of the window, shown one after another from anywhere in the app with [CorkToastModel.show()](../../extensions/cork-app-utils/CorkToastModel.md#showtext-opts), and built on cork-theme's [`cork-toast`](../../elements/cork-toast.md).
 
 ## Reference
 
@@ -52,8 +57,10 @@ cork-app-utils' [cork-app-modal](elements/cork-app-modal.md) is built on cork-th
 - [BaseStore](BaseStore.md): The base class for an app's stores.
 - [clearCache](clearCache.md): Empties the LruStore caches in registered models' stores, so an http request is made again.
 - [CorkModalModel](CorkModalModel.md): The model behind [`cork-app-modal`](../../extensions/cork-app-utils/elements/cork-app-modal.md) (@ucd-lib/cork-app-utils/elements/cork-app-modal): the app's one modal dialog, opened from anywhere in the app with show().
+- [CorkToastModel](CorkToastModel.md): The model behind [`cork-app-toast`](../../extensions/cork-app-utils/elements/cork-app-toast.md) (@ucd-lib/cork-app-utils/elements/cork-app-toast): the app's toasts, short messages at the bottom of the window, shown one after another from anywhere in the app with show().
 - [digest](digest.md): Makes a hex digest (hash) of a string or object, e.g. as a store id for a request with many parameters.
 - [EventBus](EventBus.md): The global event bus: a single EventEmitter shared by all models, stores and elements, and by every copy of cork-app-utils on the page (it's kept on window._corkAppUtils.EventBus).
+- [IdGenerator](IdGenerator.md): Makes element ids that won't collide with others on the page.
 - [LitCorkUtils](LitCorkUtils.md): A Lit element class mixin that connects an element to the cork-app-utils global data flow and notification system.
 - [logger](logger.md): Sets the config for every logger, including ones already made, and starts error reporting if it's enabled.
 - [LruStore](LruStore.md): A key/value least-recently-used (LRU) cache for use in a cork-app-utils BaseStore.

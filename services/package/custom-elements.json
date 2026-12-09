@@ -4,116 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-collapse/cork-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
-          "name": "CorkCollapse",
-          "slots": [
-            {
-              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-collapse'",
-                  "description": "Tag name to register. Default: 'cork-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-collapse-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "fieldName": "open"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-collapse",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-accordion/cork-accordion.js",
       "declarations": [
         {
@@ -261,6 +151,116 @@
           "declaration": {
             "name": "CorkAccordion",
             "module": "package/elements/cork-accordion/cork-accordion.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-collapse/cork-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
+          "name": "CorkCollapse",
+          "slots": [
+            {
+              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-collapse'",
+                  "description": "Tag name to register. Default: 'cork-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-collapse-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-collapse",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
           }
         }
       ]
@@ -875,6 +875,154 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
+          "name": "CorkFooterCollapse",
+          "slots": [
+            {
+              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-footer-collapse'",
+                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle"
+            },
+            {
+              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-footer-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-footer-collapse",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-flip-fact/cork-flip-fact.js",
       "declarations": [
         {
@@ -1114,154 +1262,6 @@
           "declaration": {
             "name": "CorkFlipFact",
             "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
-          "name": "CorkFooterCollapse",
-          "slots": [
-            {
-              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-footer-collapse'",
-                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
-            }
-          ],
-          "events": [
-            {
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle"
-            },
-            {
-              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-footer-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-footer-collapse",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
           }
         }
       ]
@@ -2127,6 +2127,137 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
+          "name": "CorkNavLite",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-lite'",
+                  "description": "Tag name to register. Default: 'cork-nav-lite'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
+            },
+            {
+              "kind": "field",
+              "name": "copyFromPrimaryNav",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "attribute": "copy-from-primary-nav"
+            },
+            {
+              "kind": "field",
+              "name": "primaryNavMaxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "attribute": "primary-nav-max-items"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "copy-from-primary-nav",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "fieldName": "copyFromPrimaryNav"
+            },
+            {
+              "name": "primary-nav-max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "fieldName": "primaryNavMaxItems"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-lite"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-lite",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-nav-footer/cork-nav-footer.js",
       "declarations": [
         {
@@ -2349,137 +2480,6 @@
           "declaration": {
             "name": "CorkNavFooter",
             "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
-          "name": "CorkNavLite",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-lite'",
-                  "description": "Tag name to register. Default: 'cork-nav-lite'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
-            },
-            {
-              "kind": "field",
-              "name": "copyFromPrimaryNav",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "attribute": "copy-from-primary-nav"
-            },
-            {
-              "kind": "field",
-              "name": "primaryNavMaxItems",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "attribute": "primary-nav-max-items"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "copy-from-primary-nav",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "fieldName": "copyFromPrimaryNav"
-            },
-            {
-              "name": "primary-nav-max-items",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "fieldName": "primaryNavMaxItems"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-lite"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-lite",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
           }
         }
       ]
@@ -3586,6 +3586,150 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-percentage-counter/cork-percentage-counter.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A percentage shown as a ring that fills to it, with a title below.\n\nThe ring and number count up from 0 when the ring is 75% in view, and from the old value to the new one when percent changes.\nUsers who prefer reduced motion, and the no-animation attribute, get the final value straight away.\nScreen readers hear the percent once, with the title, e.g. \"32% Applicants admitted\", rather than the number counting up.\n\nTo alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".",
+          "name": "CorkPercentageCounter",
+          "slots": [
+            {
+              "description": "The title, shown below the ring.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "reset",
+              "parameters": [
+                {
+                  "name": "opts",
+                  "default": "{}",
+                  "description": "Options.",
+                  "type": {
+                    "text": "@param {boolean} opts.animate - Counts up again. With false, the counter stays at 0 until the next reset(). Default: true\n   "
+                  }
+                }
+              ],
+              "description": "Sets the counter back to 0, and counts up again: right away if the ring is 75% in view, or else when it scrolls into view.\nDoes nothing with no-animation, or when the user prefers reduced motion."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-percentage-counter'",
+                  "description": "Tag name to register. Default: 'cork-percentage-counter'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The percentage, from 0 to 100. Values outside are clamped, and the number is rounded. Default: 0. Attribute: percent.",
+              "attribute": "percent"
+            },
+            {
+              "kind": "field",
+              "name": "noAnimation",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the final value straight away, without counting up. Attribute: no-animation.",
+              "attribute": "no-animation"
+            },
+            {
+              "kind": "field",
+              "name": "resetOnAppStateUpdate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "In an SPA using @ucd-lib/cork-app-state, calls reset() when the app state's location changes, so the counter counts up again when the user navigates back to it. Other app state updates are ignored. Attribute: reset-on-app-state-update.",
+              "attribute": "reset-on-app-state-update"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ intersection: new IntersectionObserverController(this, { target: () => this.renderRoot.querySelector('.percentage-counter__circle'), observerOptions: { threshold: .75 }, once: true, callback: this._onIntersection }), reducedMotion: new MediaQueryController(this, '(prefers-reduced-motion: reduce)'), appState: new AppStateController(this, { callback: this._onAppStateUpdate, shouldInit: () => this.resetOnAppStateUpdate }) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The percentage, from 0 to 100. Values outside are clamped, and the number is rounded. Default: 0. Attribute: percent.",
+              "fieldName": "percent"
+            },
+            {
+              "name": "no-animation",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the final value straight away, without counting up. Attribute: no-animation.",
+              "fieldName": "noAnimation"
+            },
+            {
+              "name": "reset-on-app-state-update",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "In an SPA using @ucd-lib/cork-app-state, calls reset() when the app state's location changes, so the counter counts up again when the user navigates back to it. Other app state updates are ignored. Attribute: reset-on-app-state-update.",
+              "fieldName": "resetOnAppStateUpdate"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-percentage-counter"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPercentageCounter",
+            "module": "package/elements/cork-percentage-counter/cork-percentage-counter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-percentage-counter",
+          "declaration": {
+            "name": "CorkPercentageCounter",
+            "module": "package/elements/cork-percentage-counter/cork-percentage-counter.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-panel-mobile-collapse/cork-panel-mobile-collapse.js",
       "declarations": [
         {
@@ -3808,150 +3952,6 @@
           "declaration": {
             "name": "CorkPrimaryNav",
             "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-percentage-counter/cork-percentage-counter.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A percentage shown as a ring that fills to it, with a title below.\n\nThe ring and number count up from 0 when the ring is 75% in view, and from the old value to the new one when percent changes.\nUsers who prefer reduced motion, and the no-animation attribute, get the final value straight away.\nScreen readers hear the percent once, with the title, e.g. \"32% Applicants admitted\", rather than the number counting up.\n\nTo alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".",
-          "name": "CorkPercentageCounter",
-          "slots": [
-            {
-              "description": "The title, shown below the ring.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "reset",
-              "parameters": [
-                {
-                  "name": "opts",
-                  "default": "{}",
-                  "description": "Options.",
-                  "type": {
-                    "text": "@param {boolean} opts.animate - Counts up again. With false, the counter stays at 0 until the next reset(). Default: true\n   "
-                  }
-                }
-              ],
-              "description": "Sets the counter back to 0, and counts up again: right away if the ring is 75% in view, or else when it scrolls into view.\nDoes nothing with no-animation, or when the user prefers reduced motion."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-percentage-counter'",
-                  "description": "Tag name to register. Default: 'cork-percentage-counter'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "percent",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "The percentage, from 0 to 100. Values outside are clamped, and the number is rounded. Default: 0. Attribute: percent.",
-              "attribute": "percent"
-            },
-            {
-              "kind": "field",
-              "name": "noAnimation",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the final value straight away, without counting up. Attribute: no-animation.",
-              "attribute": "no-animation"
-            },
-            {
-              "kind": "field",
-              "name": "resetOnAppStateUpdate",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "In an SPA using @ucd-lib/cork-app-state, calls reset() when the app state's location changes, so the counter counts up again when the user navigates back to it. Other app state updates are ignored. Attribute: reset-on-app-state-update.",
-              "attribute": "reset-on-app-state-update"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ intersection: new IntersectionObserverController(this, { target: () => this.renderRoot.querySelector('.percentage-counter__circle'), observerOptions: { threshold: .75 }, once: true, callback: this._onIntersection }), reducedMotion: new MediaQueryController(this, '(prefers-reduced-motion: reduce)'), appState: new AppStateController(this, { callback: this._onAppStateUpdate, shouldInit: () => this.resetOnAppStateUpdate }) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "percent",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "The percentage, from 0 to 100. Values outside are clamped, and the number is rounded. Default: 0. Attribute: percent.",
-              "fieldName": "percent"
-            },
-            {
-              "name": "no-animation",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the final value straight away, without counting up. Attribute: no-animation.",
-              "fieldName": "noAnimation"
-            },
-            {
-              "name": "reset-on-app-state-update",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "In an SPA using @ucd-lib/cork-app-state, calls reset() when the app state's location changes, so the counter counts up again when the user navigates back to it. Other app state updates are ignored. Attribute: reset-on-app-state-update.",
-              "fieldName": "resetOnAppStateUpdate"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-percentage-counter"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPercentageCounter",
-            "module": "package/elements/cork-percentage-counter/cork-percentage-counter.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-percentage-counter",
-          "declaration": {
-            "name": "CorkPercentageCounter",
-            "module": "package/elements/cork-percentage-counter/cork-percentage-counter.js"
           }
         }
       ]
@@ -4460,6 +4460,101 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-search-common/cork-search-common.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A list of common searches, shown below the search form in the cork-header's search tray.\nAdd it as a child of a {@link cork-search-tray } in {@link cork-header }, alongside a {@link cork-search-form }.",
+          "name": "CorkSearchCommon",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Only top-level items are shown.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-search-common'",
+                  "description": "Tag name to register. Default: 'cork-search-common'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Common Searches'",
+              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Common Searches'",
+              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
+              "fieldName": "heading"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-search-common"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSearchCommon",
+            "module": "package/elements/cork-search-common/cork-search-common.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-search-common",
+          "declaration": {
+            "name": "CorkSearchCommon",
+            "module": "package/elements/cork-search-common/cork-search-common.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-search-form/cork-search-form.js",
       "declarations": [
         {
@@ -4770,101 +4865,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-search-common/cork-search-common.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A list of common searches, shown below the search form in the cork-header's search tray.\nAdd it as a child of a {@link cork-search-tray } in {@link cork-header }, alongside a {@link cork-search-form }.",
-          "name": "CorkSearchCommon",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Only top-level items are shown.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-search-common'",
-                  "description": "Tag name to register. Default: 'cork-search-common'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Common Searches'",
-              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Common Searches'",
-              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
-              "fieldName": "heading"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-search-common"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkSearchCommon",
-            "module": "package/elements/cork-search-common/cork-search-common.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-search-common",
-          "declaration": {
-            "name": "CorkSearchCommon",
-            "module": "package/elements/cork-search-common/cork-search-common.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-search-tray/cork-search-tray.js",
       "declarations": [
         {
@@ -5142,6 +5142,314 @@
           "declaration": {
             "name": "CorkSelect",
             "module": "package/elements/cork-select/cork-select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-toast/cork-toast.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A toast: a short message that appears at the bottom of the window (left, center or right), and hides itself after a few seconds.\nIt's a popover in the browser's top layer, so it shows above everything on the page.\n\nScreen readers announce its text when it shows, through a live region that's always on the page: politely, or straight away\nfor errors (and the alert attribute). Its timer pauses while the pointer is over it or focus is in it, so there's time to read it\nand reach a link in it.\n\nWhile a modal dialog (e.g. cork-modal) is open, the browser makes everything outside it inert, including the toast: it still\nshows above the modal, but its link and close button can't be used, and screen readers aren't told. \nSo it's best practice to show a toast after closing the modal.\n\nFor an app-wide queue of toasts, shown one after another, use cork-app-utils' cork-app-toast, which is built on this element.",
+          "name": "CorkToast",
+          "cssProperties": [
+            {
+              "description": "The toast's background. Default: var(--ucd-blue-40)",
+              "name": "--cork-toast-background"
+            },
+            {
+              "description": "The widest the toast grows. Default: 600px",
+              "name": "--cork-toast-max-width"
+            },
+            {
+              "description": "The distance from the bottom of the window, and from its left or right side. Default: 2rem",
+              "name": "--cork-toast-offset"
+            },
+            {
+              "description": "How long it takes to slide in and out. Default: 300ms",
+              "name": "--cork-toast-transition-duration"
+            },
+            {
+              "description": "The icon's color. Default: the type's color",
+              "name": "--cork-toast-icon-color"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The toast.",
+              "name": "toast"
+            },
+            {
+              "description": "The icon.",
+              "name": "icon"
+            },
+            {
+              "description": "Around the message.",
+              "name": "message"
+            },
+            {
+              "description": "The close button.",
+              "name": "close-button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message, e.g. text and a link. A direct child link is shown on its own line, under the text.",
+              "name": ""
+            },
+            {
+              "description": "An icon, instead of the type's. A direct child cork-icon, ucdlib-icon, Font Awesome icon (e.g. <i class=\"fa-solid fa-book\"></i>) or svg is put here automatically, unless it has a slot attribute or another element has this slot.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toastEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The popover in the shadow DOM."
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "return": {
+                "type": {
+                  "text": "Promise<string>"
+                }
+              },
+              "description": "Shows the toast."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "parameters": [
+                {
+                  "name": "opts",
+                  "default": "{}",
+                  "description": "Options.",
+                  "type": {
+                    "text": "@param {string} opts.reason - Passed on as cork-toast-close's detail.reason. Default: 'method'\n   "
+                  }
+                }
+              ],
+              "description": "Hides the toast. The popover hides straight away, and open follows, so nothing that sets open in between can keep it open."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-toast'",
+                  "description": "Tag name to register. Default: 'cork-toast'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the toast is showing. Setting it shows or hides it. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'basic'",
+              "description": "'basic' (the default, with no icon), 'success' (a green check) or 'error' (a red exclamation, announced straight away). Attribute: type.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "position",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'bottom-left'",
+              "description": "Where it appears: 'bottom-left' (the default), 'bottom-center' or 'bottom-right'. Attribute: position (reflected).",
+              "attribute": "position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A brand color name for the icon, e.g. 'redwood', which uses var(--redwood). Overrides the type's color. Attribute: color.",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "alert",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes screen readers announce the toast straight away, interrupting them, as errors are. Attribute: alert.",
+              "attribute": "alert"
+            },
+            {
+              "kind": "field",
+              "name": "duration",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds before the toast hides itself. 0 keeps it until it's closed. Default: 5000. Attribute: duration.",
+              "attribute": "duration"
+            },
+            {
+              "kind": "field",
+              "name": "noCloseButton",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the close button. Attribute: no-close-button.",
+              "attribute": "no-close-button"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, { childList: true }, this._assignSlots) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-toast-open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the toast shows. Bubbles and is composed."
+            },
+            {
+              "name": "cork-toast-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the toast hides. detail.reason: 'timeout', 'close-button', or the reason given to hide(), 'method' by default (including when open is set to false). Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the toast is showing. Setting it shows or hides it. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "'basic'",
+              "description": "'basic' (the default, with no icon), 'success' (a green check) or 'error' (a red exclamation, announced straight away). Attribute: type.",
+              "fieldName": "type"
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "string"
+              },
+              "default": "'bottom-left'",
+              "description": "Where it appears: 'bottom-left' (the default), 'bottom-center' or 'bottom-right'. Attribute: position (reflected).",
+              "fieldName": "position"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "A brand color name for the icon, e.g. 'redwood', which uses var(--redwood). Overrides the type's color. Attribute: color.",
+              "fieldName": "color"
+            },
+            {
+              "name": "alert",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes screen readers announce the toast straight away, interrupting them, as errors are. Attribute: alert.",
+              "fieldName": "alert"
+            },
+            {
+              "name": "duration",
+              "type": {
+                "text": "number"
+              },
+              "default": "5000",
+              "description": "Milliseconds before the toast hides itself. 0 keeps it until it's closed. Default: 5000. Attribute: duration.",
+              "fieldName": "duration"
+            },
+            {
+              "name": "no-close-button",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the close button. Attribute: no-close-button.",
+              "fieldName": "noCloseButton"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-toast"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkToast",
+            "module": "package/elements/cork-toast/cork-toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-toast",
+          "declaration": {
+            "name": "CorkToast",
+            "module": "package/elements/cork-toast/cork-toast.js"
           }
         }
       ]

@@ -20,3 +20,7 @@ In an app that always uses cork-app-utils, its own `LitCorkUtils` mixin is the u
 ## The app modal
 
 cork-app-utils' [cork-app-modal](../../reference/extensions/cork-app-utils/elements/cork-app-modal.md) is built on cork-theme's [cork-modal](../../reference/elements/cork-modal.md). Use cork-app-modal for an app-wide modal opened through `CorkModalModel.show()`, and cork-modal directly for a modal written in a page's markup or an element's template.
+
+## The app toasts
+
+cork-app-utils' [cork-app-toast](../../reference/extensions/cork-app-utils/elements/cork-app-toast.md) is built on cork-theme's [cork-toast](../../reference/elements/cork-toast.md). Use cork-app-toast for an app-wide queue of toasts shown through `CorkToastModel.show()`, and cork-toast directly for a single toast in a page's markup or an element's template.
