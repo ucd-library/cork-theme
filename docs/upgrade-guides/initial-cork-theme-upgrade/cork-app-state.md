@@ -13,6 +13,7 @@ Changes from updating `@ucd-lib/cork-app-state` from 3.x to 4.0, which is likely
 
 3. Replace the app's own `AppComponentController` with cork-app-state's (see below).
 4. Replace the app's own `QueryStringController` with cork-app-state's, and update the calls to it (see below).
+5. Replace the app's own `ScrollController` with cork-app-state's, and update the calls to it (see below).
 
 ## `app-state-update` only fires when something changed
 
@@ -107,6 +108,44 @@ New in 4.0. It replaces the `QueryStringController` that apps copied from one an
      keys: { page: 'p', perPage: 'limit', sort: 'order' }
    });
    ```
+
+## ScrollController
+
+New in 4.0. It replaces the `ScrollController` that apps copied from one another. It now does the work by itself: a new page starts at the top, and back, forward and reload return to where you were, once the page calls `restore()`. Apps have had several versions of it, so check each call rather than searching for particular ones. See the [reference](../../reference/extensions/cork-app-state/ScrollController.md).
+
+1. Find the app's copy, and the elements that use it:
+
+   ```
+   grep -rln "ScrollController" src
+   ```
+
+2. Delete the app's copy, and change the imports:
+
+   ```js
+   import { ScrollController } from '@ucd-lib/cork-app-state/controllers';
+   ```
+
+3. Remove `attachListener` from the controller in the app's main element. No element needs to own the listeners now: the first ScrollController sets them up. If the main element only had a ScrollController for that, remove it.
+4. Remove `lastPage` and `lastLocation` from the app's `AppStateModel.set()`, unless something else uses them. The controller tracks the previous location itself.
+5. In each element that uses it, change each call by what it does:
+
+   | What the call does | In 4.0 |
+   | --- | --- |
+   | Scroll to where the page was left, or to the top (e.g. `scrollToLastPagePosition()`, or `scrollToTop()` on page changes) | `restore()`, once the page's content has rendered |
+   | Get where the current page, or a page, was left (`lastPagePosition`, `lastPageHistory()`, `pageHistory()`, `queryEquals()`) | `getPosition(fullpath)`, by URL rather than by page |
+   | Check how the page was reached, or what it came from | `navigation`: `{ type, from, to }` |
+   | Scroll to the top | `scrollToTop()` |
+   | Scroll to a position | `scrollToY(y)` |
+   | Scroll to the host element, below the header (`scrollToTopOfElement()`) | `scrollToElement()`, or `scrollToElement(element)` for another element |
+   | Read the current scroll position (`scrollY`) | `window.scrollY` |
+
+6. Check the behaviour changes:
+   - **The browser no longer restores scroll by itself.** The controller sets `history.scrollRestoration` to `'manual'`, since the browser restored before the page had rendered. Pages that don't call `restore()` stay where the window was, so remove any `window.scrollTo(0, 0)` on page changes and call `restore()` in each page instead.
+   - **Positions are kept per URL, including the query,** not per page. Back to `/search?q=jeeves` returns to where that search was left, not where another search was. A position at the top is kept too.
+   - **Positions survive a reload,** in sessionStorage.
+   - **`scrollToElement()` leaves room for cork-header's sticky bar** by itself, through the page's `scroll-padding-top`, instead of a fixed 65px. An app with its own sticky header that doesn't set `scroll-padding-top` sets `ScrollController.setDefaults({ offset })`.
+   - **`restore()` acts once per location change,** so it's safe to call from a handler that runs on every `app-state-update`. Pass `{ force: true }` to act again.
+   - **For a page whose content comes from several components,** each loading its own data, call `restore({ waitForRequests: true })` from the page instead of wiring the components' data to it. It waits until all of cork-app-utils' requests are done (see cork-app-utils' `RequestTracker`, which needs the cork-app-utils release that adds it), then for the data to render.
 
 ## Other fixes
 

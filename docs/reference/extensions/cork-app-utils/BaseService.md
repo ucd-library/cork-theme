@@ -56,6 +56,9 @@ The returned promise never rejects: check the result for an error field.
 By default, cookies are sent (credentials: 'include'), and a response with a JSON content type is parsed.
 A response is an error if fetch fails, the status isn't 2xx, the JSON is invalid or null, or the JSON has an error field.
 
+Each request is counted by RequestTracker until it ends, so code can wait for all of the app's requests (cache hits
+aren't counted).
+
 | Param | Type | Description |
 | --- | --- | --- |
 | `options` | `Object` | Request options. |

@@ -76,9 +76,8 @@ export default class CorkThemeApp extends Mixin(LitElement)
   }
 
   /**
-   * @description Handles app-state updates. Hides the full-site loader on first call,
-   * closes the nav, loads any required JS bundle for the new page, and updates the
-   * active page property.
+   * @description Handles app-state updates: updates the active page property. Each page scrolls itself once it has rendered,
+   * with a ScrollController (see MarkdownController, and the home page).
    * @param {Object} e - App-state event object containing page and location
    */
   async _onAppStateUpdate(e) {
@@ -91,10 +90,6 @@ export default class CorkThemeApp extends Mixin(LitElement)
     //   return;
     // }
 
-    if ( page !== this.page ) {
-      // todo: replace with scroll controller
-      window.scrollTo(0, 0);
-    }
     this.page = page;
   }
 

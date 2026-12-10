@@ -2,6 +2,7 @@ import { LitElement } from 'lit';
 import {render, styles} from "./cork-theme-page-home.tpl.js";
 
 import { LitCorkUtils, Mixin } from '@ucd-lib/cork-app-utils';
+import { AppComponentController, ScrollController } from '@ucd-lib/cork-app-state/controllers';
 import { MainDomElementMixin } from '@ucd-lib/cork-theme/utils/mixins';
 
 export default class CorkThemePageHome extends Mixin(LitElement)
@@ -20,6 +21,12 @@ export default class CorkThemePageHome extends Mixin(LitElement)
   constructor() {
     super();
     this.render = render.bind(this);
+
+    this.ctl = {
+      appComponent: new AppComponentController(this),
+      scroll: new ScrollController(this)
+    };
+    this._injectModel('AppStateModel');
 
     this.features = [
       {
@@ -48,6 +55,15 @@ export default class CorkThemePageHome extends Mixin(LitElement)
         icon: 'fas.layer-group'
       }
     ];
+  }
+
+  /**
+   * @description Called on app-state-update. Once any requests are done and the page has rendered, scrolls to where it was left
+   * (back, forward or reload) or to the top (a new visit). Does nothing while another page is showing.
+   */
+  _onAppStateUpdate(){
+    if ( !this.ctl.appComponent.isOnActivePage ) return;
+    this.ctl.scroll.restore({ waitForRequests: true });
   }
 
 }

@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { Lexer } from 'marked';
 import { Registry } from '@ucd-lib/cork-app-utils';
-import { AppComponentController } from '@ucd-lib/cork-app-state/controllers';
+import { AppComponentController, ScrollController } from '@ucd-lib/cork-app-state/controllers';
 import { highlightExtension } from '../lib/prism.js';
 
 import '@ucd-lib/cork-theme/elements/cork-markdown';
@@ -39,12 +39,14 @@ const NO_MARKED_OPTIONS = {};
  *
  * Relative links between docs (e.g. '../elements/cork-header.md#slots') are rewritten to their app route ('/elements/cork-header#slots').
  * A link to a doc with no route is rendered as plain text. Links with a scheme, and #hash only links, are left alone.
- * When a document loads, the page scrolls to the URL's #hash, if any. Fenced code blocks are highlighted with Prism (see lib/prism.js).
+ * When a document has rendered, the page scrolls (see _scroll): back, forward and reload return to where you were, a new visit with a #hash goes to that heading,
+ * and any other new visit goes to the top. Fenced code blocks are highlighted with Prism (see lib/prism.js).
  * @property {HTMLElement} host - The host element
  * @property {String|Function} docPath - The docPath argument
  * @property {Object} opts - The opts argument
  * @property {Object} models - The AppStateModel and DocModel
  * @property {AppComponentController} appComponentController - Tells whether the host is on the active page
+ * @property {ScrollController} scrollController - Restores the scroll position, or scrolls to the top, once the document has rendered
  * @property {String|null} document - The loaded markdown (the DocModel payload), or null if none is loaded or it failed to load
  * @example <caption>Load a document with a static path</caption>
  * this.ctl = {
@@ -70,6 +72,7 @@ export default class MarkdownController {
     }
 
     this.appComponentController = new AppComponentController(host);
+    this.scrollController = new ScrollController(host);
 
     this.document = null;
     this._tokens = null;
@@ -78,6 +81,8 @@ export default class MarkdownController {
     this._markedOptionsCache = new WeakMap();
     this._markedOptionsCacheDocPath = null;
     this._lastScrollKey = null;
+    // the location _scroll() last acted on
+    this._scrolledLocation = null;
     this._rewriteLink = this._rewriteLink.bind(this);
     this._onAppStateUpdate = this._onAppStateUpdate.bind(this);
 
@@ -293,27 +298,55 @@ export default class MarkdownController {
     this._docPath = this.document ? docPath : null;
 
     this.host.requestUpdate();
-    await this.scrollToHash();
+    await this._scroll();
     return this.document;
   }
 
   /**
+   * @description Once the document has rendered, scrolls for the last location change: back, forward or reload return to where you were,
+   * a new visit with a #hash goes to that heading, and any other new visit goes to the top, as does a #hash with no heading. getDocument() runs
+   * on every app state update while the page is active, so this only acts once per location change, and other updates don't move the page.
+   */
+  async _scroll(){
+    const navigation = this.scrollController.navigation;
+    // once per location change, so other app state updates don't move the page
+    if ( !navigation || navigation.to === this._scrolledLocation ) return;
+    this._scrolledLocation = navigation.to;
+
+    const isNewVisit = navigation.type === 'push' || navigation.type === 'load';
+    if ( isNewVisit && window.location.hash && await this.scrollToHash() ) return;
+
+    // back, forward or reload: where you were. Otherwise, including a #hash with no heading: the top
+    await this._rendered();
+    this.scrollController.restore();
+  }
+
+  /**
+   * @description Waits for the host and its cork-markdown elements to render.
+   */
+  async _rendered(){
+    await this.host.updateComplete;
+    const eles = [...this.host.renderRoot.querySelectorAll('cork-markdown')];
+    await Promise.all(eles.map(ele => ele.updateComplete));
+  }
+
+  /**
    * @description Once the host and its cork-markdown elements have rendered, scrolls to the element whose id is the URL's #hash, if any.
-   * Only scrolls once per doc and hash, so other app state updates don't move the page.
+   * Only scrolls once per doc and hash, so other app state updates don't move the page. The element lands below the sticky header (see ScrollController.scrollToElement).
+   * @returns {Promise<Boolean>} Whether it scrolled.
    */
   async scrollToHash(){
     const hash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
     const key = `${this._docPath}#${hash}`;
-    if ( !hash || !this.document || key === this._lastScrollKey ) return;
+    if ( !hash || !this.document || key === this._lastScrollKey ) return false;
 
-    await this.host.updateComplete;
-    const eles = [...this.host.renderRoot.querySelectorAll('cork-markdown')];
-    await Promise.all(eles.map(ele => ele.updateComplete));
+    await this._rendered();
 
     const target = this.host.renderRoot.getElementById?.(hash) || document.getElementById(hash);
-    if ( !target ) return;
+    if ( !target ) return false;
     this._lastScrollKey = key;
-    target.scrollIntoView();
+    this.scrollController.scrollToElement(target);
+    return true;
   }
 
   /**

@@ -67,4 +67,5 @@ cork-app-utils' [cork-app-toast](elements/cork-app-toast.md) is built on cork-th
 - [Mixin](Mixin.md): Extends a class with one or more mixins, in a readable form: Mixin(Base).with(MixinA, MixinB).
 - [PayloadUtils](PayloadUtils.md): Makes store ids and entries for BaseService requests identified by several parameters, e.g. a search's query and page.
 - [Registry](Registry.md): The global model registry.
+- [RequestTracker](RequestTracker.md): Counts the requests in flight across the app: every request BaseService.request() makes, of every service.
 - [STATES](STATES.md): The standard states of a store entry (a "state payload").

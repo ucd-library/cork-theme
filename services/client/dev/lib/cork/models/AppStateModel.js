@@ -27,8 +27,6 @@ class AppStateModelImpl extends AppStateModel {
    */
   set(update) {
     if( update.location ) {
-      update.lastPage = this.store.data.page;
-      update.lastLocation = JSON.parse(JSON.stringify(this.store.data.location));
       let page = update.location.path?.[0] ? update.location.path[0] : 'home';
 
       if ( ['elements', 'utils'].includes(page) && update.location.path?.length > 1 ) {

@@ -67,6 +67,7 @@ Start a new kind of data with the [CLI](#cli), then see the reference for [BaseM
 - **[Modal](../elements/cork-app-modal.md):** `cork-app-modal`, an app-wide modal dialog opened with `CorkModalModel.show()` from anywhere in the app. Import it from `@ucd-lib/cork-app-utils/elements/cork-app-modal`. It needs `lit` and `@ucd-lib/cork-theme`.
 - **[Toast](../elements/cork-app-toast.md):** `cork-app-toast`, the app's toast messages, queued and shown one after another with `CorkToastModel.show()` from anywhere in the app. Import it from `@ucd-lib/cork-app-utils/elements/cork-app-toast`. It needs `lit` and `@ucd-lib/cork-theme`.
 - **[IdGenerator](../IdGenerator.md):** makes element ids that won't collide with other pages' in an SPA, e.g. to link a label to its input.
+- **[RequestTracker](../RequestTracker.md):** counts the app's requests in flight, and waits until they're done, e.g. to act once every component on a page has loaded its data.
 - **[Mixin](../Mixin.md):** applies mixins to a class, as in `Mixin(LitElement).with(LitCorkUtils)`.
 
 ## CLI
