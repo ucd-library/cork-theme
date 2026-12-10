@@ -23,3 +23,4 @@ npm install @ucd-lib/cork-app-state
 - [AppComponentController](AppComponentController.md): Lit controller that tells an element whether it's on the app's active page based on the app state.
 - [AppStateModel](AppStateModel.md): The base class for an app's AppStateModel, which handles routing in a single-page app (SPA) and holds app-wide state, such as the current page.
 - [AppStateStore](AppStateStore.md): The base class for an app's AppStateStore, which holds the app state for [`AppStateModel`](../../extensions/cork-app-state/AppStateModel.md): its location, and any other keys the app sets.
+- [QueryStringController](QueryStringController.md): Lit controller that keeps a typed copy of the URL's query string, e.g. for a search page's filters, paging and sort.

@@ -42,6 +42,7 @@
 - [AppComponentController](/docs/reference/extensions/cork-app-state/AppComponentController.md)
 - [AppStateModel](/docs/reference/extensions/cork-app-state/AppStateModel.md)
 - [AppStateStore](/docs/reference/extensions/cork-app-state/AppStateStore.md)
+- [QueryStringController](/docs/reference/extensions/cork-app-state/QueryStringController.md)
 - [Cork App State](/docs/reference/extensions/cork-app-state/guides/readme.md)
 - [Cork App State](/docs/reference/extensions/cork-app-state/readme.md)
 - [BaseModel](/docs/reference/extensions/cork-app-utils/BaseModel.md)
