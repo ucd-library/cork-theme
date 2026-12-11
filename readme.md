@@ -2,7 +2,13 @@
 
 IN ACTIVE DEVELOPMENT
 
-`@ucd-lib/cork-theme` is the UC Davis Library's brand theme for web applications: the official UC Davis styles, with Library additions, compiled stylesheets and Lit style modules, plus a library of UC Davis-branded Lit web components. This repo holds the package (`services/package`), its generated docs (`docs/`), and the [docs site](https://cork-theme.library.ucdavis.edu) that demos it.
+`@ucd-lib/cork-theme` is the UC Davis Library's brand theme for web applications: the official UC Davis styles, with Library additions, compiled stylesheets and Lit style modules, plus a library of UC Davis-branded Lit web components. 
+
+This repo holds:
+- The package (`services/package`)
+- Generated docs for the package and associated extensions (`docs/`)
+- The [docs site](https://cork-theme.library.ucdavis.edu) that demos it (`services/client`)
+- CLI tools for maintaining the package (`services/package-tools`)
 
 For more information about using `@ucd-lib/cork-theme`, see the [docs site](https://cork-theme.library.ucdavis.edu).
 
