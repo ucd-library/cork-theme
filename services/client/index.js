@@ -27,10 +27,11 @@ const app = express();
 app.use(corsMiddleware);
 app.use(logReqMiddleware(logger));
 app.use(contextMiddleware);
-assetRoutes(app);
-docsRoutes(app);
+app.use(assetRoutes);
+app.use(docsRoutes);
 app.use('/icon', express.json(), iconApiMiddleware({iconsets}));
-staticRoutes(app);
+// after /icon, which registers the iconsets that staticRoutes() preloads
+app.use(staticRoutes());
 
 app.listen(config.app.containerPort, () => {
   config.logSummary('Server started');

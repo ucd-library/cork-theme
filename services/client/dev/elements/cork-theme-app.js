@@ -99,7 +99,7 @@ export default class CorkThemeApp extends Mixin(LitElement)
    */
   async hideFullSiteLoader(timeout=300){
     await new Promise(resolve => setTimeout(resolve, timeout));
-    document.querySelector('#site-loader').style.display = 'none';
+    document.querySelector('#cork-site-loader').style.display = 'none';
     this.style.display = 'block';
   }
 

@@ -38,5 +38,20 @@
         "README.md"
       ]
     }
+  },
+  {
+    "name": "@ucd-lib/spa-router-middleware",
+    "slug": "spa-router-middleware",
+    "repo": "spa-router-middleware",
+    "fallback": {
+      "title": "SPA Router Middleware",
+      "docs": [
+        "index.js",
+        "lib/*.js"
+      ],
+      "guides": [
+        "README.md"
+      ]
+    }
   }
 ]

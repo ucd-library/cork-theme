@@ -4,26 +4,26 @@ import { fileURLToPath } from 'url';
 import spaMiddleware from '@ucd-lib/spa-router-middleware';
 import { preload } from '@ucd-lib/cork-icon';
 
-import loaderHtml from '../html/loader.html.js';
 import logger from '../dev/lib/logger.js';
 import config from '../dev/lib/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
- * @description Registers the SPA middleware and static asset serving for the client app.
- * @param {import('express').Application} app - The Express application instance
+ * @description Makes the router that serves the client app (the SPA) for its routes, with its static assets from public/ (see
+ * spa-router-middleware). Call it after iconApiMiddleware has registered the iconsets (in index.js), since the icons are
+ * preloaded once, here, and preload() only includes iconsets registered by then.
+ * @returns {import('express').Router} The router.
  */
-export default (app) => {
+export default () => {
   const preloadedIcons = preload();
-  let assetsDir = path.join(__dirname, '../public');
+  const assetsDir = path.join(__dirname, '../public');
   logger.info(`Serving static assets from ${assetsDir}`);
 
   const routes = ['elements', 'utils', 'extensions'];
   const appTitle = 'Cork Theme';
 
-  spaMiddleware({
-    app,
+  return spaMiddleware({
     htmlFile : path.join(__dirname, '../html/index.html'),
     isRoot : true,
     appRoutes : routes,
@@ -31,6 +31,7 @@ export default (app) => {
       dir : assetsDir
     },
     enable404 : false,
+    loader : 'library-logo',
 
     getConfig : async (req, res, next) => {
       next({
@@ -40,14 +41,13 @@ export default (app) => {
     },
 
     template : (req, res, next) => {
-      const bundle = config.app.isDevEnv ? 
-        `<script src='/js/dev/${config.app.bundleName}?v=${config.app.bundleVersion}' defer></script>` : 
+      const bundle = config.app.isDevEnv ?
+        `<script src='/js/dev/${config.app.bundleName}?v=${config.app.bundleVersion}' defer></script>` :
         `<script src='/js/dist/${config.app.bundleName}?v=${config.app.bundleVersion}' defer></script>`;
       const siteIcon = `<link rel="icon" href="/img/site-icon.png">`;
       next({
         title: appTitle,
         bundle,
-        loaderHtml,
         preloadedIcons,
         siteIcon
       });

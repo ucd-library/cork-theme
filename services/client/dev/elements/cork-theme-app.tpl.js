@@ -117,7 +117,7 @@ function renderHeader(){
       <a href="/extensions/cork-app-state">Cork App State</a>
       <a href="#">Cork Icon</a>
       <a href="#">Cork Build</a>
-      <a href="#">SPA Middleware</a>
+      <a href="/extensions/spa-router-middleware">SPA Middleware</a>
       <a href="#">Other Stuff</a>
     </cork-quick-links>
     <cork-branding-bar slogan="Cork Theme"></cork-branding-bar>

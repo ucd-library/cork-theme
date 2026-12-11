@@ -6,7 +6,7 @@ Utilities for building single-page apps (SPAs) at the UC Davis Library, includin
 
 **Package:** `@ucd-lib/cork-app-utils` ([repository](https://github.com/ucd-library/cork-app-utils))
 
-**Documented version:** 6.6.0
+**Documented version:** 6.7.0
 
 An extension: it works with cork-theme, but isn't part of it. Install it separately:
 

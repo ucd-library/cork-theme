@@ -14,3 +14,4 @@ Changes an app must make when moving from `@ucd-lib/theme-sass` and `@ucd-lib/th
 - [Nav Markup](nav-markup.md): the new markup for menus: nested `li` items, `data-nav` fields, `data-active`, and buttons.
 - [Breadcrumbs](breadcrumbs.md): new decorative class applied by default: `breadcrumb__dots`
 - [Cork App State](cork-app-state.md): updating `@ucd-lib/cork-app-state`, whose `app-state-update` now only fires when the app state changed.
+- [SPA Router Middleware](spa-router-middleware.md): updating `@ucd-lib/spa-router-middleware` to 1.0, an ES module that now includes the full-site loader.

@@ -67,6 +67,10 @@
 - [Cork App Utils](/docs/reference/extensions/cork-app-utils/guides/readme.md)
 - [logger](/docs/reference/extensions/cork-app-utils/logger.md)
 - [Cork App Utils](/docs/reference/extensions/cork-app-utils/readme.md)
+- [SPA Router Middleware](/docs/reference/extensions/spa-router-middleware/guides/readme.md)
+- [loaders](/docs/reference/extensions/spa-router-middleware/loaders.md)
+- [SPA Router Middleware](/docs/reference/extensions/spa-router-middleware/readme.md)
+- [spaMiddleware](/docs/reference/extensions/spa-router-middleware/spaMiddleware.md)
 - [Reference](/docs/reference/readme.md)
 - [Assets](/docs/reference/utils/assets.md)
 - [AppStateController](/docs/reference/utils/controllers/AppStateController.md)
@@ -99,6 +103,7 @@
 - [Mixins](/docs/upgrade-guides/initial-cork-theme-upgrade/mixins.md)
 - [Nav Markup](/docs/upgrade-guides/initial-cork-theme-upgrade/nav-markup.md)
 - [Initial Cork Theme Upgrade](/docs/upgrade-guides/initial-cork-theme-upgrade/readme.md)
+- [SPA Router Middleware](/docs/upgrade-guides/initial-cork-theme-upgrade/spa-router-middleware.md)
 - [Stylesheets](/docs/upgrade-guides/initial-cork-theme-upgrade/stylesheets.md)
 - [Upgrade Guides](/docs/upgrade-guides/readme.md)
 
