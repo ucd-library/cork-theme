@@ -161,7 +161,7 @@ app.use(spaMiddleware({
 </html>
 ```
 
-**As before 1.0**
+**As before v1.0, without app.use**
 
 ```js
 // passing the app, and passing data to next, still work

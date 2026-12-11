@@ -5,6 +5,9 @@ import config from '../dev/lib/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+/**
+ * @description The paths and settings both webpack configs (webpack-watch.config.js and webpack-dist.config.js) share.
+ */
 class WebpackUtils {
 
   constructor(){
@@ -16,48 +19,22 @@ class WebpackUtils {
   }
 
   /**
-   * @description Lets webpack's watch see edits to extensions (package-tools/extensions.json) in node_modules, e.g. a local checkout
-   * mounted there by devops/cmds/link-extension.sh. By default webpack treats every package in node_modules as unchanging, and doesn't
-   * check its files. Other packages keep that default.
-   * @param {Object} config - A webpack config.
+   * @description The folder a build writes the bundle to.
+   * @param {Boolean} isDist - The production build (public/js/dist), or development (public/js/dev).
+   * @returns {String} The folder.
    */
-  watchExtensions(config){
-    const extensionsFile = path.join(__dirname, '../../package-tools/extensions.json');
-    const names = JSON.parse(fs.readFileSync(extensionsFile, 'utf8')).map(ext => ext.name);
-    if ( !names.length ) return;
-    const escaped = names.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('/', '[\\\\/]'));
-    // webpack's default managed path (/^(.+?[\\/]node_modules[\\/])/), but not where an extension follows. The capture group must be
-    // the node_modules folder itself, with its trailing slash: webpack works out the package folder from there
-    config.snapshot = {
-      ...config.snapshot,
-      managedPaths: [new RegExp(`^(.+?[\\\\/]node_modules[\\\\/])(?!(?:${escaped.join('|')})(?:[\\\\/]|$))`)]
-    };
-  }
-
   jsDir(isDist){
     return path.join(this.publicDir, 'js', isDist ? 'dist' : 'dev');
   }
 
-  removeJsDir(isDist){
-    const jsDir = this.jsDir(isDist);
-    if (fs.existsSync(jsDir)) {
-      fs.rmSync(jsDir, { recursive: true, force: true });
-    }
-  }
-
-  addCssLoader(config){
-    let cssModule = config.module.rules.find(rule => {
-    if( !Array.isArray(rule.use) ) return false;
-      return rule.use.includes('css-loader');
-    });
-
-    let mindex = cssModule.use.indexOf('css-loader');
-    cssModule.use[mindex] = {
-      loader: 'css-loader',
-      options: {
-        url : false
-      }
-    }
+  /**
+   * @description The extensions' package names (from package-tools/extensions.json), so the watch rebuilds when one changes,
+   * e.g. a local checkout mounted in node_modules by devops/cmds/link-extension.sh.
+   * @returns {String[]} Package names.
+   */
+  extensionPackages(){
+    const extensionsFile = path.join(__dirname, '../../package-tools/extensions.json');
+    return JSON.parse(fs.readFileSync(extensionsFile, 'utf8')).map(ext => ext.name);
   }
 
 }

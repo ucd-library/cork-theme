@@ -63,3 +63,4 @@ Packages that work with cork-theme, installed separately.
 - [Cork App Utils](extensions/cork-app-utils/readme.md): Utilities for building single-page apps (SPAs) at the UC Davis Library, including a global data flow and notification system.
 - [Cork App State](extensions/cork-app-state/readme.md): Routing and app-wide state for single-page apps (SPAs) built with cork-app-utils.
 - [SPA Router Middleware](extensions/spa-router-middleware/readme.md): Express middleware that serves a single-page app's (SPA's) HTML for its routes, with config, template values and a full-site loader.
+- [Cork App Build](extensions/cork-app-build/readme.md): webpack builds for single-page apps (SPAs) at the UC Davis Library, and a loader for their code-split bundles.

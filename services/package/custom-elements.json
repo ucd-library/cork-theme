@@ -4,6 +4,140 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
+          "name": "CorkBrandTextbox",
+          "slots": [
+            {
+              "description": "The box's content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-brand-textbox'",
+                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "collapsible",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "attribute": "collapsible"
+            },
+            {
+              "kind": "field",
+              "name": "collapsed",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "attribute": "collapsed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "attribute": "button-label"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-brand-textbox-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "class"
+            },
+            {
+              "name": "collapsible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
+              "fieldName": "collapsible"
+            },
+            {
+              "name": "collapsed",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
+              "fieldName": "collapsed"
+            },
+            {
+              "name": "button-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Message'",
+              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
+              "fieldName": "buttonLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-brand-textbox"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-brand-textbox",
+          "declaration": {
+            "name": "CorkBrandTextbox",
+            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-accordion/cork-accordion.js",
       "declarations": [
         {
@@ -157,250 +291,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-collapse/cork-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
-          "name": "CorkCollapse",
-          "slots": [
-            {
-              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-collapse'",
-                  "description": "Tag name to register. Default: 'cork-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-collapse-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
-              "fieldName": "open"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-collapse",
-          "declaration": {
-            "name": "CorkCollapse",
-            "module": "package/elements/cork-collapse/cork-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-brand-textbox/cork-brand-textbox.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A box with a brand color background, with an optional button that collapses it to a slim bar.\n\nThe box is UC Davis blue by default. To alter its color, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
-          "name": "CorkBrandTextbox",
-          "slots": [
-            {
-              "description": "The box's content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-brand-textbox'",
-                  "description": "Tag name to register. Default: 'cork-brand-textbox'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "collapsible",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "attribute": "collapsible"
-            },
-            {
-              "kind": "field",
-              "name": "collapsed",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "attribute": "collapsed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "buttonLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "attribute": "button-label"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-brand-textbox-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the collapse button is clicked. Not fired when collapsed is set from code. detail.collapsed: whether it's now collapsed. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "class"
-            },
-            {
-              "name": "collapsible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a button in the top right corner that collapses and expands the box. Attribute: collapsible.",
-              "fieldName": "collapsible"
-            },
-            {
-              "name": "collapsed",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the box is collapsed to a slim bar, hiding its content (including from screen readers). Only has an effect when collapsible is set. Attribute: collapsed (reflected).",
-              "fieldName": "collapsed"
-            },
-            {
-              "name": "button-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Message'",
-              "description": "The collapse button's name for screen readers, which also announce whether it's expanded. Describe the box, e.g. \"Closure notice\". Default: \"Message\". Attribute: button-label.",
-              "fieldName": "buttonLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-brand-textbox"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-brand-textbox",
-          "declaration": {
-            "name": "CorkBrandTextbox",
-            "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
       "declarations": [
         {
@@ -544,6 +434,361 @@
           "declaration": {
             "name": "CorkBrandingBar",
             "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-collapse/cork-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A box with a title bar that shows and hides its content.\n\nTo alter the color of the title bar, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\".\nThis requires the theme's global stylesheet for brand classes be loaded.",
+          "name": "CorkCollapse",
+          "slots": [
+            {
+              "description": "The title and the content. The title is derived from the first h1-h6 child. All heading levels are styled the same. You can use a div/span with the data-heading attribute instead of a heading element. See {@link HeadingController}. Everything else is the content, and keeps the page's styles.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that wraps the content slot, and slides open and closed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-collapse'",
+                  "description": "Tag name to register. Default: 'cork-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-collapse-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when a title click toggles open. Not fired when open is set from code. detail.open: whether it's now open. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is shown. Starting open shows it without animating. Later changes, from a title click or from code, slide it open or closed. Attribute: open (reflected).",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-collapse",
+          "declaration": {
+            "name": "CorkCollapse",
+            "module": "package/elements/cork-collapse/cork-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-flip-fact/cork-flip-fact.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A square card with a stat and icon on the front, that flips to show more about it on the back.\n\nThe flip button in the bottom corner flips the card, and is what keyboard and screen reader users use. \nA click anywhere else on the card also flips it, unless it's on a link or form control in the back's content, or ends a text selection. \nThe face that's turned away can't be focused or read by screen readers, so the back's content can hold links.\n\nTo alter its colors, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
+          "name": "CorkFlipFact",
+          "cssParts": [
+            {
+              "description": "The front's icon wrapper.",
+              "name": "icon"
+            },
+            {
+              "description": "The front's stat.",
+              "name": "stat"
+            },
+            {
+              "description": "The front's label.",
+              "name": "label"
+            },
+            {
+              "description": "The back's heading, with its icon.",
+              "name": "back-label"
+            },
+            {
+              "description": "The back's content wrapper.",
+              "name": "body"
+            },
+            {
+              "description": "The flip button.",
+              "name": "button"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The content on the back, under the back label.",
+              "name": ""
+            },
+            {
+              "description": "The front's icon. A direct child cork-icon, ucdlib-icon or Font Awesome icon (e.g. <i class=\"fa-solid fa-book\"></i>) is put here automatically, unless it has a slot attribute.",
+              "name": "icon"
+            },
+            {
+              "description": "The back's icon. A copy of the front's icon is automatically put here, unless an element is given this slot.",
+              "name": "back-icon"
+            },
+            {
+              "description": "Text that sets stat property. Not actually slotted.",
+              "name": "stat"
+            },
+            {
+              "description": "Text that sets label property. Not actually slotted.",
+              "name": "label"
+            },
+            {
+              "description": "Text that sets backLabel property. Not actually slotted.",
+              "name": "back-label"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-flip-fact'",
+                  "description": "Tag name to register. Default: 'cork-flip-fact'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "stat",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The big number or phrase on the front. Attribute: stat. Can be set via the slot 'stat'.",
+              "attribute": "stat"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text under the stat. Attribute: label. Can be set via the slot 'label'.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "backLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The heading on the back, beside the icon. Attribute: back-label. Can be set via the slot 'back-label'.",
+              "attribute": "back-label"
+            },
+            {
+              "kind": "field",
+              "name": "flipped",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the back is showing. Attribute: flipped (reflected).",
+              "attribute": "flipped",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The flip button's name for screen readers, which also announce whether it's expanded. Default: \"More about\" followed by backLabel, or label if there's no backLabel. Attribute: button-label.",
+              "attribute": "button-label"
+            },
+            {
+              "kind": "field",
+              "name": "plainIcon",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the icon in the text color of its face, rather than gold (or the category brand color). Attribute: plain-icon.",
+              "attribute": "plain-icon"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onMutation ) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-flip-fact-toggle",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the card is flipped by a click, or the flip button. Not fired when flipped is set from code. detail.flipped: whether the back is now showing. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "stat",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The big number or phrase on the front. Attribute: stat. Can be set via the slot 'stat'.",
+              "fieldName": "stat"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text under the stat. Attribute: label. Can be set via the slot 'label'.",
+              "fieldName": "label"
+            },
+            {
+              "name": "back-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The heading on the back, beside the icon. Attribute: back-label. Can be set via the slot 'back-label'.",
+              "fieldName": "backLabel"
+            },
+            {
+              "name": "flipped",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the back is showing. Attribute: flipped (reflected).",
+              "fieldName": "flipped"
+            },
+            {
+              "name": "button-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The flip button's name for screen readers, which also announce whether it's expanded. Default: \"More about\" followed by backLabel, or label if there's no backLabel. Attribute: button-label.",
+              "fieldName": "buttonLabel"
+            },
+            {
+              "name": "plain-icon",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the icon in the text color of its face, rather than gold (or the category brand color). Attribute: plain-icon.",
+              "fieldName": "plainIcon"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-flip-fact"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFlipFact",
+            "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-flip-fact",
+          "declaration": {
+            "name": "CorkFlipFact",
+            "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
           }
         }
       ]
@@ -869,399 +1114,6 @@
           "declaration": {
             "name": "CorkEmployeeTeaser",
             "module": "package/elements/cork-employee-teaser/cork-employee-teaser.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
-          "name": "CorkFooterCollapse",
-          "slots": [
-            {
-              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-footer-collapse'",
-                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
-            }
-          ],
-          "events": [
-            {
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle"
-            },
-            {
-              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-footer-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-footer-collapse",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-flip-fact/cork-flip-fact.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A square card with a stat and icon on the front, that flips to show more about it on the back.\n\nThe flip button in the bottom corner flips the card, and is what keyboard and screen reader users use. \nA click anywhere else on the card also flips it, unless it's on a link or form control in the back's content, or ends a text selection. \nThe face that's turned away can't be focused or read by screen readers, so the back's content can hold links.\n\nTo alter its colors, add a category brand class to the element, e.g. class=\"category-brand--rec-pool\". This requires the theme's global stylesheet be loaded.",
-          "name": "CorkFlipFact",
-          "cssParts": [
-            {
-              "description": "The front's icon wrapper.",
-              "name": "icon"
-            },
-            {
-              "description": "The front's stat.",
-              "name": "stat"
-            },
-            {
-              "description": "The front's label.",
-              "name": "label"
-            },
-            {
-              "description": "The back's heading, with its icon.",
-              "name": "back-label"
-            },
-            {
-              "description": "The back's content wrapper.",
-              "name": "body"
-            },
-            {
-              "description": "The flip button.",
-              "name": "button"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The content on the back, under the back label.",
-              "name": ""
-            },
-            {
-              "description": "The front's icon. A direct child cork-icon, ucdlib-icon or Font Awesome icon (e.g. <i class=\"fa-solid fa-book\"></i>) is put here automatically, unless it has a slot attribute.",
-              "name": "icon"
-            },
-            {
-              "description": "The back's icon. A copy of the front's icon is automatically put here, unless an element is given this slot.",
-              "name": "back-icon"
-            },
-            {
-              "description": "Text that sets stat property. Not actually slotted.",
-              "name": "stat"
-            },
-            {
-              "description": "Text that sets label property. Not actually slotted.",
-              "name": "label"
-            },
-            {
-              "description": "Text that sets backLabel property. Not actually slotted.",
-              "name": "back-label"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-flip-fact'",
-                  "description": "Tag name to register. Default: 'cork-flip-fact'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "stat",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The big number or phrase on the front. Attribute: stat. Can be set via the slot 'stat'.",
-              "attribute": "stat"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The text under the stat. Attribute: label. Can be set via the slot 'label'.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "backLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The heading on the back, beside the icon. Attribute: back-label. Can be set via the slot 'back-label'.",
-              "attribute": "back-label"
-            },
-            {
-              "kind": "field",
-              "name": "flipped",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the back is showing. Attribute: flipped (reflected).",
-              "attribute": "flipped",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "buttonLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The flip button's name for screen readers, which also announce whether it's expanded. Default: \"More about\" followed by backLabel, or label if there's no backLabel. Attribute: button-label.",
-              "attribute": "button-label"
-            },
-            {
-              "kind": "field",
-              "name": "plainIcon",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the icon in the text color of its face, rather than gold (or the category brand color). Attribute: plain-icon.",
-              "attribute": "plain-icon"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onMutation ) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-flip-fact-toggle",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the card is flipped by a click, or the flip button. Not fired when flipped is set from code. detail.flipped: whether the back is now showing. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "stat",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The big number or phrase on the front. Attribute: stat. Can be set via the slot 'stat'.",
-              "fieldName": "stat"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The text under the stat. Attribute: label. Can be set via the slot 'label'.",
-              "fieldName": "label"
-            },
-            {
-              "name": "back-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The heading on the back, beside the icon. Attribute: back-label. Can be set via the slot 'back-label'.",
-              "fieldName": "backLabel"
-            },
-            {
-              "name": "flipped",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the back is showing. Attribute: flipped (reflected).",
-              "fieldName": "flipped"
-            },
-            {
-              "name": "button-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The flip button's name for screen readers, which also announce whether it's expanded. Default: \"More about\" followed by backLabel, or label if there's no backLabel. Attribute: button-label.",
-              "fieldName": "buttonLabel"
-            },
-            {
-              "name": "plain-icon",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the icon in the text color of its face, rather than gold (or the category brand color). Attribute: plain-icon.",
-              "fieldName": "plainIcon"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-flip-fact"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFlipFact",
-            "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-flip-fact",
-          "declaration": {
-            "name": "CorkFlipFact",
-            "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
           }
         }
       ]
@@ -1604,6 +1456,273 @@
           "declaration": {
             "name": "CorkHeader",
             "module": "package/elements/cork-header/cork-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
+          "name": "CorkFooterCollapse",
+          "slots": [
+            {
+              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-footer-collapse'",
+                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle"
+            },
+            {
+              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-footer-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-footer-collapse",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-markdown/cork-markdown.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
+          "name": "CorkMarkdown",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-markdown'",
+                  "description": "Tag name to register. Default: 'cork-markdown'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "markdown",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "attribute": "markdown"
+            },
+            {
+              "kind": "field",
+              "name": "markedOptions",
+              "privacy": "public",
+              "type": {
+                "text": "Object|Object[]"
+              },
+              "default": "{}",
+              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "headingIdPrefix",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "attribute": "heading-id-prefix"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "fieldName": "markdown"
+            },
+            {
+              "name": "heading-id-prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "fieldName": "headingIdPrefix"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-markdown"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-markdown",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
           }
         }
       ]
@@ -2008,125 +2127,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-markdown/cork-markdown.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
-          "name": "CorkMarkdown",
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-markdown'",
-                  "description": "Tag name to register. Default: 'cork-markdown'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "markdown",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "attribute": "markdown"
-            },
-            {
-              "kind": "field",
-              "name": "markedOptions",
-              "privacy": "public",
-              "type": {
-                "text": "Object|Object[]"
-              },
-              "default": "{}",
-              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
-            },
-            {
-              "kind": "field",
-              "name": "headingIdPrefix",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "attribute": "heading-id-prefix"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "markdown",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "fieldName": "markdown"
-            },
-            {
-              "name": "heading-id-prefix",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "fieldName": "headingIdPrefix"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "MainDomElementMixin",
-              "package": "@ucd-lib/cork-theme/utils/mixins"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-markdown"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-markdown",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-nav-footer/cork-nav-footer.js",
       "declarations": [
         {
@@ -2486,6 +2486,145 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-nav-sub/cork-nav-sub.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A sub menu, rendered as a drill-down, with an optional title above it.",
+          "name": "CorkNavSub",
+          "slots": [
+            {
+              "description": "Title and menu. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute (optionally a level, e.g. data-heading=\"h2\", for that level's look), optionally wrapping a link or button. See {@link HeadingController}. The menu is a ul/ol of li elements, nested for sub menus. See {@link NavController} for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-sub'",
+                  "description": "Tag name to register. Default: 'cork-nav-sub'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "navAriaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
+              "attribute": "nav-aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "autoHeight",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
+              "attribute": "auto-height"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true, autoHeightHostProperty: 'autoHeight' }), heading: new HeadingController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered menu link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            },
+            {
+              "description": "Fired when a linked title is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "nav-aria-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
+              "fieldName": "navAriaLabel"
+            },
+            {
+              "name": "auto-height",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
+              "fieldName": "autoHeight"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-sub"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavSub",
+            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-sub",
+          "declaration": {
+            "name": "CorkNavSub",
+            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-nav-sub-popover/cork-nav-sub-popover.js",
       "declarations": [
         {
@@ -2786,145 +2925,6 @@
           "declaration": {
             "name": "CorkNavSubPopover",
             "module": "package/elements/cork-nav-sub-popover/cork-nav-sub-popover.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-sub/cork-nav-sub.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A sub menu, rendered as a drill-down, with an optional title above it.",
-          "name": "CorkNavSub",
-          "slots": [
-            {
-              "description": "Title and menu. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute (optionally a level, e.g. data-heading=\"h2\", for that level's look), optionally wrapping a link or button. See {@link HeadingController}. The menu is a ul/ol of li elements, nested for sub menus. See {@link NavController} for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-sub'",
-                  "description": "Tag name to register. Default: 'cork-nav-sub'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "navAriaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
-              "attribute": "nav-aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "autoHeight",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
-              "attribute": "auto-height"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true, autoHeightHostProperty: 'autoHeight' }), heading: new HeadingController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered menu link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            },
-            {
-              "description": "Fired when a linked title is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "nav-aria-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
-              "fieldName": "navAriaLabel"
-            },
-            {
-              "name": "auto-height",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
-              "fieldName": "autoHeight"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-sub"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavSub",
-            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-sub",
-          "declaration": {
-            "name": "CorkNavSub",
-            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
           }
         }
       ]
@@ -3958,6 +3958,161 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-quick-links/cork-quick-links.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A quick links menu component: a short list of links/buttons outside of the main navigation.\nAdd it as a child of the {@link cork-header } element.",
+          "name": "CorkQuickLinks",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-quick-links'",
+                  "description": "Tag name to register. Default: 'cork-quick-links'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Quick Links'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Quick Links'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this) }"
+            },
+            {
+              "kind": "field",
+              "name": "highlight",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the first three links as large highlighted buttons. Attribute: highlight.",
+              "attribute": "highlight"
+            },
+            {
+              "kind": "field",
+              "name": "twoColumns",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the links in two columns, when there's room. Attribute: two-columns.",
+              "attribute": "two-columns"
+            },
+            {
+              "kind": "field",
+              "name": "homeSite",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
+              "attribute": "home-site"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Quick Links'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Quick Links'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "highlight",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the first three links as large highlighted buttons. Attribute: highlight.",
+              "fieldName": "highlight"
+            },
+            {
+              "name": "two-columns",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the links in two columns, when there's room. Attribute: two-columns.",
+              "fieldName": "twoColumns"
+            },
+            {
+              "name": "home-site",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
+              "fieldName": "homeSite"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-quick-links"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkQuickLinks",
+            "module": "package/elements/cork-quick-links/cork-quick-links.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-quick-links",
+          "declaration": {
+            "name": "CorkQuickLinks",
+            "module": "package/elements/cork-quick-links/cork-quick-links.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-range-slider/cork-range-slider.js",
       "declarations": [
         {
@@ -4299,161 +4454,6 @@
           "declaration": {
             "name": "CorkRangeSlider",
             "module": "package/elements/cork-range-slider/cork-range-slider.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-quick-links/cork-quick-links.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A quick links menu component: a short list of links/buttons outside of the main navigation.\nAdd it as a child of the {@link cork-header } element.",
-          "name": "CorkQuickLinks",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-quick-links'",
-                  "description": "Tag name to register. Default: 'cork-quick-links'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Quick Links'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Quick Links'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this) }"
-            },
-            {
-              "kind": "field",
-              "name": "highlight",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the first three links as large highlighted buttons. Attribute: highlight.",
-              "attribute": "highlight"
-            },
-            {
-              "kind": "field",
-              "name": "twoColumns",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the links in two columns, when there's room. Attribute: two-columns.",
-              "attribute": "two-columns"
-            },
-            {
-              "kind": "field",
-              "name": "homeSite",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
-              "attribute": "home-site"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Quick Links'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Quick Links'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "highlight",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the first three links as large highlighted buttons. Attribute: highlight.",
-              "fieldName": "highlight"
-            },
-            {
-              "name": "two-columns",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows the links in two columns, when there's room. Attribute: two-columns.",
-              "fieldName": "twoColumns"
-            },
-            {
-              "name": "home-site",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
-              "fieldName": "homeSite"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-quick-links"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkQuickLinks",
-            "module": "package/elements/cork-quick-links/cork-quick-links.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-quick-links",
-          "declaration": {
-            "name": "CorkQuickLinks",
-            "module": "package/elements/cork-quick-links/cork-quick-links.js"
           }
         }
       ]
@@ -4882,6 +4882,101 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-search-common/cork-search-common.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A list of common searches, shown below the search form in the cork-header's search tray.\nAdd it as a child of a {@link cork-search-tray } in {@link cork-header }, alongside a {@link cork-search-form }.",
+          "name": "CorkSearchCommon",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Only top-level items are shown.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-search-common'",
+                  "description": "Tag name to register. Default: 'cork-search-common'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Common Searches'",
+              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Common Searches'",
+              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
+              "fieldName": "heading"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-search-common"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSearchCommon",
+            "module": "package/elements/cork-search-common/cork-search-common.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-search-common",
+          "declaration": {
+            "name": "CorkSearchCommon",
+            "module": "package/elements/cork-search-common/cork-search-common.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-select/cork-select.js",
       "declarations": [
         {
@@ -5047,265 +5142,6 @@
           "declaration": {
             "name": "CorkSelect",
             "module": "package/elements/cork-select/cork-select.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-search-common/cork-search-common.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A list of common searches, shown below the search form in the cork-header's search tray.\nAdd it as a child of a {@link cork-search-tray } in {@link cork-header }, alongside a {@link cork-search-form }.",
-          "name": "CorkSearchCommon",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Only top-level items are shown.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-search-common'",
-                  "description": "Tag name to register. Default: 'cork-search-common'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "heading",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Common Searches'",
-              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
-              "attribute": "heading"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Common Searches'",
-              "description": "Heading shown above the list. Default: 'Common Searches'. Attribute: heading.",
-              "fieldName": "heading"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-search-common"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkSearchCommon",
-            "module": "package/elements/cork-search-common/cork-search-common.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-search-common",
-          "declaration": {
-            "name": "CorkSearchCommon",
-            "module": "package/elements/cork-search-common/cork-search-common.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-slideshow/cork-slideshow.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
-          "name": "CorkSlideshow",
-          "slots": [
-            {
-              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "carouselEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM carousel."
-            },
-            {
-              "kind": "method",
-              "name": "goToSlide",
-              "parameters": [
-                {
-                  "name": "index",
-                  "description": "The slide's index.",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "Moves the slideshow to a slide."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-slideshow'",
-                  "description": "Tag name to register. Default: 'cork-slideshow'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "thumbnails",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "attribute": "thumbnails"
-            },
-            {
-              "kind": "field",
-              "name": "aspectRatio",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "attribute": "aspect-ratio"
-            },
-            {
-              "kind": "field",
-              "name": "contain",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "attribute": "contain",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-slideshow-change",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "thumbnails",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "fieldName": "thumbnails"
-            },
-            {
-              "name": "aspect-ratio",
-              "type": {
-                "text": "string"
-              },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "fieldName": "aspectRatio"
-            },
-            {
-              "name": "contain",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "fieldName": "contain"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-slideshow"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-slideshow",
-          "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
           }
         }
       ]
@@ -5614,6 +5450,170 @@
           "declaration": {
             "name": "CorkToast",
             "module": "package/elements/cork-toast/cork-toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-slideshow/cork-slideshow.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
+          "name": "CorkSlideshow",
+          "slots": [
+            {
+              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "carouselEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM carousel."
+            },
+            {
+              "kind": "method",
+              "name": "goToSlide",
+              "parameters": [
+                {
+                  "name": "index",
+                  "description": "The slide's index.",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves the slideshow to a slide."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-slideshow'",
+                  "description": "Tag name to register. Default: 'cork-slideshow'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnails",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "attribute": "thumbnails"
+            },
+            {
+              "kind": "field",
+              "name": "aspectRatio",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "contain",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "attribute": "contain",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-slideshow-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "thumbnails",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "fieldName": "thumbnails"
+            },
+            {
+              "name": "aspect-ratio",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "name": "contain",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "fieldName": "contain"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-slideshow"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-slideshow",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
           }
         }
       ]

@@ -53,5 +53,22 @@
         "README.md"
       ]
     }
+  },
+  {
+    "name": "@ucd-lib/cork-app-build",
+    "slug": "cork-app-build",
+    "repo": "cork-app-build",
+    "fallback": {
+      "title": "Cork App Build",
+      "docs": [
+        "index.js",
+        "client.js",
+        "lib/*.js",
+        "!lib/webpackConfig.js"
+      ],
+      "guides": [
+        "README.md"
+      ]
+    }
   }
 ]
