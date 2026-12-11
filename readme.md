@@ -1,9 +1,36 @@
 # Cork Theme
 
-- [Upsteam SASS](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/redesign/)
-- [Patternlab](http://dev.webstyleguide.ucdavis.edu/redesign/)
-- [skills](https://www.skills.sh/)
-- [cloudflare skills example](https://github.com/cloudflare/security-audit-skill/tree/main)
+IN ACTIVE DEVELOPMENT
+
+`@ucd-lib/cork-theme` is the UC Davis Library's brand theme for web applications: the official UC Davis styles, with Library additions, compiled stylesheets and Lit style modules, plus a library of UC Davis-branded Lit web components. This repo holds the package (`services/package`), its generated docs (`docs/`), and the [docs site](https://cork-theme.library.ucdavis.edu) that demos it.
+
+For more information about using `@ucd-lib/cork-theme`, see the [docs site](https://cork-theme.library.ucdavis.edu).
+
+## Contents
+
+- [Local Development](#local-development)
+  - [Starting Local Dev Environment](#starting-local-dev-environment)
+  - [Merging Campus (IET) Styles](#merging-campus-iet-styles)
+    - [1. Check for updates](#1-check-for-updates)
+    - [2. Read the report](#2-read-the-report)
+    - [3. Share the update](#3-share-the-update)
+    - [4. Merge](#4-merge)
+    - [5. Rebuild and review](#5-rebuild-and-review)
+    - [6. Add, Commit, and Push](#6-add-commit-and-push)
+    - [Notes](#notes)
+  - [Web Awesome Tokens](#web-awesome-tokens)
+  - [Generating Docs](#generating-docs)
+    - [Markdown](#markdown)
+    - [Custom Element Manifest](#custom-element-manifest)
+  - [Extensions](#extensions)
+    - [Adding an extension](#adding-an-extension)
+    - [cork-theme's own notes about an extension](#cork-themes-own-notes-about-an-extension)
+    - [Developing an extension locally](#developing-an-extension-locally)
+    - [Releasing an extension's changes to the docs site](#releasing-an-extensions-changes-to-the-docs-site)
+    - [Peer ranges](#peer-ranges)
+  - [Docs in the npm package](#docs-in-the-npm-package)
+  - [Element Demos](#element-demos)
+- [References](#references)
 
 ## Local Development
 
@@ -255,3 +282,10 @@ A demo module can export:
 | `categoryBrandMenu` | `Boolean` | Shows a Category Brand menu above the demo, which adds a campus category brand class (`category-brand--<name>`) to the element's markup. For elements that support brand classes. | `cork-brand-textbox` |
 | `outputClass` | `String` | Classes put on the demo output area, around the element, for elements that rely on a campus wrapper's styles. The area then drops its own white background, so the wrapper's shows. | `cork-footer-collapse` and `cork-nav-footer` use `footer`, campus's footer |
 | `actions` | `Array` | Buttons shown above the demo, each `{ label, run(element) }`, which call `run` with the demo element. For elements that need something done to them to show, since the demo renders only the element itself. | `cork-modal` opens the modal |
+
+## References
+
+- [Upsteam SASS](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/redesign/)
+- [Patternlab](http://dev.webstyleguide.ucdavis.edu/redesign/)
+- [skills](https://www.skills.sh/)
+- [cloudflare skills example](https://github.com/cloudflare/security-audit-skill/tree/main)
