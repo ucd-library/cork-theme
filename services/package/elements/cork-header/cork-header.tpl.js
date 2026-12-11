@@ -73,18 +73,20 @@ export function render() {
       </symbol>
     </svg>
     <div class="header__bar ${backdropClass}" style=${styleMap(barStyles)}>
+      <div class="header__toggles">
+        ${toggleButtons.map(buttonName => _renderToggleButton.call(this, buttonName))}
+      </div>
+      ${this._slottedComponents.navLite?.ele ? html`
+        <div class="header__nav-lite">
+          <slot name="nav-lite"></slot>
+        </div>
+      ` : ''}
       <div class="header__university">
         <a href="https://www.ucdavis.edu/" aria-label="UC Davis homepage">
           <svg class="ucd-logo" width="124" height="20" aria-hidden="true">
             <use href="#ucd-logo"></use>
           </svg>
         </a>
-      </div>
-      <div class="header__nav-lite">
-        <slot name="nav-lite"></slot>
-      </div>
-      <div class="header__toggles">
-        ${toggleButtons.map(buttonName => _renderToggleButton.call(this, buttonName))}
       </div>
     </div>
     <dialog

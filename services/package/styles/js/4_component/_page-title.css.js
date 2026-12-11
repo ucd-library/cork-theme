@@ -19,4 +19,7 @@ export default css`
     font-size: 2.65rem;
   }
 }
+:where(main:not(:has(.breadcrumbs))) .page-title {
+  margin-bottom: 1.5rem;
+}
 `;
