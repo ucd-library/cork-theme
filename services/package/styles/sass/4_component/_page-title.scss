@@ -14,5 +14,9 @@
     font-size: 2.65rem;
   }
 
-  
+  // Add some bottom margin when no breadcrumbs are present.
+  :where(main:not(:has(.breadcrumbs))) & {
+    margin-bottom: 1.5rem;
+  }
+
 }

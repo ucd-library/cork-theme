@@ -61,7 +61,7 @@ body:has(.nav-tray[open]:not([data-nav-tray-type="quicklinks"])) {
   &__logo {
     visibility: hidden;
 
-    .header--homesite & {
+    .homesite & {
       visibility: visible;
     }
 
@@ -73,6 +73,7 @@ body:has(.nav-tray[open]:not([data-nav-tray-type="quicklinks"])) {
   &__bar {
     display: flex;
     align-items: center;
+    flex-direction: row-reverse;
     flex-shrink: 0; // Prevent the bar from shrinking when the content area is scrollable.
     justify-content: space-between;
     height: var(--nav-tray-bar-height);
@@ -132,8 +133,8 @@ body:has(.nav-tray[open]:not([data-nav-tray-type="quicklinks"])) {
       $brand--secondary url("../images/nav-tray-quicklinks-bg2.webp") bottom right / 45% no-repeat;
 
     @media (min-width: 500px) {
-      right: 0;
-      left: auto;
+      right: auto;
+      left: 0;
       width: $nav-tray-quicklinks-width;
       animation: nav-tray-side-slide 200ms ease forwards;
       transform: translateY(0);
@@ -157,4 +158,22 @@ body:has(.nav-tray[open]:not([data-nav-tray-type="quicklinks"])) {
     }
   }
 
+}
+
+// Styles specifically for the Homesite.
+.homesite {
+  .nav-tray__bar {
+    flex-direction: row;
+  }
+
+  .nav-tray__logo {
+    visibility: visible;
+  }
+
+  .nav-tray[data-nav-tray-type="quicklinks"] {
+    @media (min-width: 500px) {
+      right: 0;
+      left: auto;
+    }
+  }
 }

@@ -4,6 +4,19 @@
 
 Each entry records one sync of campus's `source/sass`, `source/images`, `source/fonts` into `services/package/styles` on the `upstream-styles` branch. Newest first.
 
+## 2026-12-11: campus redesign (339da108)
+
+- Upstream commit: `339da1089e30060c36a765c6fd4547003bf7483f`
+- Previous upstream commit: `a29baf0`
+- Files: 17 modified, 1 added, 0 renamed, 0 deleted
+
+### Campus commits
+
+- 2026-12-01 SITEFARM-4202 Add bottom margin to the page title when no breadcrumb is used
+- 2026-11-18 SITEFARM-4195 fix lint
+- 2026-11-18 SITEFARM-4195 reverse the header bar images
+- 2026-11-18 SITEFARM-4195 reverse the sides of the header bar for sitefarm with a reversal for the home site
+
 ## 2026-12-01: campus redesign (a29baf09)
 
 - Upstream commit: `a29baf096c8d0e97e50fc8c5e7a39fa22b7764bb`
