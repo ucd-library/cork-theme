@@ -22,6 +22,7 @@
 - [cork-markdown](/docs/reference/elements/cork-markdown.md)
 - [cork-modal](/docs/reference/elements/cork-modal.md)
 - [cork-nav-footer](/docs/reference/elements/cork-nav-footer.md)
+- [cork-nav-icons](/docs/reference/elements/cork-nav-icons.md)
 - [cork-nav-lite](/docs/reference/elements/cork-nav-lite.md)
 - [cork-nav-sub-popover](/docs/reference/elements/cork-nav-sub-popover.md)
 - [cork-nav-sub](/docs/reference/elements/cork-nav-sub.md)

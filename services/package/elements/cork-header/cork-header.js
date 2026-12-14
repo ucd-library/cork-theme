@@ -48,7 +48,8 @@ const stickyHeaders = new Set();
  * @property {String} navTrayMenuBackgroundImageUrl - Overrides the menu tray's background image. Attribute: nav-tray-menu-background-image-url.
  * @property {String} navTraySearchBackgroundImageUrl - Overrides the search tray's background image. Attribute: nav-tray-search-background-image-url.
  * @property {String} navTrayQuicklinksBackgroundImageUrl - Overrides the quick links tray's main (bottom right) background image. Attribute: nav-tray-quicklinks-background-image-url.
- * @property {String} navTrayQuicklinksAccentImageUrl - Overrides the quick links tray's accent (top left outline) image. Attribute: nav-tray-quicklinks-accent-image-url.
+ * @property {String} navTrayQuicklinksAccentImageUrl - Overrides the quick links tray's accent (top left outline) image, including one made
+ * from the quick links' header icon. Attribute: nav-tray-quicklinks-accent-image-url.
  * @property {String} imageUrl - Base URL of the theme's large images, e.g. '/images/cork-theme'. Passed to setImageCssCustomProperties(), so it sets the --cork-image-* properties for the whole document. Attribute: image-url.
  * @property {String} fontUrl - Base URL of the theme fonts, e.g. '/fonts/cork-theme'. Passed to setFontFaces(), so it loads the fonts for the whole document. Attribute: font-url.
  * @property {Boolean} noPageWidth - Stops the header from setting --page-width, e.g. if the app sets it itself. Attribute: no-page-width.
@@ -57,9 +58,11 @@ const stickyHeaders = new Set();
  * @property {String} selectedNavComponentName - Name of the component whose nav tray is currently open. One of the keys of _slottedComponents.
  * @slot primary-nav - Main menu. A child {@link cork-primary-nav} is assigned here automatically.
  * @slot search - Search. A child {@link cork-search-tray} (form and common searches) or a bare {@link cork-search-form} is assigned here automatically.
- * @slot quick-links - Quick links section. A child {@link cork-quick-links} is assigned here automatically.
+ * @slot quick-links - Quick links section. A child {@link cork-quick-links} is assigned here automatically. Its header icon, if it has one,
+ * replaces the lightning bolt on the quick links toggle buttons and the tray's accent (see its header-icon slot).
  * @slot branding-bar - Branding bar. A child {@link cork-branding-bar} is assigned here automatically.
  * @slot nav-lite - Inline main menu in the header bar, shown on larger screens in place of the menu tray toggle. A child {@link cork-nav-lite} is assigned here automatically.
+ * @slot nav-icons - Icon-only links in the header bar, before the UC Davis logo, e.g. for an account. A child {@link cork-nav-icons} is assigned here automatically.
  * @example <caption>Import</caption>
  * import '@ucd-lib/cork-theme/elements/cork-header';
  *
@@ -161,6 +164,10 @@ export default class CorkHeader extends LitElement {
     this._onWindowResize = this._onWindowResize.bind(this);
     this._onWindowScroll = this._onWindowScroll.bind(this);
     this.addEventListener('cork-nav-tray-close-request', this._onNavTrayCloseRequest.bind(this));
+    this.addEventListener('cork-header-icon-update', () => this.requestUpdate());
+    // a slotted cork-nav-icons' icons decide whether its divider shows
+    this.addEventListener('cork-nav-icons-update', () => this.requestUpdate());
+    this.addEventListener('cork-nav-items-update', () => this.requestUpdate());
 
     this.ctl = {
       mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation),
@@ -175,6 +182,8 @@ export default class CorkHeader extends LitElement {
      * @property {SlottedComponent} search - The search slot, for a cork-search-tray or cork-search-form.
      * @property {SlottedComponent} quickLinks - The quick-links slot, for a cork-quick-links.
      * @property {SlottedComponent} brandingBar - The branding-bar slot, for a cork-branding-bar.
+     * @property {SlottedComponent} navLite - The nav-lite slot, for a cork-nav-lite.
+     * @property {SlottedComponent} navIcons - The nav-icons slot, for a cork-nav-icons.
      */
     this._slottedComponents = {
       primaryNav: {
@@ -219,6 +228,14 @@ export default class CorkHeader extends LitElement {
         corkComponentName: 'cork-nav-lite',
         defaultAttributes: {
           label: 'Main Menu'
+        }
+      },
+      navIcons: {
+        name: 'nav-icons',
+        ele: null,
+        corkComponentName: 'cork-nav-icons',
+        defaultAttributes: {
+          label: 'Header links'
         }
       }
     };

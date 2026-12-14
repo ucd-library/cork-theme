@@ -1,0 +1,17 @@
+//------------------------------------
+//  Quick links icons
+//------------------------------------
+
+// Lines the home-site icons up with the link text in every browser. Firefox drew them slightly high.
+// Campus's has-icon mixin (used by .nav-quicklinks--home-site in sass/4_component/_nav-quicklinks.scss, and for buttons in
+// _nav-quicklinks-buttons.scss) centers the icon and the text with align-items: center, which compares the heights of their
+// font boxes. Proxima Nova's font boxes differ by browser: its hhea and OS/2 typo metrics disagree (ascent 1079 vs 790), and
+// Chrome and Firefox don't pick the same set, so the text's center moves. Aligning on the shared baseline doesn't depend on
+// those metrics, and matches what Chrome shows with center. Same fix as _pager-icons.scss.
+
+.nav-quicklinks--home-site {
+  a,
+  button {
+    align-items: baseline;
+  }
+}

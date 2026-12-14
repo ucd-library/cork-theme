@@ -1284,7 +1284,7 @@
               "name": "search"
             },
             {
-              "description": "Quick links section. A child {@link cork-quick-links} is assigned here automatically.",
+              "description": "Quick links section. A child {@link cork-quick-links} is assigned here automatically. Its header icon, if it has one, replaces the lightning bolt on the quick links toggle buttons and the tray's accent (see its header-icon slot).",
               "name": "quick-links"
             },
             {
@@ -1294,6 +1294,10 @@
             {
               "description": "Inline main menu in the header bar, shown on larger screens in place of the menu tray toggle. A child {@link cork-nav-lite} is assigned here automatically.",
               "name": "nav-lite"
+            },
+            {
+              "description": "Icon-only links in the header bar, before the UC Davis logo, e.g. for an account. A child {@link cork-nav-icons} is assigned here automatically.",
+              "name": "nav-icons"
             }
           ],
           "members": [
@@ -1395,7 +1399,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Overrides the quick links tray's accent (top left outline) image. Attribute: nav-tray-quicklinks-accent-image-url.",
+              "description": "Overrides the quick links tray's accent (top left outline) image, including one made from the quick links' header icon. Attribute: nav-tray-quicklinks-accent-image-url.",
               "attribute": "nav-tray-quicklinks-accent-image-url"
             },
             {
@@ -1524,7 +1528,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Overrides the quick links tray's accent (top left outline) image. Attribute: nav-tray-quicklinks-accent-image-url.",
+              "description": "Overrides the quick links tray's accent (top left outline) image, including one made from the quick links' header icon. Attribute: nav-tray-quicklinks-accent-image-url.",
               "fieldName": "navTrayQuicklinksAccentImageUrl"
             },
             {
@@ -1749,125 +1753,6 @@
           "declaration": {
             "name": "CorkImageGallery",
             "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-markdown/cork-markdown.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
-          "name": "CorkMarkdown",
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-markdown'",
-                  "description": "Tag name to register. Default: 'cork-markdown'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "markdown",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "attribute": "markdown"
-            },
-            {
-              "kind": "field",
-              "name": "markedOptions",
-              "privacy": "public",
-              "type": {
-                "text": "Object|Object[]"
-              },
-              "default": "{}",
-              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
-            },
-            {
-              "kind": "field",
-              "name": "headingIdPrefix",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "attribute": "heading-id-prefix"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "markdown",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "fieldName": "markdown"
-            },
-            {
-              "name": "heading-id-prefix",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "fieldName": "headingIdPrefix"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "MainDomElementMixin",
-              "package": "@ucd-lib/cork-theme/utils/mixins"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-markdown"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-markdown",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
           }
         }
       ]
@@ -2127,6 +2012,125 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-markdown/cork-markdown.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
+          "name": "CorkMarkdown",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-markdown'",
+                  "description": "Tag name to register. Default: 'cork-markdown'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "markdown",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "attribute": "markdown"
+            },
+            {
+              "kind": "field",
+              "name": "markedOptions",
+              "privacy": "public",
+              "type": {
+                "text": "Object|Object[]"
+              },
+              "default": "{}",
+              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "headingIdPrefix",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "attribute": "heading-id-prefix"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "fieldName": "markdown"
+            },
+            {
+              "name": "heading-id-prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "fieldName": "headingIdPrefix"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-markdown"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-markdown",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-nav-footer/cork-nav-footer.js",
       "declarations": [
         {
@@ -2349,6 +2353,254 @@
           "declaration": {
             "name": "CorkNavFooter",
             "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-nav-icons/cork-nav-icons.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Icon-only links or buttons, shown in the cork-header bar, e.g. for an account or a basket. Add it as a child of the\n{@link cork-header } element, which puts them between the inline menu and the UC Davis logo, with a divider.\n\nEach link or button needs an icon: a cork-icon, a Font Awesome icon (in its SVG+JS mode, which swaps it for an svg), or an svg.\nItems without one aren't shown. Only the icon is shown: the link's text becomes its accessible name, so write it as you'd want it read.\nWhen the header bar shrinks on scroll, the icons shrink too, and the UC Davis logo is hidden to make room.",
+          "name": "CorkNavIcons",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements, each with an icon. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats, including icons.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "hasIcons",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "readonly": true,
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Read only. Whether any item has an icon, and so is shown. cork-header hides the links' divider without any."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-icons'",
+                  "description": "Tag name to register. Default: 'cork-nav-icons'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Header links'",
+              "description": "Label for the links, used as the nav's aria-label. Default: 'Header links'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Header links'",
+              "description": "Label for the links, used as the nav's aria-label. Default: 'Header links'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-icons"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavIcons",
+            "module": "package/elements/cork-nav-icons/cork-nav-icons.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-icons",
+          "declaration": {
+            "name": "CorkNavIcons",
+            "module": "package/elements/cork-nav-icons/cork-nav-icons.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-nav-sub/cork-nav-sub.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A sub menu, rendered as a drill-down, with an optional title above it.",
+          "name": "CorkNavSub",
+          "slots": [
+            {
+              "description": "Title and menu. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute (optionally a level, e.g. data-heading=\"h2\", for that level's look), optionally wrapping a link or button. See {@link HeadingController}. The menu is a ul/ol of li elements, nested for sub menus. See {@link NavController} for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-sub'",
+                  "description": "Tag name to register. Default: 'cork-nav-sub'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "navAriaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
+              "attribute": "nav-aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "autoHeight",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
+              "attribute": "auto-height"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true, autoHeightHostProperty: 'autoHeight' }), heading: new HeadingController(this) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered menu link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            },
+            {
+              "description": "Fired when a linked title is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "nav-aria-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
+              "fieldName": "navAriaLabel"
+            },
+            {
+              "name": "auto-height",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
+              "fieldName": "autoHeight"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-sub"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavSub",
+            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-sub",
+          "declaration": {
+            "name": "CorkNavSub",
+            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
           }
         }
       ]
@@ -2786,145 +3038,6 @@
           "declaration": {
             "name": "CorkNavSubPopover",
             "module": "package/elements/cork-nav-sub-popover/cork-nav-sub-popover.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-sub/cork-nav-sub.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A sub menu, rendered as a drill-down, with an optional title above it.",
-          "name": "CorkNavSub",
-          "slots": [
-            {
-              "description": "Title and menu. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute (optionally a level, e.g. data-heading=\"h2\", for that level's look), optionally wrapping a link or button. See {@link HeadingController}. The menu is a ul/ol of li elements, nested for sub menus. See {@link NavController} for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-sub'",
-                  "description": "Tag name to register. Default: 'cork-nav-sub'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "navAriaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
-              "attribute": "nav-aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "autoHeight",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
-              "attribute": "auto-height"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true, autoHeightHostProperty: 'autoHeight' }), heading: new HeadingController(this) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered menu link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            },
-            {
-              "description": "Fired when a linked title is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "nav-aria-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Submenu' if there's no title. Attribute: nav-aria-label.",
-              "fieldName": "navAriaLabel"
-            },
-            {
-              "name": "auto-height",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On wide screens, makes the drill-down as tall as its first menu level, following changes to that menu's size. On narrow screens its height is auto. Attribute: auto-height.",
-              "fieldName": "autoHeight"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-sub"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavSub",
-            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-sub",
-          "declaration": {
-            "name": "CorkNavSub",
-            "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
           }
         }
       ]
@@ -3694,6 +3807,126 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
+          "name": "CorkPrimaryNav",
+          "slots": [
+            {
+              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-primary-nav'",
+                  "description": "Tag name to register. Default: 'cork-primary-nav'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-primary-nav"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-primary-nav",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-percentage-counter/cork-percentage-counter.js",
       "declarations": [
         {
@@ -3838,126 +4071,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
-          "name": "CorkPrimaryNav",
-          "slots": [
-            {
-              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-primary-nav'",
-                  "description": "Tag name to register. Default: 'cork-primary-nav'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-primary-nav"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-primary-nav",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-quick-links/cork-quick-links.js",
       "declarations": [
         {
@@ -3966,11 +4079,25 @@
           "name": "CorkQuickLinks",
           "slots": [
             {
+              "description": "An icon that replaces campus's lightning bolt in {@link cork-header}: on the quick links toggle buttons, and as the tray's accent. Not rendered. A child cork-icon, svg, or Font Awesome icon is assigned here automatically. Font Awesome needs its SVG+JS mode, which swaps the icon for an svg. Most of the accent sits behind the tray's links, and icons differ in shape, so tune it per icon with the header-icon-accent-* attributes until enough of it shows. Changing the icon in place, e.g. a cork-icon's icon attribute, isn't noticed: replace the element, or call updateHeaderIcon().",
+              "name": "header-icon"
+            },
+            {
               "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
               "name": ""
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "updateHeaderIcon",
+              "return": {
+                "type": {
+                  "text": "Promise<Object|null>"
+                }
+              },
+              "description": "Reads the header-icon slot's icon, and sets headerIconImages from it: the icon as a data URI, and the tray accent\nmade from it (see headerIconAccent). Fires cork-header-icon-update if they changed. Called for you when the children or\nheaderIconAccent change; call it after changing the icon in place, e.g. a cork-icon's icon attribute."
+            },
             {
               "kind": "method",
               "name": "define",
@@ -4004,7 +4131,7 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ nav: new NavController(this) }"
+              "default": "{ nav: new NavController(this), mutationObserver: new MutationObserverController(this, { childList: true }, this._onChildListMutation) }"
             },
             {
               "kind": "field",
@@ -4036,11 +4163,98 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
+              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site. An icon in one of those links' markup (a cork-icon, Font Awesome SVG+JS icon, or svg; see {@link NavController}) replaces its campus icon.",
               "attribute": "home-site"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccent",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'outline'",
+              "description": "How the header icon is drawn as the quick links tray's top left accent: 'outline' (the default, like campus's lightning bolt) or 'fill' (the solid icon, fainter). Attribute: header-icon-accent.",
+              "attribute": "header-icon-accent"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconImages",
+              "type": {
+                "text": "Object|null"
+              },
+              "default": "null",
+              "description": "Read only. The header icon as CSS url() values, or null without one: toggle (the tray's toggle button icon) and accent (the tray's accent). Set when the icon is read, before cork-header-icon-update fires."
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentRotate",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Degrees to turn the accent, clockwise. Default: -25, so a compact icon sweeps across the tray's corner like campus's bolt; 0 leaves it upright. Attribute: header-icon-accent-rotate.",
+              "attribute": "header-icon-accent-rotate"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentScale",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much bigger to draw the accent, e.g. 1.5. Default: 1. Attribute: header-icon-accent-scale.",
+              "attribute": "header-icon-accent-scale"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentX",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Moves the accent right (or left, if negative), as a percentage of its width. Default: 0. Attribute: header-icon-accent-x.",
+              "attribute": "header-icon-accent-x"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentY",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "Moves the accent down (or up, if negative), as a percentage of its height. Default: 0. Attribute: header-icon-accent-y.",
+              "attribute": "header-icon-accent-y"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentOpacity",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The accent's opacity, 0 to 1. Default: .3 for outline, .12 for fill. Attribute: header-icon-accent-opacity.",
+              "attribute": "header-icon-accent-opacity"
+            },
+            {
+              "kind": "field",
+              "name": "headerIconAccentStrokeWidth",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The outline's width, as a percentage of the icon's size. Default: 2.5. Attribute: header-icon-accent-stroke-width.",
+              "attribute": "header-icon-accent-stroke-width"
             }
           ],
           "events": [
+            {
+              "name": "cork-header-icon-update",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the header icon's images change, with them in detail.images (see headerIconImages). Bubbles and is composed, for {@link cork-header}."
+            },
             {
               "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
               "name": "cork-nav-item-click"
@@ -4080,8 +4294,65 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site.",
+              "description": "Adds the ucdavis home site's icons to the first three links. Attribute: home-site. An icon in one of those links' markup (a cork-icon, Font Awesome SVG+JS icon, or svg; see {@link NavController}) replaces its campus icon.",
               "fieldName": "homeSite"
+            },
+            {
+              "name": "header-icon-accent",
+              "type": {
+                "text": "string"
+              },
+              "default": "'outline'",
+              "description": "How the header icon is drawn as the quick links tray's top left accent: 'outline' (the default, like campus's lightning bolt) or 'fill' (the solid icon, fainter). Attribute: header-icon-accent.",
+              "fieldName": "headerIconAccent"
+            },
+            {
+              "name": "header-icon-accent-rotate",
+              "type": {
+                "text": "number"
+              },
+              "description": "Degrees to turn the accent, clockwise. Default: -25, so a compact icon sweeps across the tray's corner like campus's bolt; 0 leaves it upright. Attribute: header-icon-accent-rotate.",
+              "fieldName": "headerIconAccentRotate"
+            },
+            {
+              "name": "header-icon-accent-scale",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much bigger to draw the accent, e.g. 1.5. Default: 1. Attribute: header-icon-accent-scale.",
+              "fieldName": "headerIconAccentScale"
+            },
+            {
+              "name": "header-icon-accent-x",
+              "type": {
+                "text": "number"
+              },
+              "description": "Moves the accent right (or left, if negative), as a percentage of its width. Default: 0. Attribute: header-icon-accent-x.",
+              "fieldName": "headerIconAccentX"
+            },
+            {
+              "name": "header-icon-accent-y",
+              "type": {
+                "text": "number"
+              },
+              "description": "Moves the accent down (or up, if negative), as a percentage of its height. Default: 0. Attribute: header-icon-accent-y.",
+              "fieldName": "headerIconAccentY"
+            },
+            {
+              "name": "header-icon-accent-opacity",
+              "type": {
+                "text": "number"
+              },
+              "description": "The accent's opacity, 0 to 1. Default: .3 for outline, .12 for fill. Attribute: header-icon-accent-opacity.",
+              "fieldName": "headerIconAccentOpacity"
+            },
+            {
+              "name": "header-icon-accent-stroke-width",
+              "type": {
+                "text": "number"
+              },
+              "description": "The outline's width, as a percentage of the icon's size. Default: 2.5. Attribute: header-icon-accent-stroke-width.",
+              "fieldName": "headerIconAccentStrokeWidth"
             }
           ],
           "superclass": {

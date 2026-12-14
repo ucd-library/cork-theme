@@ -3,6 +3,7 @@ import '@ucd-lib/cork-theme/elements/cork-primary-nav';
 import '@ucd-lib/cork-theme/elements/cork-search-form';
 import '@ucd-lib/cork-theme/elements/cork-quick-links';
 import '@ucd-lib/cork-theme/elements/cork-branding-bar';
+import '@ucd-lib/cork-theme/elements/cork-nav-icons';
 
 // Starting markup for the cork-header demo
 export default `
@@ -26,6 +27,10 @@ export default `
     <a href="#">Give</a>
     <a href="#">Contact</a>
   </cork-quick-links>
+  <cork-nav-icons>
+    <a href="#"><cork-icon icon="fas.circle-user"></cork-icon>My library account</a>
+    <a href="#"><cork-icon icon="fas.heart"></cork-icon>Favorites</a>
+  </cork-nav-icons>
   <cork-branding-bar></cork-branding-bar>
 </cork-header>
 `;

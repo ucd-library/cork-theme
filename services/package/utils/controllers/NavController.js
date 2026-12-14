@@ -1,9 +1,13 @@
 import MutationObserverController from './MutationObserverController.js';
+import { cssUrl, getIconSvg, svgToDataUri } from '../assets/index.js';
+import { ICON_SELECTOR } from '../slots/index.js';
 
 import { renderItem, renderDrillDown, drillDownStyles } from './NavController.tpl.js';
 
 // Marks the active item, on its li or its link/button
 const ACTIVE_ATTRIBUTE = 'data-active';
+// An item's icon: a cork-icon, Font Awesome, or any svg
+const NAV_ICON_SELECTOR = `${ICON_SELECTOR}, svg`;
 
 /**
  * @typedef {Object} NavItem
@@ -18,6 +22,12 @@ const ACTIVE_ATTRIBUTE = 'data-active';
  * @property {NavItem[]} subItems - Child items.
  * @property {Number[]} navPosition - Index at each level of the tree, from the top. e.g. [0, 2] is the third sub item of the first item.
  * @property {HTMLElement|null} ele - The light DOM link/button that supplied the title, or null.
+ * @property {HTMLElement|null} iconEle - The item's light DOM icon, or null: the first cork-icon, Font Awesome icon, or svg that's a direct
+ * child of its link/button, or else of its li. Its text, e.g. an svg's title, isn't part of the item's title.
+ * @property {Object|null} icon - The icon, read from iconEle after parsing, or null until then, or if it has no SVG (e.g. a Font Awesome
+ * <i> before Font Awesome's SVG+JS swaps it for an svg).
+ * @property {String} icon.svg - The icon's SVG markup.
+ * @property {String} icon.image - The icon as a CSS url() data URI. item.render sets it as --cork-nav-item-icon on the rendered element.
  * @property {Function} click - Click listener for the item's shadow DOM button or link, e.g. @click=${item.click}. Wired up by item.render. Takes the click event.
  *
  * - Fires cork-nav-item-click from the host, with the item and the click event.
@@ -47,6 +57,8 @@ const ACTIVE_ATTRIBUTE = 'data-active';
  * @property {NavItem[]} navItems - The parsed items
  * 
  * @event cork-nav-items-update - Fired when the navItems are parsed, e.g. on host connection or light DOM mutation. Not fired by copyNavItems.
+ * @event cork-nav-icons-update - Fired when the items' icons have been read after a parse (see NavItem's icon), with detail.navItems.
+ * Only fired if an item has an icon. Bubbles and is composed.
  * @event cork-nav-item-click - Fired from the host when an item's rendered button or link is clicked (see NavItem's click). Bubbles and is composed.
  *
  * - detail.navItem: the item. For items copied with copyNavItems, the copy, whose ele is still the original light DOM element.
@@ -96,6 +108,17 @@ const ACTIVE_ATTRIBUTE = 'data-active';
  *   </ul>
  * </my-nav>
  *
+ * @example <caption>Light DOM markup - icons</caption>
+ * <!-- a cork-icon, Font Awesome SVG+JS icon, or svg in the link/button (or its li) becomes the item's icon.
+ *      item.render sets it as --cork-nav-item-icon, for the host's styles to draw, e.g. as a mask -->
+ * <my-nav>
+ *   <a href="/hours"><cork-icon icon="fas.clock"></cork-icon>Hours</a>
+ *   <a href="/give"><i class="fa-solid fa-gift"></i>Give</a>
+ *   <ul>
+ *     <li><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg><a href="/shelf">The shelf</a></li>
+ *   </ul>
+ * </my-nav>
+ *
  * @example <caption>Light DOM markup - marking the active item</caption>
  * <!-- data-active goes on the li or on its link/button. Active items get aria-current and opts.activeClass when rendered -->
  * <my-nav>
@@ -128,6 +151,9 @@ export default class NavController {
     this.setChildHeight = opts.setChildHeight || false;
     this.autoHeightHostProperty = opts.autoHeightHostProperty;
     this._onKeydown = this._onKeydown.bind(this);
+    // icons already read, by light DOM icon element, so a reparse doesn't flash the host's default icons
+    this._iconCache = new WeakMap();
+    this._iconRead = 0;
     this.renderDrillDown = renderDrillDown.bind(this);
 
     host.addController(this);
@@ -139,7 +165,7 @@ export default class NavController {
         subtree: true,
         characterData: true,
         attributes: true,
-        attributeFilter: [this.fieldAttribute, 'href', 'target', 'disabled', 'link-text', 'aria-label', ACTIVE_ATTRIBUTE]
+        attributeFilter: [this.fieldAttribute, 'href', 'target', 'disabled', 'link-text', 'aria-label', 'icon', ACTIVE_ATTRIBUTE]
       },
       this._onMutation.bind(this)
     );
@@ -286,6 +312,7 @@ export default class NavController {
   _onMutation(){
     if ( this.noParseHostProperty && this.host[this.noParseHostProperty] ) return;
     this.navItems = this.parse();
+    this._readIcons(this.navItems);
     this.host.requestUpdate();
     const detail = { navItems: this.navItems };
     if ( this.host[this.hostFocusedCoordinatesProperty] ) {
@@ -302,6 +329,50 @@ export default class NavController {
     const items = this._parseHostChildren();
     this._setNavPositions(items);
     return items;
+  }
+
+  /**
+   * @description Reads the icon of each item that has an iconEle, setting item.icon, then requests a host update and fires
+   * cork-nav-icons-update. Icons read before, for the same element and markup, are set at once. A newer call stops an older one.
+   * @param {NavItem[]} items - Top level items. Their sub items are read too.
+   * @returns {Promise<void>}
+   */
+  async _readIcons(items){
+    const read = ++this._iconRead;
+    const flat = [];
+    const addItems = list => list.forEach(item => { flat.push(item); addItems(item.subItems); });
+    addItems(items);
+    const withIcons = flat.filter(item => item.iconEle);
+    if ( !withIcons.length ) return;
+
+    const toRead = [];
+    for ( const item of withIcons ) {
+      const cached = this._iconCache.get(item.iconEle);
+      if ( cached?.markup === item.iconEle.outerHTML ) {
+        item.icon = cached.icon;
+      } else {
+        toRead.push(item);
+      }
+    }
+
+    await Promise.all(toRead.map(async item => {
+      const markup = item.iconEle.outerHTML;
+      let icon = null;
+      try {
+        const svg = await getIconSvg(item.iconEle);
+        if ( svg ) icon = { svg, image: cssUrl(svgToDataUri(svg)) };
+      } catch (e) {
+        icon = null;
+      }
+      if ( read !== this._iconRead ) return;
+      item.icon = icon;
+      if ( icon ) this._iconCache.set(item.iconEle, { markup, icon });
+      this.host.requestUpdate();
+    }));
+
+    if ( read !== this._iconRead ) return;
+    this.host.requestUpdate();
+    this.host.dispatchEvent(new CustomEvent('cork-nav-icons-update', { detail: { navItems: this.navItems }, bubbles: true, composed: true }));
   }
 
   /**
@@ -377,12 +448,13 @@ export default class NavController {
     }
 
     const liActive = li.hasAttribute(ACTIVE_ATTRIBUTE);
+    const liIcon = this._getIconElement(li);
     const titleEle = this._getTitleElement(li);
     if ( titleEle ) {
       const linkProps = this._getLinkProperties(titleEle);
-      return this._makeItem({ ...linkProps, active: liActive || linkProps.active, fields, subItems });
+      return this._makeItem({ ...linkProps, iconEle: linkProps.iconEle || liIcon, active: liActive || linkProps.active, fields, subItems });
     }
-    return this._makeItem({ title: this._getOwnText(li), ariaLabel: li.getAttribute('aria-label'), active: liActive, fields, subItems });
+    return this._makeItem({ title: this._getOwnText(li), ariaLabel: li.getAttribute('aria-label'), iconEle: liIcon, active: liActive, fields, subItems });
   }
 
   /**
@@ -412,18 +484,55 @@ export default class NavController {
   /**
    * @description Reads the item properties that come from a link/button.
    * @param {HTMLElement} ele - An a/button element.
-   * @returns {Object} title, href, target, disabled, active, ariaLabel and ele.
+   * @returns {Object} title, href, target, disabled, active, ariaLabel, ele and iconEle.
    */
   _getLinkProperties(ele){
     return {
-      title: this._cleanText(ele.textContent),
+      title: this._cleanText(this._getText(ele)),
       href: ele.getAttribute('href'),
       target: ele.getAttribute('target'),
       disabled: ele.hasAttribute('disabled'),
       active: ele.hasAttribute(ACTIVE_ATTRIBUTE),
       ariaLabel: ele.getAttribute('aria-label'),
-      ele
+      ele,
+      iconEle: this._getIconElement(ele)
     };
+  }
+
+  /**
+   * @description Finds an item's icon: the first direct child of a link/button or li that's a cork-icon, Font Awesome icon, or svg,
+   * and isn't a field.
+   * @param {HTMLElement} ele - A link/button or li.
+   * @returns {HTMLElement|null}
+   */
+  _getIconElement(ele){
+    return Array.from(ele.children).find(child => child.matches(NAV_ICON_SELECTOR) && !this._isField(child)) || null;
+  }
+
+  /**
+   * @description Whether an element is an icon, whose text (e.g. an svg's title) isn't part of an item's title.
+   * @param {Element} ele - An element.
+   * @returns {Boolean}
+   */
+  _isIcon(ele){
+    return ele.matches(NAV_ICON_SELECTOR);
+  }
+
+  /**
+   * @description An element's text, as textContent, but leaving out icons.
+   * @param {Node} ele - An element.
+   * @returns {String}
+   */
+  _getText(ele){
+    let text = '';
+    for ( const node of Array.from(ele.childNodes) ) {
+      if ( node.nodeType === Node.TEXT_NODE ) {
+        text += node.nodeValue;
+      } else if ( node.nodeType === Node.ELEMENT_NODE && !this._isIcon(node) ) {
+        text += this._getText(node);
+      }
+    }
+    return text;
   }
 
   /**
@@ -436,7 +545,7 @@ export default class NavController {
   }
 
   /**
-   * @description Gets a li's own text, leaving out fields and nested lists.
+   * @description Gets a li's own text, leaving out fields, nested lists and icons.
    * @param {HTMLElement} li - A li element.
    * @returns {String}
    */
@@ -445,8 +554,8 @@ export default class NavController {
     for ( const node of Array.from(li.childNodes) ) {
       if ( node.nodeType === Node.TEXT_NODE ) {
         text += ` ${node.nodeValue}`;
-      } else if ( node.nodeType === Node.ELEMENT_NODE && !this._isField(node) && !this._isList(node) ) {
-        text += ` ${node.textContent}`;
+      } else if ( node.nodeType === Node.ELEMENT_NODE && !this._isField(node) && !this._isList(node) && !this._isIcon(node) ) {
+        text += ` ${this._getText(node)}`;
       }
     }
     return this._cleanText(text);
@@ -481,6 +590,8 @@ export default class NavController {
       subItems: [],
       navPosition: [],
       ele: null,
+      iconEle: null,
+      icon: null,
       renderedEles: {},
       ...props
     };
@@ -520,14 +631,17 @@ export default class NavController {
       fields: { ...navItem.fields },
       subItems: opts.copySubItems ? navItem.subItems.map(subItem => this._copyNavItem(subItem, opts)) : [],
       navPosition: [...navItem.navPosition],
-      ele: navItem.ele
+      ele: navItem.ele,
+      iconEle: navItem.iconEle,
+      icon: navItem.icon
     });
   }
 
   /**
    * @description Replaces navItems with copies of another controller's items, and requests a host update.
    *
-   * - The copies share no references with the originals, except ele, so clicks still pass through to the original light DOM buttons.
+   * - The copies share no references with the originals, except ele, so clicks still pass through to the original light DOM buttons,
+   *   and iconEle and icon. An icon read after copying isn't copied: copy again on cork-nav-icons-update.
    * - Use with opts.noParseHostProperty, so the host's own light DOM doesn't overwrite the copies.
    * @param {NavItem[]} navItems - The items to copy, e.g. otherController.navItems.
    * @param {Object} opts - Options.

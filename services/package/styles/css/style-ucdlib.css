@@ -11548,6 +11548,27 @@ layout-columns:not(:defined) {
   --fa: "\f06b";
 }
 
+.nav-quicklinks--home-site a,
+.nav-quicklinks--home-site button {
+  align-items: baseline;
+}
+
+.header__link:is(button) {
+  appearance: none;
+  box-sizing: content-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.header__link:is(button):disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
 .search-tray__common button {
   appearance: none;
   margin: 0;

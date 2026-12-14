@@ -34,7 +34,7 @@ A slotted component that opens in a nav tray can hook into it:
 | `navTrayMenuBackgroundImageUrl` | `String` | Overrides the menu tray's background image. Attribute: nav-tray-menu-background-image-url. |
 | `navTraySearchBackgroundImageUrl` | `String` | Overrides the search tray's background image. Attribute: nav-tray-search-background-image-url. |
 | `navTrayQuicklinksBackgroundImageUrl` | `String` | Overrides the quick links tray's main (bottom right) background image. Attribute: nav-tray-quicklinks-background-image-url. |
-| `navTrayQuicklinksAccentImageUrl` | `String` | Overrides the quick links tray's accent (top left outline) image. Attribute: nav-tray-quicklinks-accent-image-url. |
+| `navTrayQuicklinksAccentImageUrl` | `String` | Overrides the quick links tray's accent (top left outline) image, including one made from the quick links' header icon. Attribute: nav-tray-quicklinks-accent-image-url. |
 | `imageUrl` | `String` | Base URL of the theme's large images, e.g. '/images/cork-theme'. Passed to setImageCssCustomProperties(), so it sets the --cork-image-* properties for the whole document. Attribute: image-url. |
 | `fontUrl` | `String` | Base URL of the theme fonts, e.g. '/fonts/cork-theme'. Passed to setFontFaces(), so it loads the fonts for the whole document. Attribute: font-url. |
 | `noPageWidth` | `Boolean` | Stops the header from setting --page-width, e.g. if the app sets it itself. Attribute: no-page-width. |
@@ -48,9 +48,10 @@ A slotted component that opens in a nav tray can hook into it:
 | --- | --- |
 | `primary-nav` | Main menu. A child [`cork-primary-nav`](../elements/cork-primary-nav.md) is assigned here automatically. |
 | `search` | Search. A child [`cork-search-tray`](../elements/cork-search-tray.md) (form and common searches) or a bare [`cork-search-form`](../elements/cork-search-form.md) is assigned here automatically. |
-| `quick-links` | Quick links section. A child [`cork-quick-links`](../elements/cork-quick-links.md) is assigned here automatically. |
+| `quick-links` | Quick links section. A child [`cork-quick-links`](../elements/cork-quick-links.md) is assigned here automatically. Its header icon, if it has one, replaces the lightning bolt on the quick links toggle buttons and the tray's accent (see its header-icon slot). |
 | `branding-bar` | Branding bar. A child [`cork-branding-bar`](../elements/cork-branding-bar.md) is assigned here automatically. |
 | `nav-lite` | Inline main menu in the header bar, shown on larger screens in place of the menu tray toggle. A child [`cork-nav-lite`](../elements/cork-nav-lite.md) is assigned here automatically. |
+| `nav-icons` | Icon-only links in the header bar, before the UC Davis logo, e.g. for an account. A child [`cork-nav-icons`](../elements/cork-nav-icons.md) is assigned here automatically. |
 
 ## Methods
 

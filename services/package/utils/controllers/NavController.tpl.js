@@ -2,6 +2,7 @@ import { html, css } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ref } from 'lit/directives/ref.js';
+import { styleMap } from 'lit/directives/style-map.js';
 
 import navDrillCss from '@ucd-lib/cork-theme/styles/js/4_component/_nav-drill.css.js';
 import navPrimaryCss from '@ucd-lib/cork-theme/styles/js/4_component/_nav-primary.css.js';
@@ -42,6 +43,8 @@ export function drillDownStyles() {
  * @description Renders an item's own element for the host's shadow DOM: a button, anchor, or span.
  * Automatically wires up button and link clicks (to item.click) and relevant attributes, and records the element as item.renderedEles.item. Does not render sub items.
  * Active items (see NavItem's active) get aria-current: 'page' on links, 'true' on buttons.
+ * Items with an icon (see NavItem's icon) get it as the --cork-nav-item-icon custom property, a CSS url(), for the host's styles to draw,
+ * e.g. as a mask on a ::before.
  * Called by item.render.
  * @param {NavItem} item - The item.
  * @param {Object|String} opts - Options. A string is treated as opts.classes.
@@ -49,6 +52,9 @@ export function drillDownStyles() {
  * @param {Object} opts.typeClasses - Classes to apply by rendered element type, added to opts.classes.
  * Keys: button, a, span. Each value is a string or classMap object, e.g. { button: 'nav-drill__button', span: 'nav-drill__nolink' }
  * @param {String|Object} opts.activeClass - Classes to add if the item is active: a space-separated string, or a classMap object, e.g. 'tabs__item--active'.
+ * @param {String|Object} opts.iconClass - Classes to add if the item has an icon: a space-separated string, or a classMap object.
+ * @param {Boolean} opts.iconOnly - Renders no visible title, e.g. for an item drawn as just its icon. The title becomes the element's
+ * aria-label, unless the item has its own aria-label, so it still has a name. Default: false
  * @param {TemplateResult} opts.suffixTemplate - An optional template to add directly after the item text
  * @returns {TemplateResult}
  */
@@ -57,14 +63,18 @@ export function renderItem(item, opts={}){
   const eleType = item.ele?.matches('button') ? 'button' : item.href ? 'a' : 'span';
 
   // ifDefined can't be combined with Lit's native classMap, so convert objects to strings here
-  const classes = [opts.classes, opts.typeClasses?.[eleType], item.active ? opts.activeClass : null]
+  const hasIcon = !!item.icon?.image;
+  const classes = [opts.classes, opts.typeClasses?.[eleType], item.active ? opts.activeClass : null, hasIcon ? opts.iconClass : null]
     .map(c => c && typeof c === 'object' ? Object.entries(c).filter(([, on]) => on).map(([name]) => name).join(' ') : (c || ''))
     .join(' ');
 
-  const ariaLabel = ifDefined(item.ariaLabel ?? undefined);
+  const ariaLabel = ifDefined(item.ariaLabel ?? ((opts.iconOnly && item.title) || undefined));
+  const title = opts.iconOnly ? '' : item.title;
   const ariaCurrent = ifDefined(item.active ? (eleType === 'a' ? 'page' : 'true') : undefined);
   const classAtr = ifDefined(classes.trim().replace(/\s+/g, ' ') || undefined);
   const eleRef = ref(ele => { item.renderedEles.item = ele; });
+  // the item's icon, for the host's styles to draw (see NavItem's icon)
+  const style = styleMap({ '--cork-nav-item-icon': hasIcon ? item.icon.image : undefined });
 
   if ( eleType === 'button' ) {
     return html`
@@ -72,10 +82,11 @@ export function renderItem(item, opts={}){
         ${eleRef}
         type="button"
         class=${classAtr}
+        style=${style}
         aria-label=${ariaLabel}
         aria-current=${ariaCurrent}
         ?disabled=${item.disabled}
-        @click=${item.click}>${item.title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</button>`;
+        @click=${item.click}>${title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</button>`;
   }
   if ( eleType === 'a' ) {
     return html`
@@ -84,11 +95,12 @@ export function renderItem(item, opts={}){
         href=${item.href}
         target=${ifDefined(item.target ?? undefined)}
         class=${classAtr}
+        style=${style}
         aria-label=${ariaLabel}
         aria-current=${ariaCurrent}
-        @click=${item.click}>${item.title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</a>`;
+        @click=${item.click}>${title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</a>`;
   }
-  return html`<span ${eleRef} class=${classAtr}>${item.title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</span>`;
+  return html`<span ${eleRef} class=${classAtr} style=${style}>${title}${opts.suffixTemplate ? opts.suffixTemplate : html``}</span>`;
 }
 
 /**

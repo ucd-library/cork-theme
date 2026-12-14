@@ -43,6 +43,7 @@ function renderHeader(){
               <ul>
                 <li><a href='/elements/cork-primary-nav'>Primary Nav</a></li>
                 <li><a href='/elements/cork-nav-lite'>Lite Nav</a></li>
+                <li><a href='/elements/cork-nav-icons'>Nav Icons</a></li>
                 <li><a href='/elements/cork-search-tray'>Search Tray</a></li>
                 <li><a href='/elements/cork-search-form'>Search Form</a></li>
                 <li><a href='/elements/cork-quick-links'>Quick Links</a></li>
@@ -113,12 +114,12 @@ function renderHeader(){
       </ul>
     </cork-primary-nav>
     <cork-quick-links highlight two-columns header-component-label="Extensions">
+      <cork-icon icon="fas.puzzle-piece"></cork-icon>
       <a href="/extensions/cork-app-utils">Cork App Utils</a>
       <a href="/extensions/cork-app-state">Cork App State</a>
       <a href="/extensions/cork-icon">Cork Icon</a>
       <a href="/extensions/cork-app-build">Cork App Build</a>
       <a href="/extensions/spa-router-middleware">SPA Middleware</a>
-      <a href="#">Other Stuff</a>
     </cork-quick-links>
     <cork-branding-bar slogan="Cork Theme"></cork-branding-bar>
   </cork-header>

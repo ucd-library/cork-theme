@@ -41,6 +41,7 @@ See examples for supported light DOM markup formats.
 | Name | Description |
 | --- | --- |
 | `cork-nav-items-update` | Fired when the navItems are parsed, e.g. on host connection or light DOM mutation. Not fired by copyNavItems. |
+| `cork-nav-icons-update` | Fired when the items' icons have been read after a parse (see NavItem's icon), with detail.navItems. Only fired if an item has an icon. Bubbles and is composed. |
 | `cork-nav-item-click` | Fired from the host when an item's rendered button or link is clicked (see NavItem's click). Bubbles and is composed.<br><br>• detail.navItem: the item. For items copied with copyNavItems, the copy, whose ele is still the original light DOM element.<br>• detail.originalEvent: the click event, e.g. to call preventDefault() on a link for an SPA router. |
 
 ## Methods
@@ -88,7 +89,8 @@ Returns the item at a position in the tree.
 
 Replaces navItems with copies of another controller's items, and requests a host update.
 
-- The copies share no references with the originals, except ele, so clicks still pass through to the original light DOM buttons.
+- The copies share no references with the originals, except ele, so clicks still pass through to the original light DOM buttons,
+  and iconEle and icon. An icon read after copying isn't copied: copy again on cork-nav-icons-update.
 - Use with opts.noParseHostProperty, so the host's own light DOM doesn't overwrite the copies.
 
 | Param | Type | Description |
@@ -119,6 +121,8 @@ Styles for a drill-down navigation.
 Renders an item's own element for the host's shadow DOM: a button, anchor, or span.
 Automatically wires up button and link clicks (to item.click) and relevant attributes, and records the element as item.renderedEles.item. Does not render sub items.
 Active items (see NavItem's active) get aria-current: 'page' on links, 'true' on buttons.
+Items with an icon (see NavItem's icon) get it as the --cork-nav-item-icon custom property, a CSS url(), for the host's styles to draw,
+e.g. as a mask on a ::before.
 Called by item.render.
 
 | Param | Type | Description |
@@ -128,6 +132,8 @@ Called by item.render.
 | `opts.classes` | `String\|Object` | Classes to apply: a space-separated string, or a classMap object. |
 | `opts.typeClasses` | `Object` | Classes to apply by rendered element type, added to opts.classes. Keys: button, a, span. Each value is a string or classMap object, e.g. { button: 'nav-drill__button', span: 'nav-drill__nolink' } |
 | `opts.activeClass` | `String\|Object` | Classes to add if the item is active: a space-separated string, or a classMap object, e.g. 'tabs__item--active'. |
+| `opts.iconClass` | `String\|Object` | Classes to add if the item has an icon: a space-separated string, or a classMap object. |
+| `opts.iconOnly` | `Boolean` | Renders no visible title, e.g. for an item drawn as just its icon. The title becomes the element's aria-label, unless the item has its own aria-label, so it still has a name. Default: false |
 | `opts.suffixTemplate` | `TemplateResult` | An optional template to add directly after the item text |
 
 **Returns:** `TemplateResult`
@@ -190,6 +196,20 @@ ${this.ctl.nav.renderDrillDown()}
 </my-nav>
 ```
 
+**Light DOM markup - icons**
+
+```html
+<!-- a cork-icon, Font Awesome SVG+JS icon, or svg in the link/button (or its li) becomes the item's icon.
+     item.render sets it as --cork-nav-item-icon, for the host's styles to draw, e.g. as a mask -->
+<my-nav>
+  <a href="/hours"><cork-icon icon="fas.clock"></cork-icon>Hours</a>
+  <a href="/give"><i class="fa-solid fa-gift"></i>Give</a>
+  <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg><a href="/shelf">The shelf</a></li>
+  </ul>
+</my-nav>
+```
+
 **Light DOM markup - marking the active item**
 
 ```html
@@ -224,6 +244,10 @@ Used by the NavController to represent a navigation item, which may be a link, b
 | `subItems` | `NavItem[]` | Child items. |
 | `navPosition` | `Number[]` | Index at each level of the tree, from the top. e.g. [0, 2] is the third sub item of the first item. |
 | `ele` | `HTMLElement\|null` | The light DOM link/button that supplied the title, or null. |
+| `iconEle` | `HTMLElement\|null` | The item's light DOM icon, or null: the first cork-icon, Font Awesome icon, or svg that's a direct child of its link/button, or else of its li. Its text, e.g. an svg's title, isn't part of the item's title. |
+| `icon` | `Object\|null` | The icon, read from iconEle after parsing, or null until then, or if it has no SVG (e.g. a Font Awesome &lt;i> before Font Awesome's SVG+JS swaps it for an svg). |
+| `icon.svg` | `String` | The icon's SVG markup. |
+| `icon.image` | `String` | The icon as a CSS url() data URI. item.render sets it as --cork-nav-item-icon on the rendered element. |
 | `click` | `Function` | Click listener for the item's shadow DOM button or link, e.g. @click=\${item.click}. Wired up by item.render. Takes the click event.<br><br>• Fires cork-nav-item-click from the host, with the item and the click event.<br>• For button items, then passes the click through to the light DOM button, so its listeners run.<br>• Links aren't passed through: they rely on their shadow DOM href, so listeners on a light DOM link don't run. Use cork-nav-item-click instead. |
 | `render` | `Function` | Renders the item's own link/button (not its sub items) for the host's shadow DOM, e.g. \${item.render({classes: 'menu__link'})}.<br><br>Takes an opts object, where opts.classes is a class string or a classMap object, or just a class string, e.g. \${item.render('menu__link')}. opts.activeClass is added if the item is active, e.g. \${item.render({ classes: 'tabs__item', activeClass: 'tabs__item--active' })}. See renderItem for all options. |
 | `matchesCoordinates` | `Function` | Takes a navPosition (e.g. [1, 0, 2]). Returns true if the item is at exactly that position. |

@@ -5,7 +5,7 @@
 Utility functions for managing theme assets, such as images and fonts.
 
 ```js
-import { cssUrl, optionalCssUrl, setImageCssCustomProperties, setFontFaces } from '@ucd-lib/cork-theme/utils/assets';
+import { cssUrl, optionalCssUrl, getIconSvg, svgToDataUri, svgToAccent, setImageCssCustomProperties, setFontFaces } from '@ucd-lib/cork-theme/utils/assets';
 import { copyImages, copyFonts } from '@ucd-lib/cork-theme/utils/assets/copy.js';
 ```
 
@@ -13,6 +13,9 @@ import { copyImages, copyFonts } from '@ucd-lib/cork-theme/utils/assets/copy.js'
 
 - [cssUrl(url)](#cssurlurl)
 - [optionalCssUrl(url)](#optionalcssurlurl)
+- [getIconSvg(ele)](#geticonsvgele)
+- [svgToDataUri(svg)](#svgtodataurisvg)
+- [svgToAccent(svg, opts)](#svgtoaccentsvg-opts)
 - [setImageCssCustomProperties(host, opts)](#setimagecsscustompropertieshost-opts)
 - [setFontFaces(host, opts)](#setfontfaceshost-opts)
 - [copyImages(dest, opts)](#copyimagesdest-opts)
@@ -39,6 +42,82 @@ so the document's value applies.
 | `url` | `String` | Override image URL, if any. |
 
 **Returns:** `String\|undefined` - e.g. 'url("/images/bar.webp")', or undefined if no URL.
+
+## getIconSvg(ele)
+
+Gets an icon element's SVG, for use as an image, e.g. with svgToDataUri(). Reads:
+- an svg element, including the one Font Awesome's SVG+JS mode swaps an &lt;i class="fa-…"> for;
+- a cork-icon, via its getIconData() method, whatever its fetch-strategy, so it works for an icon that's never shown.
+  cork-theme doesn't import cork-icon: the element is duck-typed, and waited for if it isn't defined yet;
+- any element with an svg in its shadow root, e.g. ucdlib-icon.
+
+A Font Awesome &lt;i> that hasn't been swapped yet (or webfont Font Awesome, which never is) has no SVG, and returns null.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `ele` | `Element` | The icon element. |
+
+**Returns:** `Promise<String\|null>` - The SVG markup, or null if there isn't one.
+
+### Examples
+
+```js
+import { getIconSvg } from '@ucd-lib/cork-theme/utils/assets';
+
+const svg = await getIconSvg(document.querySelector('cork-icon[icon="fas.book"]'));
+```
+
+## svgToDataUri(svg)
+
+Converts SVG markup to a base64 data URI, for a CSS url(), e.g. with cssUrl().
+The svg gets the SVG namespace, which an image needs, if the markup doesn't have it.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `svg` | `String\|SVGSVGElement` | SVG markup or element. |
+
+**Returns:** `String` - e.g. 'data:image/svg+xml;base64,PHN2Zy…'
+
+### Examples
+
+```js
+import { cssUrl, getIconSvg, svgToDataUri } from '@ucd-lib/cork-theme/utils/assets';
+
+const svg = await getIconSvg(iconElement);
+element.style.setProperty('--my-icon', cssUrl(svgToDataUri(svg)));
+```
+
+## svgToAccent(svg, opts)
+
+Makes the quick links tray's accent image from an icon's SVG, as campus does with its lightning bolt:
+the icon, in white and faint, turned, scaled up and cropped off the top left. Any fill or stroke colours in the icon are replaced.
+The defaults suit most compact icons; each icon's shape differs, so tune it with the options below until enough of it shows around the tray's links.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `svg` | `String\|SVGSVGElement` | The icon's SVG markup or element. Needs a viewBox, which icons have. |
+| `opts` | `Object` | Options. |
+| `opts.style` | `String` | 'outline' (the default: the icon's edges, like campus's) or 'fill' (the solid icon). |
+| `opts.color` | `String` | The colour. Default: 'white'. |
+| `opts.opacity` | `Number` | The opacity. Default: .3 for outline, .12 for fill. |
+| `opts.rotate` | `Number` | Degrees to turn the icon, clockwise, so a compact icon sweeps across the tray's corner as campus's diagonal bolt does. Default: -25. 0 leaves it upright. |
+| `opts.scale` | `Number` | How much bigger to draw the icon, growing from the top left corner, e.g. 1.5. Default: 1. |
+| `opts.x` | `Number` | Moves the icon right (or left, if negative), as a percentage of the accent's width. Default: 0. |
+| `opts.y` | `Number` | Moves the icon down (or up, if negative), as a percentage of the accent's height. Default: 0. |
+| `opts.strokeWidth` | `Number` | The outline's width, as a percentage of the icon's size. Default: 2.5. Ignored for 'fill'. |
+
+**Returns:** `String` - The accent's SVG markup.
+
+### Examples
+
+```js
+import { cssUrl, svgToAccent, svgToDataUri } from '@ucd-lib/cork-theme/utils/assets';
+
+const accent = cssUrl(svgToDataUri(svgToAccent(svg, { style: 'fill' })));
+
+// smaller, and nudged right and down into view
+const bookAccent = svgToAccent(svg, { scale: .8, x: 10, y: 10 });
+```
 
 ## setImageCssCustomProperties(host, opts)
 

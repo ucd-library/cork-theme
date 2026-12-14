@@ -12,19 +12,39 @@ Add it as a child of the [`cork-header`](../elements/cork-header.md) element.
 | `headerComponentLabel` | `String` | Label for the menu, e.g. in the header's nav tray. Default: 'Quick Links'. Attribute: header-component-label. |
 | `highlight` | `Boolean` | Shows the first three links as large highlighted buttons. Attribute: highlight. |
 | `twoColumns` | `Boolean` | Shows the links in two columns, when there's room. Attribute: two-columns. |
-| `homeSite` | `Boolean` | Adds the ucdavis home site's icons to the first three links. Attribute: home-site. |
+| `homeSite` | `Boolean` | Adds the ucdavis home site's icons to the first three links. Attribute: home-site. An icon in one of those links' markup (a cork-icon, Font Awesome SVG+JS icon, or svg; see [`NavController`](../utils/controllers/NavController.md)) replaces its campus icon. |
+| `headerIconAccent` | `String` | How the header icon is drawn as the quick links tray's top left accent: 'outline' (the default, like campus's lightning bolt) or 'fill' (the solid icon, fainter). Attribute: header-icon-accent. |
+| `headerIconAccentRotate` | `Number` | Degrees to turn the accent, clockwise. Default: -25, so a compact icon sweeps across the tray's corner like campus's bolt; 0 leaves it upright. Attribute: header-icon-accent-rotate. |
+| `headerIconAccentScale` | `Number` | How much bigger to draw the accent, e.g. 1.5. Default: 1. Attribute: header-icon-accent-scale. |
+| `headerIconAccentX` | `Number` | Moves the accent right (or left, if negative), as a percentage of its width. Default: 0. Attribute: header-icon-accent-x. |
+| `headerIconAccentY` | `Number` | Moves the accent down (or up, if negative), as a percentage of its height. Default: 0. Attribute: header-icon-accent-y. |
+| `headerIconAccentOpacity` | `Number` | The accent's opacity, 0 to 1. Default: .3 for outline, .12 for fill. Attribute: header-icon-accent-opacity. |
+| `headerIconAccentStrokeWidth` | `Number` | The outline's width, as a percentage of the icon's size. Default: 2.5. Attribute: header-icon-accent-stroke-width. |
+| `headerIconImages` | `Object\|null` | Read only. The header icon as CSS url() values, or null without one: toggle (the tray's toggle button icon) and accent (the tray's accent). Set when the icon is read, before cork-header-icon-update fires. |
 
 ## Slots
 
 | Name | Description |
 | --- | --- |
+| `header-icon` | An icon that replaces campus's lightning bolt in [`cork-header`](../elements/cork-header.md): on the quick links toggle buttons, and as the tray's accent. Not rendered. A child cork-icon, svg, or Font Awesome icon is assigned here automatically. Font Awesome needs its SVG+JS mode, which swaps the icon for an svg. Most of the accent sits behind the tray's links, and icons differ in shape, so tune it per icon with the header-icon-accent-* attributes until enough of it shows. Changing the icon in place, e.g. a cork-icon's icon attribute, isn't noticed: replace the element, or call updateHeaderIcon(). |
 | (default) | Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by [`NavController`](../utils/controllers/NavController.md). See its examples for the markup formats. |
 
 ## Events
 
 | Name | Description |
 | --- | --- |
+| `cork-header-icon-update` | Fired when the header icon's images change, with them in detail.images (see headerIconImages). Bubbles and is composed, for [`cork-header`](../elements/cork-header.md). |
 | `cork-nav-item-click` | Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See [`NavController`](../utils/controllers/NavController.md). |
+
+## Methods
+
+### updateHeaderIcon()
+
+Reads the header-icon slot's icon, and sets headerIconImages from it: the icon as a data URI, and the tray accent
+made from it (see headerIconAccent). Fires cork-header-icon-update if they changed. Called for you when the children or
+headerIconAccent change; call it after changing the icon in place, e.g. a cork-icon's icon attribute.
+
+**Returns:** `Promise<Object\|null>` - headerIconImages.
 
 ## Examples
 
@@ -45,5 +65,44 @@ import CorkQuickLinks from '@ucd-lib/cork-theme/elements/cork-quick-links/cork-q
   <a href="/give">Give</a>
   <a href="/contact">Contact</a>
   <button>Chat with a librarian</button>
+</cork-quick-links>
+```
+
+**Home site icons**
+
+```html
+<!-- icons in the first three links replace campus's; the third keeps its default -->
+<cork-quick-links home-site highlight>
+  <a href="/reading-room"><cork-icon icon="fas.book-open"></cork-icon>Reading Room</a>
+  <a href="/write"><i class="fa-solid fa-feather"></i>Write to the editor</a>
+  <a href="/give">Give</a>
+  <a href="/contact">Contact</a>
+</cork-quick-links>
+```
+
+**A header icon**
+
+```html
+<!-- a cork-icon, an svg, or a Font Awesome SVG+JS icon replaces the lightning bolt -->
+<cork-quick-links header-component-label="Reading Room">
+  <cork-icon icon="fas.book-open"></cork-icon>
+  <a href="/reading-room/leave-it-to-psmith">Leave It to Psmith</a>
+  <a href="/reading-room/right-ho-jeeves">Right Ho, Jeeves</a>
+</cork-quick-links>
+
+<cork-quick-links header-icon-accent="fill">
+  <i class="fa-solid fa-feather"></i>
+  <a href="/write">Write to the editor</a>
+</cork-quick-links>
+
+<!-- tuning the accent: smaller, and nudged right and down, so the open book shows in the tray's top row -->
+<cork-quick-links header-icon-accent-scale=".8" header-icon-accent-x="10" header-icon-accent-y="10">
+  <cork-icon icon="fas.book-open"></cork-icon>
+  <a href="/reading-room">The reading room</a>
+</cork-quick-links>
+
+<cork-quick-links>
+  <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg>
+  <a href="/shelf">The shelf</a>
 </cork-quick-links>
 ```

@@ -1,0 +1,24 @@
+//------------------------------------
+//  Header link buttons
+//------------------------------------
+
+// Styles buttons in .header__links exactly like campus's .header__link links (sass/4_component/_header.scss), e.g. for
+// NavController button items in cork-nav-icons. Only resets the browser's button defaults: the link rules already apply,
+// since they're by class.
+
+.header__link:is(button) {
+  appearance: none;
+  box-sizing: content-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: .5;
+  }
+}

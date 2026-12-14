@@ -22,6 +22,7 @@ import * as corkMarkdown from './cork-markdown.js';
 import * as corkModal from './cork-modal.js';
 import * as corkNavFooter from './cork-nav-footer.js';
 import * as corkNavLite from './cork-nav-lite.js';
+import * as corkNavIcons from './cork-nav-icons.js';
 import * as corkNavSub from './cork-nav-sub.js';
 import * as corkNavTabs from './cork-nav-tabs.js';
 import * as corkPager from './cork-pager.js';
@@ -55,6 +56,7 @@ export default {
   'cork-modal': corkModal,
   'cork-nav-footer': corkNavFooter,
   'cork-nav-lite': corkNavLite,
+  'cork-nav-icons': corkNavIcons,
   'cork-nav-sub': corkNavSub,
   'cork-nav-tabs': corkNavTabs,
   'cork-pager': corkPager,
