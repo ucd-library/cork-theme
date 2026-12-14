@@ -1,0 +1,20 @@
+// Campus's custom panel title icon (sass/4_component/_panel.scss), for cork-icon in place of the Font Awesome span, e.g.
+// <h2 class="panel__title"><cork-icon class="panel__custom-icon" icon="fas.book"></cork-icon>Reading Room</h2>
+// in a .panel--icon-custom panel. Campus's .panel__custom-icon gives the icon its margins and color, and the glyph takes the
+// title's font size; --cork-icon-size: 1em does the same for cork-icon. An icon straight in the title, without the class, gets
+// the size too.
+
+.panel__custom-icon,
+.panel--icon-custom .panel__title > cork-icon {
+  --cork-icon-size: 1em;
+}
+
+// Font Awesome's svg sits -.125em below the baseline; without it, cork-icon pushes the title's text down
+cork-icon.panel__custom-icon,
+.panel--icon-custom .panel__title > cork-icon {
+  vertical-align: -.125em;
+}
+
+.panel--icon-custom .panel__title > cork-icon:not(.panel__custom-icon) {
+  flex-shrink: 0;
+}

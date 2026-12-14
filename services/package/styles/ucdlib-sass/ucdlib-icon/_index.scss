@@ -1,0 +1,6 @@
+// Styles for the legacy ucdlib-icon where campus's components expect a Font Awesome icon in their markup, matching Font Awesome's
+// size and color. The same as cork-icon/, for apps that haven't moved to cork-icon yet.
+@use "factoid";
+@use "focal-link";
+@use "panel";
+@use "social-follow";

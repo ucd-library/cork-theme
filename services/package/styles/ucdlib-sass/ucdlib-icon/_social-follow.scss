@@ -1,0 +1,56 @@
+// Campus's social follow icon styles (sass/4_component/_social-follow.scss), for the legacy ucdlib-icon in place of Font Awesome's
+// .fab span, e.g. <a href="…"><ucdlib-icon icon="sitefarm:fa-facebook"></ucdlib-icon></a>. Same colors as cork-icon's
+// (cork-icon/_social-follow.scss).
+// Unlike cork-icon, ucdlib-icon's box is the icon itself, so the circle is the element, sized by its width and height properties,
+// and padding brings the icon down to campus's glyph size: (circle - glyph) / 2. The footer's hover turn rotates the whole circle,
+// which looks the same.
+
+@use "../../sass/0_tools" as *;
+
+$social-follow-icon-width: 2.75rem;
+$social-follow-glyph-width: 1.5rem;
+
+.social-follow {
+  a {
+    &:hover ucdlib-icon,
+    &:focus-visible ucdlib-icon {
+      background-color: $brand--primary-80;
+      color: $white;
+
+      .footer & {
+        background-color: $white;
+        color: $brand--primary-80;
+        rotate: 10deg;
+      }
+
+      .layout-section--wonder-blue & {
+        background-color: $brand--primary-90;
+      }
+    }
+  }
+
+  ucdlib-icon {
+    --ucdlib-icon-width: #{$social-follow-icon-width};
+    --ucdlib-icon-height: #{$social-follow-icon-width};
+    // flex, as campus's .fab is: a block would sit on the text baseline, and make the row taller
+    display: flex;
+    box-sizing: border-box;
+    padding: ($social-follow-icon-width - $social-follow-glyph-width) * .5;
+    border-radius: 50%;
+    background: var(--forced-contrast, #{$ucd-blue});
+    color: var(--forced-scheme-contrast, #{$white});
+    transition: all, .2s ease-in-out;
+  }
+
+  // Inside the site footer: a 2.25em circle and a 1.25em icon, at a .85rem font size
+  :where(.footer) & {
+    ucdlib-icon {
+      --ucdlib-icon-width: 2.25em;
+      --ucdlib-icon-height: 2.25em;
+      padding: .5em;
+      background: #93bfe1;
+      color: $brand--chrome;
+      font-size: .85rem;
+    }
+  }
+}

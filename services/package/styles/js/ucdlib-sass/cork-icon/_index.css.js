@@ -6,8 +6,29 @@
 import { css } from 'lit';
 
 export default css`
+.factoid__icon {
+  --cork-icon-size: 1em;
+}
+.factoid__icon cork-icon {
+  vertical-align: -0.125em;
+}
+
 .focal-link__icon {
   --cork-icon-size: 2rem;
+}
+
+.panel__custom-icon,
+.panel--icon-custom .panel__title > cork-icon {
+  --cork-icon-size: 1em;
+}
+
+cork-icon.panel__custom-icon,
+.panel--icon-custom .panel__title > cork-icon {
+  vertical-align: -0.125em;
+}
+
+.panel--icon-custom .panel__title > cork-icon:not(.panel__custom-icon) {
+  flex-shrink: 0;
 }
 
 .site-credits__logo cork-icon {

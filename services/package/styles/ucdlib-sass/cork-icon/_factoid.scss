@@ -1,0 +1,14 @@
+// Campus's factoid icon (sass/4_component/_factoid.scss), for cork-icon in place of a Font Awesome icon, e.g.
+// <div class="factoid__figure factoid__icon"><cork-icon icon="fas.book"></cork-icon></div>.
+// Campus sizes and colors the icon through .factoid__icon's font-size and color, which a Font Awesome glyph (1em, currentColor)
+// follows. cork-icon follows the color, and --cork-icon-size: 1em gives it the font size.
+// cork-icon is 1em wide, with its height from the icon's viewBox, so wide icons come out a little shorter than Font Awesome's.
+// Font Awesome's svg sits -.125em below the baseline; cork-icon gets the same offset, so it lines up the same way.
+
+.factoid__icon {
+  --cork-icon-size: 1em;
+
+  cork-icon {
+    vertical-align: -.125em;
+  }
+}

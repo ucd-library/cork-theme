@@ -1,0 +1,15 @@
+// Campus's factoid icon (sass/4_component/_factoid.scss), for the legacy ucdlib-icon in place of a Font Awesome icon, e.g.
+// <div class="factoid__figure factoid__icon"><ucdlib-icon icon="book"></ucdlib-icon></div>.
+// Campus sizes the icon through .factoid__icon's font size, which a Font Awesome glyph follows; 1em does the same for ucdlib-icon.
+// It follows the color, as its fill is currentColor. ucdlib-icon is a block, where Font Awesome's svg is inline, centered by the
+// figure's text-align: inline-block, on Font Awesome's -.125em baseline offset, lines it up the same way.
+
+.factoid__icon {
+  --ucdlib-icon-width: 1em;
+  --ucdlib-icon-height: 1em;
+
+  ucdlib-icon {
+    display: inline-block;
+    vertical-align: -.125em;
+  }
+}

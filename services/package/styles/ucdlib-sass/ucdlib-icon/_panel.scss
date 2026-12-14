@@ -1,0 +1,21 @@
+// Campus's custom panel title icon (sass/4_component/_panel.scss), for the legacy ucdlib-icon in place of the Font Awesome span, e.g.
+// <h2 class="panel__title"><ucdlib-icon class="panel__custom-icon" icon="book"></ucdlib-icon>Reading Room</h2>
+// in a .panel--icon-custom panel. As for cork-icon (cork-icon/_panel.scss): the icon takes the title's font size. ucdlib-icon is a
+// block, where Font Awesome's icon sits inline before the title's text: inline-block, on Font Awesome's -.125em baseline offset,
+// puts it there.
+
+.panel__custom-icon,
+.panel--icon-custom .panel__title > ucdlib-icon {
+  --ucdlib-icon-width: 1em;
+  --ucdlib-icon-height: 1em;
+}
+
+ucdlib-icon.panel__custom-icon,
+.panel--icon-custom .panel__title > ucdlib-icon {
+  display: inline-block;
+  vertical-align: -.125em;
+}
+
+.panel--icon-custom .panel__title > ucdlib-icon:not(.panel__custom-icon) {
+  flex-shrink: 0;
+}

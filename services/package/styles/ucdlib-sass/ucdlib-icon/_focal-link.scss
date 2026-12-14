@@ -1,0 +1,9 @@
+// Campus's focal link icon (sass/4_component/_focal-link.scss), for the legacy ucdlib-icon in place of a Font Awesome icon, e.g.
+// <div class="focal-link__figure focal-link__icon"><ucdlib-icon icon="book"></ucdlib-icon></div>.
+// Matches cork-icon's size in the same place (cork-icon/_focal-link.scss). ucdlib-icon is sized by its width and height properties,
+// and follows the circle's white color.
+
+.focal-link__icon {
+  --ucdlib-icon-width: 2rem;
+  --ucdlib-icon-height: 2rem;
+}
