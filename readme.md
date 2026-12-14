@@ -207,7 +207,9 @@ Their docs are part of the docs site, under the Extensions menu, generated from 
    { "name": "@ucd-lib/cork-app-utils", "slug": "cork-app-utils", "repo": "cork-app-utils" }
    ```
 
-   `slug` is its folder in the docs (`docs/reference/extensions/<slug>/`) and its URL (`/extensions/<slug>`). `repo` is the folder name of its local checkout, for `link-extension.sh`.
+   `slug` is its folder in the docs (`docs/reference/extensions/<slug>/`) and its URL (`/extensions/<slug>`). `repo` is the folder name of its local checkout, for `link-extension.sh`. Two optional fields are also for `link-extension.sh`:
+   - `dir`: the package's folder in its repo, if it isn't the root, e.g. `"src"` for cork-icon;
+   - `keep`: folders of the installed package to keep when it's linked, rather than the checkout's, e.g. `["iconsets"]` for cork-icon's downloaded iconsets.
 4. In the extension, say what to document, with a `corkTheme` field in its `package.json`:
 
    ```json
@@ -249,7 +251,7 @@ Clone it next to the cork-theme directory (e.g. `../cork-app-utils`), then:
 ./devops/cmds/link-extension.sh --unlink         # back to the installed versions
 ```
 
-This mounts the checkout over the installed copy in the container's `node_modules`, so the docs site, its watch and `docs extensions` use your working copy. The checkout's own `node_modules` is hidden, and its dependencies come from the container's install: if you add a dependency to the extension, install it in the container too. The mounts are written to `devops/compose/cork-theme-local-dev/compose.override.yaml` (gitignored), which docker compose reads with `compose.yaml`. Linking recreates the container, so start `start-app.sh` and `watch-client.sh` again afterwards. Set `CORK_EXTENSIONS_DIR` if your checkouts aren't next to cork-theme.
+This mounts the checkout (or its `dir`) over the installed copy in the container's `node_modules`, so the docs site, its watch and `docs extensions` use your working copy. The checkout's own `node_modules` is hidden, and its dependencies come from the container's install: if you add a dependency to the extension, install it in the container too. Its `keep` folders show the installed copy's contents, not the checkout's. The mounts are written to `devops/compose/cork-theme-local-dev/compose.override.yaml` (gitignored), which docker compose reads with `compose.yaml`. Linking recreates the container, so start `start-app.sh` and `watch-client.sh` again afterwards. Set `CORK_EXTENSIONS_DIR` if your checkouts aren't next to cork-theme.
 
 In the container, `node_modules/@ucd-lib/cork-theme` points to the local package (`/services`), so an extension that depends on cork-theme uses your local copy, not the published one npm installs for it. `run-npm.sh` and the Dockerfile put the link back after each install.
 

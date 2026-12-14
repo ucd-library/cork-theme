@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-icon-button/cork-icon-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A styled round button, or link, showing only an icon. With href, it's a link; otherwise a button, which\nfires a click event like any button.",
+          "name": "CorkIconButton",
+          "cssProperties": [
+            {
+              "description": "The button's width and height (2rem for basic). The icon is sized from it.",
+              "name": "--cork-icon-button-size",
+              "default": "2.5rem"
+            },
+            {
+              "description": "The focus ring's color. Default: white for color=\"white\", which is for dark backgrounds.",
+              "name": "--cork-icon-button-focus-color",
+              "default": "var(--ucd-blue-80)"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-icon-button'",
+                  "description": "The tag name. Default: 'cork-icon-button'.",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's or link's name for screen readers, e.g. 'Renew'. Attribute: label.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The colors: 'light' (the default: dark blue on light blue), 'dark' (white on dark blue), 'medium' (white on blue) or 'white' (blue on white, for dark backgrounds). Attribute: color.",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "basic",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only the icon, in blue, with no background or border. Overrides color. Attribute: basic.",
+              "attribute": "basic"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book', as for cork-icon. Attribute: icon.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes it a link to this URL. Attribute: href.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "iconFetchStrategy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the icon is fetched, as for cork-icon's fetch-strategy. Attribute: icon-fetch-strategy.",
+              "attribute": "icon-fetch-strategy"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button, and shows it faded. A disabled link is shown as a disabled button. Attribute: disabled.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "buttonType",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form: 'button' (the default: nothing), 'submit' (submits the form it's in) or 'reset' (resets it). Ignored with href. Attribute: button-type.",
+              "attribute": "button-type"
+            },
+            {
+              "kind": "field",
+              "name": "linkAriaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Deprecated: use label, which works for buttons too. Used when label isn't set. Attribute: link-aria-label.",
+              "attribute": "link-aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "linkDownload",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With href, downloads the file rather than opening it (the link's download attribute). Attribute: link-download.",
+              "attribute": "link-download"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's or link's name for screen readers, e.g. 'Renew'. Attribute: label.",
+              "fieldName": "label"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The colors: 'light' (the default: dark blue on light blue), 'dark' (white on dark blue), 'medium' (white on blue) or 'white' (blue on white, for dark backgrounds). Attribute: color.",
+              "fieldName": "color"
+            },
+            {
+              "name": "basic",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only the icon, in blue, with no background or border. Overrides color. Attribute: basic.",
+              "fieldName": "basic"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book', as for cork-icon. Attribute: icon.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "icon-fetch-strategy",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the icon is fetched, as for cork-icon's fetch-strategy. Attribute: icon-fetch-strategy.",
+              "fieldName": "iconFetchStrategy"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes it a link to this URL. Attribute: href.",
+              "fieldName": "href"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button, and shows it faded. A disabled link is shown as a disabled button. Attribute: disabled.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "button-type",
+              "type": {
+                "text": "string"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form: 'button' (the default: nothing), 'submit' (submits the form it's in) or 'reset' (resets it). Ignored with href. Attribute: button-type.",
+              "fieldName": "buttonType"
+            },
+            {
+              "name": "link-aria-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Deprecated: use label, which works for buttons too. Used when label isn't set. Attribute: link-aria-label.",
+              "fieldName": "linkAriaLabel"
+            },
+            {
+              "name": "link-download",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With href, downloads the file rather than opening it (the link's download attribute). Attribute: link-download.",
+              "fieldName": "linkDownload"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-icon-button"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkIconButton",
+            "module": "elements/cork-icon-button/cork-icon-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-icon-button",
+          "declaration": {
+            "name": "CorkIconButton",
+            "module": "elements/cork-icon-button/cork-icon-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-icon-select/cork-icon-select.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An accessible search box for picking an icon. As you type, it searches the icon API (see iconApiMiddleware)\nand lists the icons found, each with its name. Picking one fires the cork-icon-select event, with the icon, and clears the box: show the\nselection yourself, e.g. with a cork-icon.",
+          "name": "CorkIconSelect",
+          "cssProperties": [
+            {
+              "description": "The tallest the list of results grows before it scrolls.",
+              "name": "--cork-icon-select-results-max-height",
+              "default": "300px"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Shown when nothing is found, instead of 'No icons found'.",
+              "name": "no-results"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "results",
+              "return": {
+                "type": {
+                  "text": "Object[]"
+                }
+              },
+              "readonly": true,
+              "description": "The icons listed."
+            },
+            {
+              "kind": "field",
+              "name": "searchOptions",
+              "return": {
+                "type": {
+                  "text": "Object"
+                }
+              },
+              "readonly": true,
+              "description": "The search options from limit, iconsets and excludeIconsets."
+            },
+            {
+              "kind": "method",
+              "name": "search",
+              "parameters": [
+                {
+                  "name": "emitEvents",
+                  "description": "Fire cork-icon-search-response and cork-icon-search-results, and announce how many were found.",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "description": "Searches the icons for the box's text, and sets the results. Called as you type, after debounce."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-icon-select'",
+                  "description": "The tag name. Default: 'cork-icon-select'.",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element."
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text in the box. Attribute: value.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "Object"
+              },
+              "default": "null",
+              "description": "The last icon picked, as in the cork-icon-select event's detail: { icon, iconset }.",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The box's placeholder. Attribute: placeholder.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The box's label. Default: 'Search for an icon', for screen readers only. Attribute: label.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label from view, while still giving it to screen readers. Attribute: hide-label.",
+              "attribute": "hide-label"
+            },
+            {
+              "kind": "field",
+              "name": "limit",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "The most icons to list. Default: 10. Attribute: limit.",
+              "attribute": "limit"
+            },
+            {
+              "kind": "field",
+              "name": "iconsets",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Only search these iconsets, by name or alias. Attribute: iconsets, comma-separated, e.g. 'fas,fab'.",
+              "attribute": "iconsets"
+            },
+            {
+              "kind": "field",
+              "name": "excludeIconsets",
+              "privacy": "public",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Don't search these iconsets, by name or alias. Attribute: exclude-iconsets, comma-separated.",
+              "attribute": "exclude-iconsets"
+            },
+            {
+              "kind": "field",
+              "name": "debounce",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "500",
+              "description": "Milliseconds to wait after typing stops before searching. Default: 500. Attribute: debounce.",
+              "attribute": "debounce"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-icon-search-response",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired after each search as you type, with the store's entry for the search ({ state, payload }) as detail. Bubbles and is composed."
+            },
+            {
+              "name": "cork-icon-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when an icon is picked. detail: { icon, iconset }, the icon (with its contents) and its iconset's metadata. Bubbles and is composed."
+            },
+            {
+              "name": "cork-icon-search-results",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired after each search as you type, with the results as detail: { query, iconsets, icons }, empty if the search failed. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text in the box. Attribute: value.",
+              "fieldName": "value"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "Object"
+              },
+              "default": "null",
+              "description": "The last icon picked, as in the cork-icon-select event's detail: { icon, iconset }.",
+              "fieldName": "selected"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The box's placeholder. Attribute: placeholder.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The box's label. Default: 'Search for an icon', for screen readers only. Attribute: label.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label from view, while still giving it to screen readers. Attribute: hide-label.",
+              "fieldName": "hideLabel"
+            },
+            {
+              "name": "limit",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "The most icons to list. Default: 10. Attribute: limit.",
+              "fieldName": "limit"
+            },
+            {
+              "name": "iconsets",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Only search these iconsets, by name or alias. Attribute: iconsets, comma-separated, e.g. 'fas,fab'.",
+              "fieldName": "iconsets"
+            },
+            {
+              "name": "exclude-iconsets",
+              "type": {
+                "text": "string[]"
+              },
+              "default": "[]",
+              "description": "Don't search these iconsets, by name or alias. Attribute: exclude-iconsets, comma-separated.",
+              "fieldName": "excludeIconsets"
+            },
+            {
+              "name": "debounce",
+              "type": {
+                "text": "number"
+              },
+              "default": "500",
+              "description": "Milliseconds to wait after typing stops before searching. Default: 500. Attribute: debounce.",
+              "fieldName": "debounce"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "LitCorkUtils",
+              "package": "@ucd-lib/cork-app-utils"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-icon-select"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkIconSelect",
+            "module": "elements/cork-icon-select/cork-icon-select.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-icon-select",
+          "declaration": {
+            "name": "CorkIconSelect",
+            "module": "elements/cork-icon-select/cork-icon-select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-icon/cork-icon.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows an icon from a registered iconset.\n\nThe icon is fetched through the icon API (see iconApiMiddleware) using its iconset's name or alias and the icon's name, e.g. 'fas.book'. \nThe icon is fetched through IconModel, which batches the requests of icons on the page, and keeps them,\nso each is fetched once. Icons put in the page by preload() show straight away.\n\nThe icon takes the text color (fill: currentColor), so color it with CSS, or a campus category brand class on the icon:\ncategory-brand--<name> (e.g. category-brand--quad), or the plain brand class (e.g. quad). An icon inside a category brand\nwrapper keeps the text color. It's square, at the font size by default.",
+          "name": "CorkIcon",
+          "cssProperties": [
+            {
+              "description": "The icon's width, and its height unless auto-height is set.",
+              "name": "--cork-icon-size",
+              "default": "var(--spacer, 1rem)"
+            },
+            {
+              "description": "How far to rotate the icon.",
+              "name": "--cork-icon-rotate",
+              "default": "0deg"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Around the SVG.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "getIconData",
+              "return": {
+                "type": {
+                  "text": "Promise<Object|null>"
+                }
+              },
+              "description": "Gets the icon's data, from IconModel's store or the API, and sets data. Called for you, unless fetchStrategy is 'manual'."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-icon'",
+                  "description": "The tag name. Default: 'cork-icon'.",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element."
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book'. Attribute: icon.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's name for screen readers, for an icon that means something on its own. The icon is then read as an image with this name. Without it, the icon is hidden from screen readers. Attribute: label.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "privacy": "public",
+              "type": {
+                "text": "Object"
+              },
+              "default": "null",
+              "description": "The icon from the API, with its SVG as contents. Set when it loads, or set it yourself to show an icon without fetching it.",
+              "attribute": "data"
+            },
+            {
+              "kind": "field",
+              "name": "disableFadeIn",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the icon at once when it loads, rather than fading it in. It isn't faded in anyway when the user prefers reduced motion. Attribute: disable-fade-in.",
+              "attribute": "disable-fade-in"
+            },
+            {
+              "kind": "field",
+              "name": "invisibleIfEmpty",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Takes up no space until the icon has loaded. Attribute: invisible-if-empty.",
+              "attribute": "invisible-if-empty"
+            },
+            {
+              "kind": "field",
+              "name": "autoHeight",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sizes the height from the SVG's viewBox, rather than making the icon square, e.g. for a wide logo. Attribute: auto-height.",
+              "attribute": "auto-height"
+            },
+            {
+              "kind": "field",
+              "name": "transformDegrees",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Degrees to rotate the icon by. Overrides --cork-icon-rotate. Attribute: transform-degrees.",
+              "attribute": "transform-degrees"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's size, as one of cork-theme's spacer sizes (its --spacer-<size> variables): 'tiny', 'small', 'medium', 'large', 'huge' or 'vast'. Overrides --cork-icon-size. Attribute: size.",
+              "attribute": "size"
+            },
+            {
+              "kind": "field",
+              "name": "fetchStrategy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "When the icon is fetched. Attribute: fetch-strategy. - 'property-change' (the default): whenever icon changes. - 'lazy': once at least 10% of the element scrolls into view, e.g. for long lists. - 'manual': only when getIconData() is called.",
+              "attribute": "fetch-strategy"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book'. Attribute: icon.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's name for screen readers, for an icon that means something on its own. The icon is then read as an image with this name. Without it, the icon is hidden from screen readers. Attribute: label.",
+              "fieldName": "label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's size, as one of cork-theme's spacer sizes (its --spacer-<size> variables): 'tiny', 'small', 'medium', 'large', 'huge' or 'vast'. Overrides --cork-icon-size. Attribute: size.",
+              "fieldName": "size"
+            },
+            {
+              "name": "transform-degrees",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Degrees to rotate the icon by. Overrides --cork-icon-rotate. Attribute: transform-degrees.",
+              "fieldName": "transformDegrees"
+            },
+            {
+              "name": "invisible-if-empty",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Takes up no space until the icon has loaded. Attribute: invisible-if-empty.",
+              "fieldName": "invisibleIfEmpty"
+            },
+            {
+              "name": "auto-height",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Sizes the height from the SVG's viewBox, rather than making the icon square, e.g. for a wide logo. Attribute: auto-height.",
+              "fieldName": "autoHeight"
+            },
+            {
+              "name": "fetch-strategy",
+              "type": {
+                "text": "string"
+              },
+              "description": "When the icon is fetched. Attribute: fetch-strategy. - 'property-change' (the default): whenever icon changes. - 'lazy': once at least 10% of the element scrolls into view, e.g. for long lists. - 'manual': only when getIconData() is called.",
+              "fieldName": "fetchStrategy"
+            },
+            {
+              "name": "disable-fade-in",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the icon at once when it loads, rather than fading it in. It isn't faded in anyway when the user prefers reduced motion. Attribute: disable-fade-in.",
+              "fieldName": "disableFadeIn"
+            },
+            {
+              "name": "data",
+              "type": {
+                "text": "Object"
+              },
+              "default": "null",
+              "description": "The icon from the API, with its SVG as contents. Set when it loads, or set it yourself to show an icon without fetching it.",
+              "fieldName": "data"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "LitCorkUtils",
+              "package": "@ucd-lib/cork-app-utils"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-icon"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkIcon",
+            "module": "elements/cork-icon/cork-icon.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-icon",
+          "declaration": {
+            "name": "CorkIcon",
+            "module": "elements/cork-icon/cork-icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "elements/cork-prefixed-icon-button/cork-prefixed-icon-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A syled pill-shaped button, or link, with an icon before its text. With href, it's a link; otherwise a\nbutton, which fires a click event like any button.",
+          "name": "CorkPrefixedIconButton",
+          "cssProperties": [
+            {
+              "description": "The focus ring's color.",
+              "name": "--cork-prefixed-icon-button-focus-color",
+              "default": "var(--ucd-blue-80)"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The button's text, if text isn't set. Only its text is used, so markup in it isn't shown.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-prefixed-icon-button'",
+                  "description": "The tag name. Default: 'cork-prefixed-icon-button'.",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element."
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's text. Default: the element's text content. Attribute: text.",
+              "attribute": "text"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The colors: 'light' (the default: dark blue on light blue), 'dark' (white on dark blue, with a gold icon) or 'medium' (white on blue, with a gold icon). Attribute: color.",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book', as for cork-icon. Attribute: icon.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconFetchStrategy",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the icon is fetched, as for cork-icon's fetch-strategy. Attribute: icon-fetch-strategy.",
+              "attribute": "icon-fetch-strategy"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes it a link to this URL. Attribute: href.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button, and shows it faded. A disabled link is shown as a disabled button. Attribute: disabled.",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "buttonType",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form: 'button' (the default: nothing), 'submit' (submits the form it's in) or 'reset' (resets it). Ignored with href. Attribute: button-type.",
+              "attribute": "button-type"
+            },
+            {
+              "kind": "field",
+              "name": "linkDownload",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With href, downloads the file rather than opening it (the link's download attribute). Attribute: link-download.",
+              "attribute": "link-download"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The button's text. Default: the element's text content. Attribute: text.",
+              "fieldName": "text"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The colors: 'light' (the default: dark blue on light blue), 'dark' (white on dark blue, with a gold icon) or 'medium' (white on blue, with a gold icon). Attribute: color.",
+              "fieldName": "color"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon's full name, e.g. 'fas.book', as for cork-icon. Attribute: icon.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "icon-fetch-strategy",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the icon is fetched, as for cork-icon's fetch-strategy. Attribute: icon-fetch-strategy.",
+              "fieldName": "iconFetchStrategy"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Makes it a link to this URL. Attribute: href.",
+              "fieldName": "href"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the button, and shows it faded. A disabled link is shown as a disabled button. Attribute: disabled.",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "button-type",
+              "type": {
+                "text": "string"
+              },
+              "default": "'button'",
+              "description": "What the button does in a form: 'button' (the default: nothing), 'submit' (submits the form it's in) or 'reset' (resets it). Ignored with href. Attribute: button-type.",
+              "fieldName": "buttonType"
+            },
+            {
+              "name": "link-download",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With href, downloads the file rather than opening it (the link's download attribute). Attribute: link-download.",
+              "fieldName": "linkDownload"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-prefixed-icon-button"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrefixedIconButton",
+            "module": "elements/cork-prefixed-icon-button/cork-prefixed-icon-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-prefixed-icon-button",
+          "declaration": {
+            "name": "CorkPrefixedIconButton",
+            "module": "elements/cork-prefixed-icon-button/cork-prefixed-icon-button.js"
+          }
+        }
+      ]
+    }
+  ]
+}

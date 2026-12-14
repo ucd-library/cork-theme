@@ -16,3 +16,4 @@ Changes an app must make when moving from `@ucd-lib/theme-sass` and `@ucd-lib/th
 - [Cork App State](cork-app-state.md): updating `@ucd-lib/cork-app-state`, whose `app-state-update` now only fires when the app state changed.
 - [SPA Router Middleware](spa-router-middleware.md): updating `@ucd-lib/spa-router-middleware` to 1.0, an ES module that now includes the full-site loader.
 - [Cork App Build](cork-app-build.md): updating `@ucd-lib/cork-app-build` to 1.0, an ES module with new option names and a `BundleLoader` for code-split pages.
+- [Cork Icon](cork-icon.md): updating `@ucd-lib/cork-icon` to 2.0, which uses cork-theme's styles, has accessible names for its icons and buttons, and leaves downloading iconsets to the app.

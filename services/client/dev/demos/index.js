@@ -4,7 +4,8 @@
  * to leave out of the demo's knobs, background, a CSS background for the demo area, e.g. 'var(--ucd-blue)',
  * backgroundMenu, true to show a menu of campus section backgrounds above the demo, for elements that adapt to them,
  * categoryBrandMenu, true to show a menu of campus category brand classes to put on the element, for elements that support them,
- * outputClass, classes for the demo area around the element, for elements that rely on a campus wrapper's styles, e.g. 'footer',
+ * outputClass, classes for the demo area around the element, for elements that rely on a campus wrapper's styles, e.g. 'footer', or
+ * 'demo-output--overflow' for elements with a popup below them, which the demo area would otherwise cut off,
  * and actions, buttons above the demo, each { label, run(element) }, for elements that need something done to them to show, e.g. opening a modal. Each module imports its element, and any elements its markup uses, so they're defined before the demo renders.
  */
 import { demos as extensionDemos } from '../extensions.generated.js';

@@ -115,7 +115,7 @@ function renderHeader(){
     <cork-quick-links highlight two-columns header-component-label="Extensions">
       <a href="/extensions/cork-app-utils">Cork App Utils</a>
       <a href="/extensions/cork-app-state">Cork App State</a>
-      <a href="#">Cork Icon</a>
+      <a href="/extensions/cork-icon">Cork Icon</a>
       <a href="/extensions/cork-app-build">Cork App Build</a>
       <a href="/extensions/spa-router-middleware">SPA Middleware</a>
       <a href="#">Other Stuff</a>

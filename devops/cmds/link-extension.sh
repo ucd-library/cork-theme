@@ -4,6 +4,9 @@
 # Use local checkouts of extensions in the local dev app container, instead of their installed versions, e.g. to see changes to
 # cork-app-utils in the docs site as you make them. Each extension is mounted over its folder in node_modules, from a sibling
 # folder of cork-theme named after its repo (see services/package-tools/extensions.json). Set CORK_EXTENSIONS_DIR to look elsewhere.
+# An extension's entry can also give:
+# - dir: the package's folder in its repo, if it isn't the root, e.g. "src" for cork-icon. That folder is mounted.
+# - keep: folders of the installed package to keep, rather than the checkout's, e.g. ["iconsets"] for cork-icon's downloaded iconsets.
 #
 # Writes devops/compose/cork-theme-local-dev/compose.override.yaml (gitignored), then recreates the container, which stops
 # any start-app.sh or watch-client.sh running in it: start them again afterwards.
@@ -22,14 +25,14 @@ source "$CMDS_DIR/lib/local-dev.sh"
 EXTENSIONS_DIR="${CORK_EXTENSIONS_DIR:-$(cd "$ROOT_DIR/.." && pwd)}"
 
 if [[ $# -eq 0 ]]; then
-  sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '3,19p' "$0" | sed 's/^# \{0,1\}//'
   exit 1
 fi
 
 if [[ "$1" == "--status" ]]; then
   if [[ -f "$LOCAL_DEV_OVERRIDE_FILE" ]]; then
     echo "Linked:"
-    grep -E '^ +- [^/].*:/services/node_modules/' "$LOCAL_DEV_OVERRIDE_FILE" | sed -E 's/^ +- (.*):\/services\/node_modules\/(.*)$/  \2 <- \1/'
+    grep -E '^ +- [^:]+:/services/node_modules/' "$LOCAL_DEV_OVERRIDE_FILE" | sed -E 's/^ +- (.*):\/services\/node_modules\/(.*)$/  \2 <- \1/'
   else
     echo "No extensions are linked."
   fi
@@ -81,7 +84,12 @@ for slug in $SLUGS; do
   fi
   name="$(echo "$line" | awk '{print $2}')"
   repo="$(echo "$line" | awk '{print $3}')"
+  dir="$(echo "$line" | awk '{print $4}')"
+  keep="$(echo "$line" | awk '{print $5}')"
   checkout="$EXTENSIONS_DIR/$repo"
+  if [[ "$dir" != "." ]]; then
+    checkout="$checkout/$dir"
+  fi
   if [[ ! -f "$checkout/package.json" ]]; then
     if [[ "$SKIP_MISSING" == true ]]; then
       echo "Skipping $slug: no checkout at $checkout"
@@ -93,6 +101,12 @@ for slug in $SLUGS; do
   # the checkout's own node_modules is hidden, so its dependencies come from the container's install
   VOLUMES+="      - $checkout:/services/node_modules/$name"$'\n'
   VOLUMES+="      - /services/node_modules/$name/node_modules"$'\n'
+  # folders kept from the installed package, e.g. cork-icon's downloaded iconsets, which the checkout doesn't have
+  if [[ "$keep" != "-" ]]; then
+    for folder in ${keep//,/ }; do
+      VOLUMES+="      - /services/node_modules/$name/$folder"$'\n'
+    done
+  fi
   LINKED+="  $name <- $checkout"$'\n'
 done
 

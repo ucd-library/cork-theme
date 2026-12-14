@@ -560,11 +560,23 @@ class Docs {
    * @description Lists what an extension exports by name from its main entry and from each named subpath in its package.json exports,
    * e.g. "./controllers": "./controllers/index.js". Wildcard subpaths, e.g. "./*", are left out. Each export has the import path
    * to use: the package name, or the package name and subpath, e.g. '@ucd-lib/cork-app-state/controllers'. The main entry's come first.
+   * A main entry with conditions, e.g. "." : { "node": "./node.js", "browser": "./browser.js" }, has each condition's file read,
+   * so a name exported from any of them imports from the package name.
    * @param {Object} info - From _extensionInfo.
    * @returns {Promise<Object[]>} Exports, as from _mainExports, each with importPath.
    */
   async _packageExports(info) {
-    const out = (await this._mainExports(info)).map(e => ({ ...e, importPath: info.pkg.name }));
+    const dot = info.pkg.exports?.['.'];
+    let out = [];
+    if ( dot && typeof dot === 'object' ) {
+      for ( const file of new Set(Object.values(dot).filter(target => typeof target === 'string')) ) {
+        for ( const e of await this._mainExports(info, { file }) ) {
+          if ( !out.some(o => o.name === e.name) ) out.push({ ...e, importPath: info.pkg.name });
+        }
+      }
+    } else {
+      out = (await this._mainExports(info)).map(e => ({ ...e, importPath: info.pkg.name }));
+    }
     const exportsField = info.pkg.exports;
     if ( !exportsField || typeof exportsField !== 'object' ) return out;
     for ( const [subpath, target] of Object.entries(exportsField) ) {

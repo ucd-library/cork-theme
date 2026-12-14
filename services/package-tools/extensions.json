@@ -70,5 +70,40 @@
         "README.md"
       ]
     }
+  },
+  {
+    "name": "@ucd-lib/cork-icon",
+    "slug": "cork-icon",
+    "repo": "cork-icon",
+    "dir": "src",
+    "keep": [
+      "iconsets"
+    ],
+    "fallback": {
+      "title": "Cork Icon",
+      "docs": [
+        "node.js",
+        "browser.js",
+        "lib/*.js",
+        "!lib/config.js",
+        "!lib/gcs.js",
+        "!lib/logger.js",
+        "!lib/payload.js",
+        "!lib/intersectionObserver.js",
+        "!lib/IconModelImp.js",
+        "!lib/LruStore.js"
+      ],
+      "guides": [
+        "README.md"
+      ],
+      "elements": [
+        "elements/*/*.js",
+        "!**/*.tpl.js",
+        "!**/index.js"
+      ],
+      "demos": [
+        "demos/*.js"
+      ]
+    }
   }
 ]

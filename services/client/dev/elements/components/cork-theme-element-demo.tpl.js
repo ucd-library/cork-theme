@@ -52,6 +52,13 @@ export function styles() {
     [part='demo-output']:not(.layout-section--force-contrast, .demo-output--custom) {
       background: var(--cork-demo-output-background, var(--white));
     }
+    /* for elements with a popup below them, e.g. a list of results, which the demo area would otherwise cut off (see outputClass).
+    api-viewer transforms the demo area, which makes it a stacking context, so it's raised above the knobs below it */
+    [part='demo-output'].demo-output--overflow {
+      overflow: visible;
+      position: relative;
+      z-index: 1;
+    }
     /* the slots column is always hidden (each demo has a slot template), so the properties column gets the full width */
     [part='knobs-column']:not(:only-child) {
       flex-basis: 100%;

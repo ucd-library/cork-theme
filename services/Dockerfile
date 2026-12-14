@@ -25,6 +25,10 @@ RUN mkdir -p node_modules/@ucd-lib && rm -rf node_modules/@ucd-lib/cork-theme &&
 # Copy source code
 COPY services/client ./client
 COPY services/package ./package
+
+# The iconsets the docs site serves, from the cork-icon bucket. cork-icon 2 doesn't download them on install, and has the
+# cork-icon command; 1.x downloads them all on install (see allowScripts in package.json). Drop the check once 2 is installed.
+RUN if [ -e node_modules/.bin/cork-icon ]; then npx cork-icon download --from client/icons.js; fi
 COPY services/package-tools ./package-tools
 COPY docs /docs
 
