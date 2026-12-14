@@ -40,6 +40,8 @@
 - [cork-select](/docs/reference/elements/cork-select.md)
 - [cork-slideshow](/docs/reference/elements/cork-slideshow.md)
 - [cork-toast](/docs/reference/elements/cork-toast.md)
+- [ucdlib-icon](/docs/reference/elements/ucdlib-icon.md)
+- [ucdlib-iconset](/docs/reference/elements/ucdlib-iconset.md)
 - [BundleLoader](/docs/reference/extensions/cork-app-build/BundleLoader.md)
 - [dist](/docs/reference/extensions/cork-app-build/dist.md)
 - [Cork App Build](/docs/reference/extensions/cork-app-build/guides/readme.md)

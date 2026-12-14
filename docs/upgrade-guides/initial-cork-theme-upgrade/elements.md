@@ -49,6 +49,7 @@ Menu elements read their links with a new markup format: see [Nav Markup](nav-ma
 | (new) | `cork-panel-mobile-collapse`. See [cork-panel-mobile-collapse](#cork-panel-mobile-collapse). |
 | `ucdlib-md`, `ucdlib-md-content` | `cork-markdown`. See [cork-markdown](#cork-markdown). |
 | (new) | `cork-percentage-counter`. See [cork-percentage-counter](#cork-percentage-counter). |
+| `ucdlib-icon`, `ucdlib-iconset`, `ucdlib-icons` | The same, kept for now. See [ucdlib-icon](#ucdlib-icon). |
 
 ## Not moving
 
@@ -1045,3 +1046,24 @@ Replaces the `cork-app-toast` element that apps copied from one another, and the
 - The error icon is an exclamation, not an X, since the toast now has an X close button.
 
 See the [reference](../../reference/extensions/cork-app-utils/elements/cork-app-toast.md), and [CorkToastModel](../../reference/extensions/cork-app-utils/CorkToastModel.md) for examples.
+
+## ucdlib-icon
+
+`ucdlib-icon`, `ucdlib-iconset` and the iconsets are kept, under the same tag names, so apps can upgrade without changing their icons at once. They're legacy and will be retired: use `cork-icon` for new work. Only the imports change:
+
+| Old | New |
+| --- | --- |
+| `@ucd-lib/theme-elements/ucdlib/ucdlib-icon/ucdlib-icon.js` | `@ucd-lib/cork-theme/elements/ucdlib-icon` |
+| `@ucd-lib/theme-elements/ucdlib/ucdlib-iconset/ucdlib-iconset.js` | `@ucd-lib/cork-theme/elements/ucdlib-iconset` |
+| `@ucd-lib/theme-elements/ucdlib/ucdlib-icons/ucdlib-icons.js` (the default `ucdlib` set) | `@ucd-lib/cork-theme/elements/ucdlib-icons`, which also defines `ucdlib-icon` and `ucdlib-iconset` |
+| `@ucd-lib/theme-elements/ucdlib/ucdlib-icons/academic.js` (or `editor.js`, `sitefarm.js`) | `@ucd-lib/cork-theme/elements/ucdlib-icons/academic.js` (or `editor.js`, `sitefarm.js`) |
+| `@ucd-lib/theme-elements/ucdlib/ucdlib-icons/utils.js` (`renderIconSet`) | `@ucd-lib/cork-theme/elements/ucdlib-icons/utils.js` |
+
+Fixes:
+
+- An icon added before its set, or before the set has that icon, appears once it does. Each waiting icon used to add another window listener on every update, and never removed them.
+- Clearing `icon` removes the icon.
+- Iconset names with characters like dots work.
+- Icons are hidden from screen readers, as `cork-icon`'s are by default: give their buttons and links a name.
+
+See the [reference](../../reference/elements/ucdlib-icon.md).

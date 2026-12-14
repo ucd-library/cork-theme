@@ -37,6 +37,8 @@ or `docs jsdoc <name>` for one page.
 - [cork-select](elements/cork-select.md): A select menu with campus's styles, built on Web Awesome's select (wa-select), from a native select element.
 - [cork-slideshow](elements/cork-slideshow.md): A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.
 - [cork-toast](elements/cork-toast.md): A toast: a short message that appears at the bottom of the window (left, center or right), and hides itself after a few seconds.
+- [ucdlib-icon](elements/ucdlib-icon.md): Legacy: an icon from a ucdlib-iconset, or an image file.
+- [ucdlib-iconset](elements/ucdlib-iconset.md): Legacy: a set of svg icons, for ucdlib-icon's icon attribute.
 
 ## Utils
 

@@ -7,7 +7,6 @@ Icon-only links or buttons, shown in the cork-header bar, e.g. for an account or
 
 Each link or button needs an icon: a cork-icon, a Font Awesome icon (in its SVG+JS mode, which swaps it for an svg), or an svg.
 Items without one aren't shown. Only the icon is shown: the link's text becomes its accessible name, so write it as you'd want it read.
-When the header bar shrinks on scroll, the icons shrink too, and the UC Davis logo is hidden to make room.
 
 ## Properties
 
