@@ -36,6 +36,14 @@ For more information about using `@ucd-lib/cork-theme`, see the [docs site](http
     - [Peer ranges](#peer-ranges)
   - [Docs in the npm package](#docs-in-the-npm-package)
   - [Element Demos](#element-demos)
+- [Releasing a New Version](#releasing-a-new-version)
+  - [1. Choose the version](#1-choose-the-version)
+  - [2. Bump it](#2-bump-it)
+  - [3. Regenerate](#3-regenerate)
+  - [4. Commit and tag](#4-commit-and-tag)
+  - [5. Publish to npm](#5-publish-to-npm)
+  - [6. Build and upload the bundles](#6-build-and-upload-the-bundles)
+  - [7. Deploy the docs site](#7-deploy-the-docs-site)
 - [References](#references)
 
 ## Local Development
@@ -290,6 +298,85 @@ A demo module can export:
 | `categoryBrandMenu` | `Boolean` | Shows a Category Brand menu above the demo, which adds a campus category brand class (`category-brand--<name>`) to the element's markup. For elements that support brand classes. | `cork-brand-textbox` |
 | `outputClass` | `String` | Classes put on the demo output area, around the element, for elements that rely on a campus wrapper's styles. The area then drops its own white background, so the wrapper's shows. | `cork-footer-collapse` and `cork-nav-footer` use `footer`, campus's footer |
 | `actions` | `Array` | Buttons shown above the demo, each `{ label, run(element) }`, which call `run` with the demo element. For elements that need something done to them to show, since the demo renders only the element itself. | `cork-modal` opens the modal |
+
+## Releasing a New Version
+
+A release has three parts:
+
+- the npm package, `@ucd-lib/cork-theme`, published from `services/`;
+- the prebuilt bundles for that version, uploaded to the `cork-theme` bucket;
+- the docs site, which serves the docs and the bundles.
+
+Do them in this order, so the bundles match what's on npm. The local dev container must be running.
+
+### 1. Choose the version
+
+The version follows [semantic versioning](https://semver.org/):
+
+- **Patch** (`1.0.1`): fixes only.
+- **Minor** (`1.1.0`): new elements, utils, options or styles that existing apps don't have to change for.
+- **Major** (`2.0.0`): anything apps must change for, such as a removed or renamed element, property, event, class or export. Add an upgrade guide for it in [docs/upgrade-guides](docs/upgrade-guides/readme.md).
+
+A version number can only be used once: npm won't take it twice, and the bucket refuses to replace a version's bundles (see step 6).
+
+### 2. Bump it
+
+```bash
+./devops/cmds/run-npm.sh version 1.1.0 --no-git-tag-version
+```
+
+This sets `version` in `services/package.json` and its lockfile. The git tag comes in step 4, after the regenerated files are committed.
+
+### 3. Regenerate
+
+```bash
+./devops/cmds/run-package-tool.sh styles run-all
+./devops/cmds/run-package-tool.sh docs run-all
+```
+
+Then check the docs site, and that `git status` only shows changes you expect.
+
+### 4. Commit and tag
+
+```bash
+git add -A
+git commit -m "v1.1.0"
+git tag v1.1.0
+git push && git push --tags
+```
+
+### 5. Publish to npm
+
+From `services/`, logged in to npm as an account that can publish to `@ucd-lib`:
+
+```bash
+cd services
+npm publish --access public
+```
+
+`prepack` copies the docs into the package first (see [Docs in the npm package](#docs-in-the-npm-package)). To see what will be published without publishing, run `npm pack --dry-run`.
+
+### 6. Build and upload the bundles
+
+The docs site serves prebuilt bundles at `/bundle` (see [docs/getting-started/bundles.md](docs/getting-started/bundles.md)). Build the new version's bundles, check them, and upload them to `gs://cork-theme/bundles/<version>/`:
+
+```bash
+./devops/cmds/run-package-tool.sh bundles build
+# check it at http://localhost:3000/bundle/test?ver=1.1.0
+./devops/cmds/run-package-tool.sh bundles upload
+```
+
+Both commands use the version in `services/package.json`, unless you give one (`build --ver <version>`, `upload <version>`).
+
+- **Credentials:** uploading needs the bucket key in `secrets/gc-key.json`, from `./devops/cmds/get-gc-key.sh`. The local dev container mounts it.
+- **Builds:** `bundles build --builds theme-cork suite-cork` builds only some bundles, for a quicker check.
+- **List:** `bundles list` shows the versions built locally and in the bucket.
+
+`upload` refuses to replace a version that's already in the bucket. Browsers keep a version's bundle for up to a year once they have it, so a replaced bundle wouldn't reach them: release a new version instead. `upload --force` replaces it anyway, for a mistake caught straight after uploading, before anything uses it.
+
+### 7. Deploy the docs site
+
+Build and deploy the docs site's image. The image build will download every version's bundles from the bucket. That step is commented out in `services/Dockerfile` until the deploy is set up: see the comment there for the build secret it needs.
 
 ## References
 

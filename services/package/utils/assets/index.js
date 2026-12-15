@@ -39,17 +39,20 @@ const ACCENT_ROTATE = -25;
  * - an svg element, including the one Font Awesome's SVG+JS mode swaps an <i class="fa-…"> for;
  * - a cork-icon, via its getIconData() method, whatever its fetch-strategy, so it works for an icon that's never shown.
  *   cork-theme doesn't import cork-icon: the element is duck-typed, and waited for if it isn't defined yet;
- * - any element with an svg in its shadow root, e.g. ucdlib-icon.
+ * - any element with an svg in its shadow root, e.g. ucdlib-icon. An icon that draws its svg later, e.g. a ucdlib-icon whose
+ *   iconset hasn't loaded yet, is waited for, up to opts.timeout.
  *
  * A Font Awesome <i> that hasn't been swapped yet (or webfont Font Awesome, which never is) has no SVG, and returns null.
  * @param {Element} ele - The icon element.
+ * @param {Object} opts - Options.
+ * @param {Number} opts.timeout - How long to wait, in ms, for a custom element to be defined and draw its svg. Default: 3000
  * @returns {Promise<String|null>} The SVG markup, or null if there isn't one.
  * @example
  * import { getIconSvg } from '@ucd-lib/cork-theme/utils/assets';
  *
  * const svg = await getIconSvg(document.querySelector('cork-icon[icon="fas.book"]'));
  */
-export async function getIconSvg(ele) {
+export async function getIconSvg(ele, opts={}) {
   if ( !ele ) return null;
   if ( ele instanceof SVGSVGElement ) return new XMLSerializer().serializeToString(ele);
   if ( ele.localName === 'cork-icon' ) {
@@ -58,8 +61,40 @@ export async function getIconSvg(ele) {
     const data = await ele.getIconData();
     return data?.contents || null;
   }
-  const shadowSvg = ele.shadowRoot?.querySelector('svg');
+  const shadowSvg = await _waitForShadowSvg(ele, opts.timeout ?? 3000);
   return shadowSvg ? new XMLSerializer().serializeToString(shadowSvg) : null;
+}
+
+/**
+ * @description Waits for a custom element to be defined and to have an svg in its shadow root, e.g. a ucdlib-icon once its
+ * iconset loads. Returns at once for an element that isn't custom, or already has one.
+ * @param {Element} ele - The element.
+ * @param {Number} timeout - The longest to wait, in ms.
+ * @returns {Promise<SVGSVGElement|null>} The svg, or null if none appeared in time.
+ */
+async function _waitForShadowSvg(ele, timeout) {
+  const find = () => ele.shadowRoot?.querySelector('svg') || null;
+  if ( find() || !ele.localName.includes('-') || timeout <= 0 ) return find();
+
+  const deadline = Date.now() + timeout;
+  const timer = ms => new Promise(resolve => setTimeout(resolve, ms));
+  if ( !customElements.get(ele.localName) ) {
+    await Promise.race([customElements.whenDefined(ele.localName), timer(timeout)]);
+  }
+  if ( find() || !ele.shadowRoot ) return find();
+
+  return new Promise(resolve => {
+    const observer = new MutationObserver(() => {
+      if ( !find() ) return;
+      observer.disconnect();
+      resolve(find());
+    });
+    observer.observe(ele.shadowRoot, { childList: true, subtree: true });
+    timer(Math.max(0, deadline - Date.now())).then(() => {
+      observer.disconnect();
+      resolve(find());
+    });
+  });
 }
 
 /**

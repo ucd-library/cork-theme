@@ -16,6 +16,13 @@ const DOC_ROUTES = [
   [/^\/reference\/utils\/([^/]+)\/readme\.md$/, '/utils/$1'],
   [/^\/reference\/utils\/controllers\/([^/]+)\.md$/, '/utils/controllers/$1'],
   [/^\/reference\/utils\/([^/]+)\.md$/, '/utils/$1'],
+  // Getting Started guides: the section's readme.md is its index
+  [/^\/getting-started\/readme\.md$/, '/getting-started'],
+  [/^\/getting-started\/([^/]+)\.md$/, '/getting-started/$1'],
+  // Upgrade guides: the list of guides, each guide's index (its readme.md), and its topics
+  [/^\/upgrade-guides\/readme\.md$/, '/upgrade-guides'],
+  [/^\/upgrade-guides\/([^/]+)\/readme\.md$/, '/upgrade-guides/$1'],
+  [/^\/upgrade-guides\/([^/]+)\/([^/]+)\.md$/, '/upgrade-guides/$1/$2'],
   // Extensions (see package-tools docs extensions): the generated index, guides and reference pages, and cork-theme's own notes,
   // whose readme.md is shown on the index
   [/^\/reference\/extensions\/([^/]+)\/readme\.md$/, '/extensions/$1'],
@@ -207,12 +214,13 @@ export default class MarkdownController {
   /**
    * @description marked walkTokens callback. Rewrites a relative link to another doc to its app route, keeping any query and #hash,
    * or turns it into plain text if the doc has no route. A relative image is pointed at the docs folder the server serves at /docs/,
-   * since the page's own URL is an app route. Links with a scheme (e.g. https:), starting with //, or #hash only are left alone.
+   * since the page's own URL is an app route. Links with a scheme (e.g. https:), starting with //, or #hash only are left alone,
+   * as are links starting with a single / (a page on this site, e.g. /bundle/test or /llms.txt).
    * @param {Object} token - marked token
    */
   _rewriteLink(token){
     if ( !['link', 'image'].includes(token.type) || !token.href ) return;
-    if ( /^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(token.href) ) return;
+    if ( /^([a-z][a-z0-9+.-]*:|\/|#)/i.test(token.href) ) return;
 
     const url = new URL(token.href, `http://docs/${(this._docPath || '').replace(/^\/+/, '')}`);
     if ( token.type === 'image' ) {

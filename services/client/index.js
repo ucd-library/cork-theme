@@ -3,6 +3,7 @@ import express from 'express';
 import {logReqMiddleware} from '@ucd-lib/logger';
 
 import assetRoutes from './controllers/assets.js';
+import bundleRoutes from './controllers/bundles.js';
 import docsRoutes from './controllers/docs.js';
 import staticRoutes from './controllers/static.js';
 import config from './dev/lib/config.js';
@@ -35,6 +36,7 @@ app.use(corsMiddleware);
 app.use(logReqMiddleware(logger));
 app.use(contextMiddleware);
 app.use(assetRoutes);
+app.use(bundleRoutes);
 app.use(docsRoutes);
 app.use('/icon', iconApiMiddleware({iconsets}));
 // after /icon, which registers the iconsets that staticRoutes() preloads

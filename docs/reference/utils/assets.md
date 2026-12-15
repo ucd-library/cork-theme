@@ -13,7 +13,7 @@ import { copyImages, copyFonts } from '@ucd-lib/cork-theme/utils/assets/copy.js'
 
 - [cssUrl(url)](#cssurlurl)
 - [optionalCssUrl(url)](#optionalcssurlurl)
-- [getIconSvg(ele)](#geticonsvgele)
+- [getIconSvg(ele, opts)](#geticonsvgele-opts)
 - [svgToDataUri(svg)](#svgtodataurisvg)
 - [svgToAccent(svg, opts)](#svgtoaccentsvg-opts)
 - [setImageCssCustomProperties(host, opts)](#setimagecsscustompropertieshost-opts)
@@ -43,19 +43,22 @@ so the document's value applies.
 
 **Returns:** `String\|undefined` - e.g. 'url("/images/bar.webp")', or undefined if no URL.
 
-## getIconSvg(ele)
+## getIconSvg(ele, opts)
 
 Gets an icon element's SVG, for use as an image, e.g. with svgToDataUri(). Reads:
 - an svg element, including the one Font Awesome's SVG+JS mode swaps an &lt;i class="fa-…"> for;
 - a cork-icon, via its getIconData() method, whatever its fetch-strategy, so it works for an icon that's never shown.
   cork-theme doesn't import cork-icon: the element is duck-typed, and waited for if it isn't defined yet;
-- any element with an svg in its shadow root, e.g. ucdlib-icon.
+- any element with an svg in its shadow root, e.g. ucdlib-icon. An icon that draws its svg later, e.g. a ucdlib-icon whose
+  iconset hasn't loaded yet, is waited for, up to opts.timeout.
 
 A Font Awesome &lt;i> that hasn't been swapped yet (or webfont Font Awesome, which never is) has no SVG, and returns null.
 
 | Param | Type | Description |
 | --- | --- | --- |
 | `ele` | `Element` | The icon element. |
+| `opts` | `Object` | Options. |
+| `opts.timeout` | `Number` | How long to wait, in ms, for a custom element to be defined and draw its svg. Default: 3000 |
 
 **Returns:** `Promise<String\|null>` - The SVG markup, or null if there isn't one.
 

@@ -7,9 +7,12 @@ services:
       - .env
     environment:
       APP_ENV: ${APP_ENV:-dev}
+      # the bucket key, from devops/cmds/get-gc-key.sh, for package-tools bundles upload/download
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/gc-key.json
     volumes:
       - ../../../services:/services
       - ../../../docs:/docs
+      - ../../../secrets:/secrets:ro
       - /services/node_modules
     ports:
       - ${APP_HOST_PORT:-3000}:${APP_CONTAINER_PORT:-3000}

@@ -184,7 +184,7 @@ class Docs {
     }
 
     // Known groups first, in this order, then any others
-    const headings = { '': 'Overview', reference: 'Reference', 'upgrade-guides': 'Upgrade guides', extensions: 'Extension notes (also shown on each extension\'s reference page)' };
+    const headings = { '': 'Overview', 'getting-started': 'Getting started', reference: 'Reference', 'upgrade-guides': 'Upgrade guides', extensions: 'Extension notes (also shown on each extension\'s reference page)' };
     const order = Object.keys(headings);
     const sorted = [...groups].sort(([a], [b]) => (order.indexOf(a) + 1 || order.length + 1) - (order.indexOf(b) + 1 || order.length + 1));
     const out = [

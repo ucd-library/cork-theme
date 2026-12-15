@@ -157,6 +157,155 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
+          "name": "CorkBrandingBar",
+          "slots": [
+            {
+              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
+              "name": "site-logo"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-branding-bar'",
+                  "description": "Tag name to register. Default: 'cork-branding-bar'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "noSiteLogo",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "attribute": "no-site-logo"
+            },
+            {
+              "kind": "field",
+              "name": "siteName",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "attribute": "site-name"
+            },
+            {
+              "kind": "field",
+              "name": "siteUrl",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "attribute": "site-url"
+            },
+            {
+              "kind": "field",
+              "name": "slogan",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "attribute": "slogan"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "no-site-logo",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the logo. Attribute: no-site-logo.",
+              "fieldName": "noSiteLogo"
+            },
+            {
+              "name": "site-name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"UC Davis Library\"",
+              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
+              "fieldName": "siteName"
+            },
+            {
+              "name": "site-url",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"/\"",
+              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
+              "fieldName": "siteUrl"
+            },
+            {
+              "name": "slogan",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional text below the site name. Attribute: slogan.",
+              "fieldName": "slogan"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-branding-bar"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-branding-bar",
+          "declaration": {
+            "name": "CorkBrandingBar",
+            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-collapse/cork-collapse.js",
       "declarations": [
         {
@@ -395,155 +544,6 @@
           "declaration": {
             "name": "CorkBrandTextbox",
             "module": "package/elements/cork-brand-textbox/cork-brand-textbox.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-branding-bar/cork-branding-bar.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's masthead: a logo and the site name, with an optional slogan, both linking to the site's homepage. Add it as a child of the {@link cork-header } element.",
-          "name": "CorkBrandingBar",
-          "slots": [
-            {
-              "description": "Custom logo, in place of the library's book logo. The first direct child img element is assigned here automatically. - It needs no alt text, since the logo link is hidden from assistive technology. - Size it with the app's own CSS, since it stays in the light DOM.",
-              "name": "site-logo"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-branding-bar'",
-                  "description": "Tag name to register. Default: 'cork-branding-bar'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "noSiteLogo",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "attribute": "no-site-logo"
-            },
-            {
-              "kind": "field",
-              "name": "siteName",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "attribute": "site-name"
-            },
-            {
-              "kind": "field",
-              "name": "siteUrl",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "attribute": "site-url"
-            },
-            {
-              "kind": "field",
-              "name": "slogan",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "attribute": "slogan"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "no-site-logo",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the logo. Attribute: no-site-logo.",
-              "fieldName": "noSiteLogo"
-            },
-            {
-              "name": "site-name",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"UC Davis Library\"",
-              "description": "Name of the site. Default: 'UC Davis Library'. Attribute: site-name.",
-              "fieldName": "siteName"
-            },
-            {
-              "name": "site-url",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"/\"",
-              "description": "URL for the logo and site name links. Default: '/'. Attribute: site-url.",
-              "fieldName": "siteUrl"
-            },
-            {
-              "name": "slogan",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "description": "Optional text below the site name. Attribute: slogan.",
-              "fieldName": "slogan"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-branding-bar"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-branding-bar",
-          "declaration": {
-            "name": "CorkBrandingBar",
-            "module": "package/elements/cork-branding-bar/cork-branding-bar.js"
           }
         }
       ]
@@ -1268,151 +1268,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-image-gallery/cork-image-gallery.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A grid of image thumbnails that open full size in a lightbox (PhotoSwipe), with zoom, swipe and captions.\n\nEach image can be passed in one of two ways:\n- a link to the full size image, wrapping its thumbnail\n- just an img, which opens its own src.\n\nIt's preferrable to give each link the full size image's width and height (data-pswp-width and data-pswp-height): the lightbox then opens smoothly from the thumbnail.\nWithout them, the element measures the image when its slide opens, so it may take a moment to settle the first time.",
-          "name": "CorkImageGallery",
-          "slots": [
-            {
-              "description": "The title and images. The title is an h1-h6, or an element with the data-heading attribute (see {@link HeadingController}), rendered in the shadow DOM: shown below a poster, and otherwise only the gallery's name for screen readers, as campus does. Each image is an a tag wrapping an img, with an href to the full size image, data-pswp-width and data-pswp-height, and a title for its caption; or an img.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "open",
-              "parameters": [
-                {
-                  "name": "index",
-                  "default": "0",
-                  "description": "Index of the image to open at. Default: 0",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "Opens the lightbox."
-            },
-            {
-              "kind": "method",
-              "name": "close",
-              "description": "Closes the lightbox, if it's open."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-image-gallery'",
-                  "description": "Tag name to register. Default: 'cork-image-gallery'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "poster",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows only the first image, full width, with the title below it. Attribute: poster.",
-              "attribute": "poster"
-            },
-            {
-              "kind": "field",
-              "name": "groupLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The gallery's name for screen readers, which announce the images as a group with this name. Use it to name a gallery without a title, since a title is only shown on a poster. Default: the title's text, or 'Image gallery'. Attribute: group-label.",
-              "attribute": "group-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, attributes: true}, this._onChildListMutation) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-image-gallery-open",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the lightbox opens. detail.index: the index of the image it opened at. Bubbles and is composed."
-            },
-            {
-              "name": "cork-image-gallery-close",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the lightbox closes. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "poster",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows only the first image, full width, with the title below it. Attribute: poster.",
-              "fieldName": "poster"
-            },
-            {
-              "name": "group-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The gallery's name for screen readers, which announce the images as a group with this name. Use it to name a gallery without a title, since a title is only shown on a poster. Default: the title's text, or 'Image gallery'. Attribute: group-label.",
-              "fieldName": "groupLabel"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-image-gallery"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkImageGallery",
-            "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-image-gallery",
-          "declaration": {
-            "name": "CorkImageGallery",
-            "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-header/cork-header.js",
       "declarations": [
         {
@@ -1759,6 +1614,270 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-image-gallery/cork-image-gallery.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A grid of image thumbnails that open full size in a lightbox (PhotoSwipe), with zoom, swipe and captions.\n\nEach image can be passed in one of two ways:\n- a link to the full size image, wrapping its thumbnail\n- just an img, which opens its own src.\n\nIt's preferrable to give each link the full size image's width and height (data-pswp-width and data-pswp-height): the lightbox then opens smoothly from the thumbnail.\nWithout them, the element measures the image when its slide opens, so it may take a moment to settle the first time.",
+          "name": "CorkImageGallery",
+          "slots": [
+            {
+              "description": "The title and images. The title is an h1-h6, or an element with the data-heading attribute (see {@link HeadingController}), rendered in the shadow DOM: shown below a poster, and otherwise only the gallery's name for screen readers, as campus does. Each image is an a tag wrapping an img, with an href to the full size image, data-pswp-width and data-pswp-height, and a title for its caption; or an img.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "open",
+              "parameters": [
+                {
+                  "name": "index",
+                  "default": "0",
+                  "description": "Index of the image to open at. Default: 0",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Opens the lightbox."
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "description": "Closes the lightbox, if it's open."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-image-gallery'",
+                  "description": "Tag name to register. Default: 'cork-image-gallery'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "poster",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only the first image, full width, with the title below it. Attribute: poster.",
+              "attribute": "poster"
+            },
+            {
+              "kind": "field",
+              "name": "groupLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The gallery's name for screen readers, which announce the images as a group with this name. Use it to name a gallery without a title, since a title is only shown on a poster. Default: the title's text, or 'Image gallery'. Attribute: group-label.",
+              "attribute": "group-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, attributes: true}, this._onChildListMutation) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-image-gallery-open",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the lightbox opens. detail.index: the index of the image it opened at. Bubbles and is composed."
+            },
+            {
+              "name": "cork-image-gallery-close",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the lightbox closes. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "poster",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows only the first image, full width, with the title below it. Attribute: poster.",
+              "fieldName": "poster"
+            },
+            {
+              "name": "group-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The gallery's name for screen readers, which announce the images as a group with this name. Use it to name a gallery without a title, since a title is only shown on a poster. Default: the title's text, or 'Image gallery'. Attribute: group-label.",
+              "fieldName": "groupLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-image-gallery"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkImageGallery",
+            "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-image-gallery",
+          "declaration": {
+            "name": "CorkImageGallery",
+            "module": "package/elements/cork-image-gallery/cork-image-gallery.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-markdown/cork-markdown.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
+          "name": "CorkMarkdown",
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-markdown'",
+                  "description": "Tag name to register. Default: 'cork-markdown'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "markdown",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "attribute": "markdown"
+            },
+            {
+              "kind": "field",
+              "name": "markedOptions",
+              "privacy": "public",
+              "type": {
+                "text": "Object|Object[]"
+              },
+              "default": "{}",
+              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
+            },
+            {
+              "kind": "field",
+              "name": "headingIdPrefix",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "attribute": "heading-id-prefix"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "markdown",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
+              "fieldName": "markdown"
+            },
+            {
+              "name": "heading-id-prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "'md-'",
+              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
+              "fieldName": "headingIdPrefix"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "MainDomElementMixin",
+              "package": "@ucd-lib/cork-theme/utils/mixins"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-markdown"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-markdown",
+          "declaration": {
+            "name": "CorkMarkdown",
+            "module": "package/elements/cork-markdown/cork-markdown.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-modal/cork-modal.js",
       "declarations": [
         {
@@ -2006,125 +2125,6 @@
           "declaration": {
             "name": "CorkModal",
             "module": "package/elements/cork-modal/cork-modal.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-markdown/cork-markdown.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Renders markdown as sanitized HTML in the light DOM (no shadow root), so it inherits styles.\n\n- The markdown comes from the markdown property, or from a child script tag with type=\"text/markdown\", \nwhich is reread whenever its text changes. \n- Uses marked and DOMPurify packages, for parsing and sanitization. Behavior can be customized via markedOptions property.\n- Headings get GitHub-style ids (via marked-gfm-heading-id), with headingIdPrefix in front, e.g. '## Slots' gets id=\"md-slots\".\nThe prefix stops DOMPurify from removing ids that match DOM properties, such as 'children' or 'title'.\nRelative links with a #hash get the same prefix added, so `[Slots](#slots)` and `[Slots](other.md#slots)` still point at the heading.",
-          "name": "CorkMarkdown",
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-markdown'",
-                  "description": "Tag name to register. Default: 'cork-markdown'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "markdown",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "attribute": "markdown"
-            },
-            {
-              "kind": "field",
-              "name": "markedOptions",
-              "privacy": "public",
-              "type": {
-                "text": "Object|Object[]"
-              },
-              "default": "{}",
-              "description": "Options for marked package, merged over the defaults: {breaks: true, gfm: true}, and custom list and table renderers that add certain theme classes. Takes the same object as marked.use(), including renderer methods. See https://marked.js.org/using_advanced. Or an array of them, applied in order, e.g. to add an extension such as marked-highlight alongside your own options. Property only."
-            },
-            {
-              "kind": "field",
-              "name": "headingIdPrefix",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "attribute": "heading-id-prefix"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController(this, {childList: true, subtree: true, characterData: true}, this._onChildListMutation) }"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "markdown",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The markdown to render. Set from the \"text/markdown\" script child, if there is one. Attribute: markdown.",
-              "fieldName": "markdown"
-            },
-            {
-              "name": "heading-id-prefix",
-              "type": {
-                "text": "string"
-              },
-              "default": "'md-'",
-              "description": "Put in front of each heading's id, and of the #hash in relative links. Default: 'md-'. Attribute: heading-id-prefix.",
-              "fieldName": "headingIdPrefix"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "MainDomElementMixin",
-              "package": "@ucd-lib/cork-theme/utils/mixins"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-markdown"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-markdown",
-          "declaration": {
-            "name": "CorkMarkdown",
-            "module": "package/elements/cork-markdown/cork-markdown.js"
           }
         }
       ]
@@ -3951,6 +3951,126 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
+          "name": "CorkPrimaryNav",
+          "slots": [
+            {
+              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-primary-nav'",
+                  "description": "Tag name to register. Default: 'cork-primary-nav'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-primary-nav"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-primary-nav",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-quick-links/cork-quick-links.js",
       "declarations": [
         {
@@ -4258,126 +4378,6 @@
           "declaration": {
             "name": "CorkQuickLinks",
             "module": "package/elements/cork-quick-links/cork-quick-links.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
-          "name": "CorkPrimaryNav",
-          "slots": [
-            {
-              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-primary-nav'",
-                  "description": "Tag name to register. Default: 'cork-primary-nav'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-primary-nav"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-primary-nav",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
           }
         }
       ]
@@ -5248,6 +5248,170 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-slideshow/cork-slideshow.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
+          "name": "CorkSlideshow",
+          "slots": [
+            {
+              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "carouselEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM carousel."
+            },
+            {
+              "kind": "method",
+              "name": "goToSlide",
+              "parameters": [
+                {
+                  "name": "index",
+                  "description": "The slide's index.",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves the slideshow to a slide."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-slideshow'",
+                  "description": "Tag name to register. Default: 'cork-slideshow'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "thumbnails",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "attribute": "thumbnails"
+            },
+            {
+              "kind": "field",
+              "name": "aspectRatio",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "contain",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "attribute": "contain",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
+            }
+          ],
+          "events": [
+            {
+              "name": "cork-slideshow-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "thumbnails",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "fieldName": "thumbnails"
+            },
+            {
+              "name": "aspect-ratio",
+              "type": {
+                "text": "string"
+              },
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "name": "contain",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "fieldName": "contain"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-slideshow"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-slideshow",
+          "declaration": {
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-select/cork-select.js",
       "declarations": [
         {
@@ -5413,287 +5577,6 @@
           "declaration": {
             "name": "CorkSelect",
             "module": "package/elements/cork-select/cork-select.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-slideshow/cork-slideshow.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
-          "name": "CorkSlideshow",
-          "slots": [
-            {
-              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "carouselEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM carousel."
-            },
-            {
-              "kind": "method",
-              "name": "goToSlide",
-              "parameters": [
-                {
-                  "name": "index",
-                  "description": "The slide's index.",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "Moves the slideshow to a slide."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-slideshow'",
-                  "description": "Tag name to register. Default: 'cork-slideshow'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "thumbnails",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "attribute": "thumbnails"
-            },
-            {
-              "kind": "field",
-              "name": "aspectRatio",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "attribute": "aspect-ratio"
-            },
-            {
-              "kind": "field",
-              "name": "contain",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "attribute": "contain",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
-            }
-          ],
-          "events": [
-            {
-              "name": "cork-slideshow-change",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "thumbnails",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "fieldName": "thumbnails"
-            },
-            {
-              "name": "aspect-ratio",
-              "type": {
-                "text": "string"
-              },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "fieldName": "aspectRatio"
-            },
-            {
-              "name": "contain",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "fieldName": "contain"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-slideshow"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-slideshow",
-          "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icon/ucdlib-icon.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Legacy: an icon from a ucdlib-iconset, or an image file. Kept for upgrading from",
-          "name": "UcdlibIcon",
-          "cssProperties": [
-            {
-              "description": "The icon's fill.",
-              "name": "--ucdlib-icon-fill-color",
-              "default": "currentcolor"
-            },
-            {
-              "description": "The icon's stroke.",
-              "name": "--ucdlib-icon-stroke-color",
-              "default": "none"
-            },
-            {
-              "description": "The icon's width.",
-              "name": "--ucdlib-icon-width",
-              "default": "24px"
-            },
-            {
-              "description": "The icon's height.",
-              "name": "--ucdlib-icon-height",
-              "default": "24px"
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'ucdlib-icon'",
-                  "description": "The tag name. Default: 'ucdlib-icon'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element."
-            },
-            {
-              "kind": "field",
-              "name": "icon",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The icon: '{iconset}:{icon}', e.g. 'academic:zotero', or just the icon's name for the default ucdlib set, e.g. 'book'. Attribute: icon.",
-              "attribute": "icon"
-            },
-            {
-              "kind": "field",
-              "name": "src",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The URL of an image file to show instead, without an iconset. Used if icon isn't set. Attribute: src.",
-              "attribute": "src"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "icon",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The icon: '{iconset}:{icon}', e.g. 'academic:zotero', or just the icon's name for the default ucdlib set, e.g. 'book'. Attribute: icon.",
-              "fieldName": "icon"
-            },
-            {
-              "name": "src",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The URL of an image file to show instead, without an iconset. Used if icon isn't set. Attribute: src.",
-              "fieldName": "src"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "ucdlib-icon"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "UcdlibIcon",
-            "module": "package/elements/ucdlib-icon/ucdlib-icon.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ucdlib-icon",
-          "declaration": {
-            "name": "UcdlibIcon",
-            "module": "package/elements/ucdlib-icon/ucdlib-icon.js"
           }
         }
       ]
@@ -6008,76 +5891,117 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icons/academic.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icons/editor.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icons/sitefarm.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icons/ucdlib.js",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/ucdlib-icons/utils.js",
+      "path": "package/elements/ucdlib-icon/ucdlib-icon.js",
       "declarations": [
         {
-          "kind": "function",
-          "name": "renderIconSet",
-          "parameters": [
+          "kind": "class",
+          "description": "Legacy: an icon from a ucdlib-iconset, or an image file. Kept for upgrading from",
+          "name": "UcdlibIcon",
+          "cssProperties": [
             {
-              "name": "icons",
-              "description": "An svg with a defs of g elements, each with an id: the icon's name.",
-              "type": {
-                "text": "TemplateResult"
-              }
+              "description": "The icon's fill.",
+              "name": "--ucdlib-icon-fill-color",
+              "default": "currentcolor"
             },
             {
-              "name": "name",
-              "description": "The iconset's name, e.g. 'books' for <ucdlib-icon icon=\"books:novel\">.",
-              "type": {
-                "text": "String"
-              }
+              "description": "The icon's stroke.",
+              "name": "--ucdlib-icon-stroke-color",
+              "default": "none"
             },
             {
-              "name": "size",
-              "default": "24",
-              "description": "The icons' size, for their viewBox, if a g has no viewBox of its own. Icons must be square. Default: 24",
-              "type": {
-                "text": "Number"
-              }
+              "description": "The icon's width.",
+              "name": "--ucdlib-icon-width",
+              "default": "24px"
             },
             {
-              "name": "label",
-              "default": "''",
-              "description": "A friendly name for the iconset. Default: the name.",
-              "type": {
-                "text": "String"
-              }
+              "description": "The icon's height.",
+              "name": "--ucdlib-icon-height",
+              "default": "24px"
             }
-          ]
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'ucdlib-icon'",
+                  "description": "The tag name. Default: 'ucdlib-icon'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element."
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon: '{iconset}:{icon}', e.g. 'academic:zotero', or just the icon's name for the default ucdlib set, e.g. 'book'. Attribute: icon.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The URL of an image file to show instead, without an iconset. Used if icon isn't set. Attribute: src.",
+              "attribute": "src"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The icon: '{iconset}:{icon}', e.g. 'academic:zotero', or just the icon's name for the default ucdlib set, e.g. 'book'. Attribute: icon.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The URL of an image file to show instead, without an iconset. Used if icon isn't set. Attribute: src.",
+              "fieldName": "src"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "ucdlib-icon"
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "renderIconSet",
+          "name": "default",
           "declaration": {
-            "name": "renderIconSet",
-            "module": "package/elements/ucdlib-icons/utils.js"
+            "name": "UcdlibIcon",
+            "module": "package/elements/ucdlib-icon/ucdlib-icon.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ucdlib-icon",
+          "declaration": {
+            "name": "UcdlibIcon",
+            "module": "package/elements/ucdlib-icon/ucdlib-icon.js"
           }
         }
       ]
@@ -6301,6 +6225,82 @@
           "declaration": {
             "name": "UcdlibIconset",
             "module": "package/elements/ucdlib-iconset/ucdlib-iconset.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/ucdlib-icons/academic.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/ucdlib-icons/editor.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/ucdlib-icons/sitefarm.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/ucdlib-icons/ucdlib.js",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/ucdlib-icons/utils.js",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "renderIconSet",
+          "parameters": [
+            {
+              "name": "icons",
+              "description": "An svg with a defs of g elements, each with an id: the icon's name.",
+              "type": {
+                "text": "TemplateResult"
+              }
+            },
+            {
+              "name": "name",
+              "description": "The iconset's name, e.g. 'books' for <ucdlib-icon icon=\"books:novel\">.",
+              "type": {
+                "text": "String"
+              }
+            },
+            {
+              "name": "size",
+              "default": "24",
+              "description": "The icons' size, for their viewBox, if a g has no viewBox of its own. Icons must be square. Default: 24",
+              "type": {
+                "text": "Number"
+              }
+            },
+            {
+              "name": "label",
+              "default": "''",
+              "description": "A friendly name for the iconset. Default: the name.",
+              "type": {
+                "text": "String"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "renderIconSet",
+          "declaration": {
+            "name": "renderIconSet",
+            "module": "package/elements/ucdlib-icons/utils.js"
           }
         }
       ]

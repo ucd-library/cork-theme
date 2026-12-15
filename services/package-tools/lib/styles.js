@@ -36,6 +36,10 @@ const CHARSET_RULE = /^@charset "[^"]+";\s*/;
 
 // Images at or under this size are inlined as data URIs; larger ones are loaded from a host (see _resolveImages).
 const INLINE_IMAGE_MAX_BYTES = 8 * 1024;
+// Images that are always loaded from a host, whatever their size. The header bar variants: a page shows only one, so embedding
+// them all costs every page ~60 KB. They're under the size limit since campus's 2026-12 re-export, so without this they'd be
+// embedded as a side effect.
+const NEVER_INLINE_IMAGES = [/^header-bar/];
 // Prefix of the custom property for each image in style-ucdlib.css and the css.js modules, e.g. --cork-image-header-bar1
 const IMAGE_PROPERTY_PREFIX = '--cork-image-';
 const IMAGE_MIME_TYPES = {
@@ -553,7 +557,8 @@ ${fontFaces.join('\n')}
   /**
    * @description Resolves relative image URLs (../images/...), so images work wherever the CSS ends up
    * (copied, bundled, or in Lit components). By default, images at most INLINE_IMAGE_MAX_BYTES become base64
-   * data URIs and larger ones keep their relative URL (campus's stylesheets, which sit next to images/).
+   * data URIs, except those matching NEVER_INLINE_IMAGES, and the rest keep their relative URL (campus's stylesheets, which
+   * sit next to images/).
    * With opts.cssVariables, every image becomes its custom property, e.g. var(--cork-image-header-bar1, none):
    * the fallback is the data URI for small images and none for large ones, so with no host set, a background
    * shorthand keeps its color and just has no image. Fails if a referenced image is missing.
@@ -577,7 +582,7 @@ ${fontFaces.join('\n')}
    * Fails if an image is missing, or if two images would share a custom property (e.g. bar.svg and bar.webp).
    * @param {String} css - Compiled CSS, as written to styles/css/.
    * @returns {Promise<Object>} Keyed by URL: { file, property, dataUri }, where dataUri is null for images
-   * larger than INLINE_IMAGE_MAX_BYTES (or of an unknown type).
+   * larger than INLINE_IMAGE_MAX_BYTES, matching NEVER_INLINE_IMAGES, or of an unknown type.
    */
   async _listImages(css) {
     const cssDir = path.join(STYLES_DIR, 'css');
@@ -596,7 +601,8 @@ ${fontFaces.join('\n')}
 
       const mime = IMAGE_MIME_TYPES[path.extname(file).toLowerCase()];
       const { size } = await fs.stat(filePath);
-      const dataUri = ( mime && size <= INLINE_IMAGE_MAX_BYTES ) ?
+      const inline = mime && size <= INLINE_IMAGE_MAX_BYTES && !NEVER_INLINE_IMAGES.some(pattern => pattern.test(file));
+      const dataUri = inline ?
         `data:${mime};base64,${(await fs.readFile(filePath)).toString('base64')}` :
         null;
       images[url] = { file, property, dataUri };

@@ -5,7 +5,7 @@ import '@ucd-lib/cork-theme/elements/cork-markdown';
 
 import { highlightExtension } from '../../lib/prism.js';
 
-// Get Started instructions. The hosted URLs are placeholders until the hosted build exists.
+// Get Started instructions. More in docs/getting-started/.
 const GET_STARTED = [
   'Install the package, for apps with a build step:',
   '```bash',
@@ -14,11 +14,9 @@ const GET_STARTED = [
   '```js',
   "import '@ucd-lib/cork-theme/elements/cork-header';",
   '```',
-  'Or add it straight to a page:',
+  'Or, without a build, add the prebuilt bundle to a page:',
   '```html',
-  '<!-- TODO: Replace with actual hosted URLs -->',
-  '<link rel="stylesheet" href="https://cork-theme.library.ucdavis.edu/css/style-ucdlib.css">',
-  '<script type="module" src="https://cork-theme.library.ucdavis.edu/js/cork-theme.js"></script>',
+  '<script src="https://cork-theme.library.ucdavis.edu/bundle?icon=cork"></script>',
   '```',
   'Then just add the markup:',
   '```html',
@@ -58,7 +56,7 @@ export function render() {
                     <p>Branded web components that work anywhere: styles built in, JavaScript self-contained, and documented well enough that you and your AI assistant can get it right the first time.</p>
                   </div>
                   <div class="alignable-promo__buttons">
-                    <a href="#" class="btn btn--primary btn--round">Get Started</a>
+                    <a href="/getting-started" class="btn btn--primary btn--round">Get Started</a>
                     <a href="/llms.txt" class="btn btn--invert  btn--round">I'm an AI agent!</a>
                   </div>
                 </div>
@@ -136,7 +134,7 @@ export function render() {
           <div class='u-space-mb'>
             <cork-markdown .markdown=${GET_STARTED} .markedOptions=${highlightExtension}></cork-markdown>
           </div>
-          <a href="#" class="btn btn--primary btn--round">More Information</a>
+          <a href="/getting-started" class="btn btn--primary btn--round">More Information</a>
         </div>
       </div>
     </div>

@@ -8,6 +8,14 @@
 - [Cork Theme Docs](/docs/readme.md)
 - [Upstream Styles Sync Log](/docs/upstream-styles-log.md)
 
+## Getting started
+
+- [Images and Fonts](/docs/getting-started/assets.md)
+- [With a Build: Setting Up an App](/docs/getting-started/build.md)
+- [Without a Build: Prebuilt Bundles](/docs/getting-started/bundles.md)
+- [Icons](/docs/getting-started/icons.md)
+- [Getting Started](/docs/getting-started/readme.md)
+
 ## Reference
 
 - [cork-accordion](/docs/reference/elements/cork-accordion.md)

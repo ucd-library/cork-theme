@@ -16,6 +16,8 @@ return html`
   <main class="l-main">
     <cork-pages selected=${this.page} attr-for-selected='page-id' fallback-selection='home'>
       <cork-theme-page-home page-id="home"></cork-theme-page-home>
+      <cork-theme-page-getting-started page-id="getting-started"></cork-theme-page-getting-started>
+      <cork-theme-page-upgrade-guides page-id="upgrade-guides"></cork-theme-page-upgrade-guides>
       <cork-theme-page-elements page-id="elements"></cork-theme-page-elements>
       <cork-theme-page-elements-single page-id="elements-single"></cork-theme-page-elements-single>
       <cork-theme-page-utils page-id="utils"></cork-theme-page-utils>
@@ -32,7 +34,17 @@ function renderHeader(){
   <cork-header>
     <cork-primary-nav>
       <ul>
-        <li><a>Get Started</a></li>
+        <li>
+          <a href="/getting-started">Get Started</a>
+          <span data-nav='description'>Overviews for developers and AI agents.</span>
+          <ul>
+            <li><a href='/getting-started/build'>With a Build</a></li>
+            <li><a href='/getting-started/bundles'>Without a Build</a></li>
+            <li><a href='/getting-started/assets'>Images and Fonts</a></li>
+            <li><a href='/getting-started/icons'>Icons</a></li>
+            <li><a href='/upgrade-guides'>Upgrade Guides</a></li>
+          </ul>
+        </li>
         <li>
           <a href="/elements">Elements</a>
           <span data-nav='description'>A collection of branded web components to drop into any site.</span>

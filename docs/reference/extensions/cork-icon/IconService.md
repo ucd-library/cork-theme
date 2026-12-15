@@ -26,7 +26,7 @@ To build it on your own base service, e.g. one that adds auth to every request, 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `apiDomain` | `String` | The API's origin, if it isn't the page's, e.g. 'https://icons.example.edu'. Default: ''. Set from corkIconConfig.apiDomain for the default instance. |
+| `apiDomain` | `String` | The API's origin, if it isn't the page's, e.g. 'https://icons.example.edu'. Default: ''. Set from corkIconConfig.apiDomain for the default instance. Requests to another origin are sent without cookies (credentials: 'omit'), so an API that allows any origin, such as the cork-theme docs site's, accepts them; set credentials in fetchOptions() to send them. |
 | `apiPath` | `String` | Where the API is mounted. Default: '/icon'. Set from corkIconConfig.apiPath for the default instance. |
 | `store` | `IconStore` | The store to put responses in. |
 

@@ -4,6 +4,7 @@ node_modules
 secrets
 .claude
 /services/client/public/js
+/services/client/bundles
 /devops/compose/cork-theme-local-dev/compose.override.yaml
 /services/docs
 
