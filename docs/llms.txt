@@ -16,6 +16,12 @@
 - [Icons](/docs/getting-started/icons.md)
 - [Getting Started](/docs/getting-started/readme.md)
 
+## Styles (campus markup)
+
+- [Buttons](/docs/styles/content/buttons.md)
+- [Cards and Teasers](/docs/styles/content/cards-and-teasers.md)
+- [Styles](/docs/styles/readme.md)
+
 ## Reference
 
 - [cork-accordion](/docs/reference/elements/cork-accordion.md)

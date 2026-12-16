@@ -336,7 +336,7 @@ Each kind of data the app loads, such as books, has three parts from cork-app-ut
 - **a service:** the requests, which keep the store up to date;
 - **a model:** what elements call.
 
-Elements inject the model, and get its updates in methods named after the store's events, as the main element does with `AppStateModel`.
+Elements inject the model, call it, and use what it returns.
 
 For example, to show a book at `/book/right-ho-jeeves`, first give the server an API route, before `spaMiddleware`:
 
@@ -457,17 +457,16 @@ class ReadingRoomBook extends Mixin(LitElement)
   }
 
   // runs on every app state change, so only load while this page is showing, e.g. /book/right-ho-jeeves
-  _onAppStateUpdate(e) {
+  async _onAppStateUpdate(e) {
     if ( !this.ctl.appComponent.isOnActivePage ) return;
-    this.bookId = e.location.path[1];
-    this.BookModel.get(this.bookId);
-  }
+    const bookId = e.location.path[1];
+    this.bookId = bookId;
+    this.loading = true;
 
-  // the store's 'book-get-update' event, for every book
-  _onBookGetUpdate(e) {
-    if ( e.id !== this.bookId ) return;
-    this.loading = e.state === 'loading';
-    this.book = e.state === 'loaded' ? e.payload : null;
+    // resolves with the book's entry: { id, state, payload, error }
+    const res = await this.BookModel.get(bookId);
+    this.loading = false;
+    this.book = res.state === 'loaded' ? res.payload : null;
   }
 
   render() {
@@ -496,7 +495,11 @@ import './pages/reading-room-book.js';
 <reading-room-book page-id="book"></reading-room-book>
 ```
 
-The next time any element asks for the same book, the model resolves with the stored entry, without another request. See [cork-app-utils](/extensions/cork-app-utils) for searches, ids made from several parameters, clearing the cache, and its CLI, which writes a new model, service and store for you.
+The next time any element asks for the same book, the model resolves with the stored entry, without another request.
+
+The page handles what the model returns, rather than a callback for the store's events, which suits a simple request like this. See [Handling a response, or a callback](../reference/extensions/cork-app-utils/guides/readme.md#handling-a-response-or-a-callback) for when each fits.
+
+See [cork-app-utils](/extensions/cork-app-utils) for searches, ids made from several parameters, clearing the cache, and its CLI, which writes a new model, service and store for you.
 
 ### 8. Running it
 

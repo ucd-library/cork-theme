@@ -57,6 +57,24 @@ export default class BookDetail extends Mixin(LitElement).with(LitCorkUtils) {
 customElements.define('book-detail', BookDetail);
 ```
 
+### Handling a response, or a callback
+
+A model's methods resolve with the store's entry, `{ id, state, payload, error }`, so an element can also use what it returns:
+
+```js
+async loadBook() {
+  const res = await this.BookModel.get(this.bookId);
+  this.book = res.state === 'loaded' ? res.payload : null;
+}
+```
+
+Which to use?
+
+- **Callbacks** (`_onBookGetUpdate` above) suit data that shows in several places, or can change from elsewhere: an element shows a book wherever and whenever it's loaded or saved, without asking for it itself.
+- **Callbacks can surprise you** in a simple request, though. The store's event only fires when an entry changes, so a book already in the store resolves with no event, and the callback never runs.
+
+So for a simple request, handle what the model returns.
+
 Start a new kind of data with the [CLI](#cli), then see the reference for [BaseModel](../BaseModel.md), [BaseService](../BaseService.md) and [BaseStore](../BaseStore.md).
 
 ## Other utilities

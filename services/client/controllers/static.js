@@ -20,7 +20,7 @@ export default () => {
   const assetsDir = path.join(__dirname, '../public');
   logger.info(`Serving static assets from ${assetsDir}`);
 
-  const routes = ['getting-started', 'upgrade-guides', 'elements', 'utils', 'extensions'];
+  const routes = ['getting-started', 'styles', 'upgrade-guides', 'elements', 'utils', 'extensions'];
   const appTitle = 'Cork Theme';
 
   return spaMiddleware({

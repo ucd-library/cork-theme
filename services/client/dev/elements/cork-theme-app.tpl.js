@@ -18,6 +18,7 @@ return html`
       <cork-theme-page-home page-id="home"></cork-theme-page-home>
       <cork-theme-page-getting-started page-id="getting-started"></cork-theme-page-getting-started>
       <cork-theme-page-upgrade-guides page-id="upgrade-guides"></cork-theme-page-upgrade-guides>
+      <cork-theme-page-styles page-id="styles"></cork-theme-page-styles>
       <cork-theme-page-elements page-id="elements"></cork-theme-page-elements>
       <cork-theme-page-elements-single page-id="elements-single"></cork-theme-page-elements-single>
       <cork-theme-page-utils page-id="utils"></cork-theme-page-utils>
@@ -110,7 +111,19 @@ function renderHeader(){
             </li>
           </ul>
         </li>
-        <li><a>Styles</a></li>
+        <li>
+          <a href="/styles">Styles</a>
+          <span data-nav='description'>How to use the UC Davis campus styles: markup, variants and classes for each component.</span>
+          <ul>
+            <li><a href="/styles#md-foundations">Foundations</a></li>
+            <li><a href="/styles#md-layout">Layout</a></li>
+            <li><a href="/styles#md-content">Content</a></li>
+            <li><a href="/styles#md-forms">Forms</a></li>
+            <li><a href="/styles#md-navigation">Navigation</a></li>
+            <li><a href="/styles#md-utilities">Utilities</a></li>
+            <li><a href="/styles#md-page-examples">Page Examples</a></li>
+          </ul>
+        </li>
         <li>
           <a href="/utils">Utils</a>
           <span data-nav='description'>A collection of utility classes and mixins to use in your own components.</span>

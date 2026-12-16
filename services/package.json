@@ -28,7 +28,7 @@
     "client-build-dev": "cd ./client/build && webpack --config webpack-watch.config.js",
     "client-build-dist": "cd ./client/build && webpack --config webpack-dist.config.js",
     "start-client": "node ./client/index.js",
-    "prepack": "rm -rf docs && mkdir docs && cp -R ../docs/getting-started ../docs/reference ../docs/extensions ../docs/upgrade-guides ../docs/readme.md ../docs/llms.txt docs/",
+    "prepack": "rm -rf docs && mkdir docs && cp -R ../docs/getting-started ../docs/styles ../docs/reference ../docs/extensions ../docs/upgrade-guides ../docs/readme.md ../docs/llms.txt docs/",
     "postpack": "rm -rf docs"
   },
   "devDependencies": {
@@ -48,6 +48,7 @@
     "comment-parser": "^1.4.9",
     "express": "^5.3.0",
     "fontverter": "^2.0.0",
+    "handlebars": "^4.7.10",
     "harfbuzzjs": "^1.6.4",
     "marked-highlight": "^2.2.4",
     "postcss": "^8.5.32",

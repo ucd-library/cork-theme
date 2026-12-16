@@ -33,6 +33,7 @@ import './pages/cork-theme-page-extensions-single.js';
 import './pages/cork-theme-page-home.js';
 import './pages/cork-theme-page-getting-started.js';
 import './pages/cork-theme-page-upgrade-guides.js';
+import './pages/cork-theme-page-styles.js';
 
 // icon elements and model
 import '@ucd-lib/cork-icon';

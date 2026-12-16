@@ -52,7 +52,7 @@ git diff "$RANGE" -- "$LOG_FILE" \
 
 NAME_STATUS="$(git diff --name-status -M "$RANGE" -- $(sync_target_dirs) | sed "s|$STYLES_DIR/||g")"
 
-heading "Files campus changed (in $STYLES_DIR)"
+heading "Files campus changed (styles in $STYLES_DIR, markup in $MARKUP_DIR)"
 echo "Added:"
 awk '$1 == "A" { print $2 }' <<< "$NAME_STATUS" | indent
 echo "Modified:"
@@ -90,6 +90,8 @@ fi
 
 heading "Next step"
 echo "To see the full line-by-line changes:"
-echo "  git diff $RANGE -- $STYLES_DIR"
+echo "  git diff $RANGE -- $STYLES_DIR $MARKUP_DIR"
 echo "When you are ready to bring these changes into $MAIN_BRANCH:"
 echo "  ./devops/cmds/merge-upstream-styles.sh"
+echo "If campus changed any markup (in $MARKUP_DIR), update the styles docs afterwards:"
+echo "  ./devops/cmds/run-package-tool.sh styles patterns --check"

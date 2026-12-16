@@ -5,6 +5,7 @@ secrets
 .claude
 /services/client/public/js
 /services/client/bundles
+/upstream/rendered
 /devops/compose/cork-theme-local-dev/compose.override.yaml
 /services/docs
 

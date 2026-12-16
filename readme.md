@@ -70,6 +70,8 @@ Now, you can:
 
 Our styles are built on top of [IET's SiteFarm styles](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/master/). When there are upstream changes, follow these steps to bring IET's changes into ours.
 
+The sync brings in campus's Sass, images and fonts (into `services/package/styles/`), and its Pattern Lab markup: the templates, their data and its Handlebars helpers (into `upstream/`, which isn't published). The markup is the source for the [styles docs](docs/styles/readme.md).
+
 #### 1. Check for updates
 
 ```bash
@@ -119,6 +121,14 @@ git status
 git diff --stat
 ```
 Look over what changed in `services/package/styles/` before committing. This is where problems the merge can't detect show up, such as a renamed class or a new rule that overrides one of ours. 
+
+Then check the styles docs against campus's new markup:
+
+```bash
+./devops/cmds/run-package-tool.sh styles patterns --check
+```
+
+It lists patterns campus added, and patterns whose markup changed since their docs page was written. Update those pages: the `campus-style-docs` skill (`.claude/skills/campus-style-docs/`) has the steps, for you or an AI agent.
 
 #### 6. Add, Commit, and Push
 

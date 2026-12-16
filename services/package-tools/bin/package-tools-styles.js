@@ -1,5 +1,6 @@
 import { Command } from 'commander';
 import styles from '../lib/styles.js';
+import patterns from '../lib/patterns.js';
 
 const program = new Command();
 
@@ -38,6 +39,22 @@ program
   .description('Check ucdlib-sass/_web-awesome-tokens.scss against the Web Awesome tokens our elements need. Not part of run-all')
   .option('--list', 'Also print every needed token')
   .action(opts => styles.webAwesomeTokens(opts));
+
+program
+  .command('patterns')
+  .description('Render campus\'s Pattern Lab markup (upstream/patterns) to HTML in upstream/rendered, for the styles docs. Not part of run-all')
+  .option('--check', 'Also check docs/styles/_map.json: unmapped patterns, missing pages, and patterns changed since their page was written')
+  .option('--stamp [ids...]', 'Mark patterns\' pages as up to date, after writing or updating them. Default: every pattern on a page')
+  .action(async opts => {
+    if ( opts.stamp ) return patterns.stamp(opts.stamp === true ? [] : opts.stamp);
+    if ( opts.check ) {
+      const { unmapped, missingPages, changed } = await patterns.check();
+      if ( unmapped.length || missingPages.length || changed.length ) process.exitCode = 1;
+      return;
+    }
+    const { errors } = await patterns.render();
+    if ( errors.length ) process.exitCode = 1;
+  });
 
 program
   .command('lit')

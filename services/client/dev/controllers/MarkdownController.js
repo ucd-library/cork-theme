@@ -19,6 +19,9 @@ const DOC_ROUTES = [
   // Getting Started guides: the section's readme.md is its index
   [/^\/getting-started\/readme\.md$/, '/getting-started'],
   [/^\/getting-started\/([^/]+)\.md$/, '/getting-started/$1'],
+  // Styles: the index, and each category's pages
+  [/^\/styles\/readme\.md$/, '/styles'],
+  [/^\/styles\/([^/]+)\/([^/]+)\.md$/, '/styles/$1/$2'],
   // Upgrade guides: the list of guides, each guide's index (its readme.md), and its topics
   [/^\/upgrade-guides\/readme\.md$/, '/upgrade-guides'],
   [/^\/upgrade-guides\/([^/]+)\/readme\.md$/, '/upgrade-guides/$1'],

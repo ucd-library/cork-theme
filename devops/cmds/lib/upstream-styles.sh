@@ -10,6 +10,9 @@ MAIN_BRANCH="main"
 STYLES_DIR="services/package/styles"
 SASS_TARGET_DIR="$STYLES_DIR/sass"
 LOG_FILE="docs/upstream-styles-log.md"
+# Campus's Pattern Lab markup (templates, their data, and its Handlebars helpers), for the styles docs (see docs/styles/ and package-tools styles patterns).
+# Outside services/, so it's not in the npm package or the image.
+MARKUP_DIR="upstream"
 
 # What gets synced from campus, as "campus dir|our dir|rsync excludes (space separated)".
 # Images exclude Pattern Lab demo content.
@@ -17,6 +20,9 @@ SYNC_MAPPINGS=(
   "source/sass|$SASS_TARGET_DIR|"
   "source/images|$STYLES_DIR/images|/sample/ /placeholders/"
   "source/fonts|$STYLES_DIR/fonts|"
+  "source/_patterns|$MARKUP_DIR/patterns|"
+  "source/_data|$MARKUP_DIR/data|"
+  "helpers|$MARKUP_DIR/helpers|"
 )
 EDIT_FENCE="ucdlib-edit-start"
 MIN_GIT_VERSION="2.38"
