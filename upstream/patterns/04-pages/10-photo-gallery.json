@@ -1,0 +1,146 @@
+{
+  "previewDefaults": false,
+  "title": "Building Photo Gallery",
+  "excerpt": {
+    "short": "UC Davis campus has many old and new buildings to house our students, staff, and faculty as they pursue higher learning. Enjoy this gallery of photos."
+  },
+  "singleCategory": [
+    {
+      "tagList": [
+        {
+          "linkTitle": "Sights"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-01-landscape16x9.jpg",
+          "alt": "Gladiator Hall",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-01-thumb.jpg",
+          "alt": "Gladiator Hall"
+        }
+      },
+      "caption": "Gladiator Hall"
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-02-landscape16x9.jpg",
+          "alt": "Math Center",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-02-thumb.jpg",
+          "alt": "Math Center"
+        }
+      },
+      "caption": "Math Center"
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-03-landscape16x9.jpg",
+          "alt": "John Doe Center",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-03-thumb.jpg",
+          "alt": "John Doe Center"
+        }
+      },
+      "caption": "John Doe Center"
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-04-landscape16x9.jpg",
+          "alt": "Davis Plaza",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-04-thumb.jpg",
+          "alt": "Davis Plaza"
+        }
+      },
+      "caption": "Davis Plaza"
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-05-landscape16x9.jpg",
+          "alt": "Facility One",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-05-thumb.jpg",
+          "alt": "Facility One"
+        }
+      },
+      "caption": false
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-06-landscape16x9.jpg",
+          "alt": "Schneider Plaza",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-06-thumb.jpg",
+          "alt": "Schneider Plaza"
+        }
+      },
+      "caption": false
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/sample/photogallery/photo-gallery-07-landscape16x9.jpg",
+          "alt": "Grounds Keeping",
+          "width": "1280",
+          "height": "720"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/sample/photogallery/photo-gallery-07-thumb.jpg",
+          "alt": "Grounds Keeping"
+        }
+      },
+      "caption": false
+    }
+  ],
+  "tagList": [
+    {
+      "linkTitle": "Halls"
+    },
+    {
+      "linkTitle": "Buildings"
+    },
+    {
+      "linkTitle": "Facilities"
+    },
+    {
+      "linkTitle": "Campus"
+    },
+    {
+      "linkTitle": "Architecture"
+    },
+    {
+      "linkTitle": "Views"
+    },
+    {
+      "linkTitle": "Identification"
+    }
+  ]
+}

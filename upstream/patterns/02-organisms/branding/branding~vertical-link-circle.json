@@ -1,0 +1,6 @@
+{
+  "componentName": "Vertical Link -- Circle",
+  "componentPattern": "molecules-vertical-link",
+  "isCircle": true,
+  "icon": "fas fa-heart-pulse"
+}

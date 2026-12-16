@@ -1,0 +1,18 @@
+<section class="vm-card">
+  <header class="vm-card__header">
+    <div class="vm-card__figure">
+      <a href="{{ url }}">{{> atoms-profile-image }}</a>
+    </div>
+    <div class="vm-card__body">
+      <h3 class="vm-card__title"><a href="{{ url }}">{{ person.headline }}</a></h3>
+      <div><strong>{{ person.title }}</strong></div>
+      <div>{{ person.dept }}</div>
+    </div>
+  </header>
+
+  <div class="vm-card__summary">{{{ person.summary }}}</div>
+
+  <footer class="vm-card__btn">
+    <a href="#" class="btn btn--primary btn--sm">read more</a>
+  </footer>
+</section>

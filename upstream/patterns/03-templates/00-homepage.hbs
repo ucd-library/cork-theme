@@ -1,0 +1,168 @@
+<div class="page sticky-header footer--flush">
+  {{> organisms-header }}
+
+  <main class="l-main panel--nested">
+
+    {{! Hero }}
+    {{> molecules-hero-banner styleModifier="hero-banner--darken
+    hero-banner--align-left" hideExcerpt=true }}
+
+    {{! Alignable promo }}
+    {{#> molecules-layout-section
+      bgImageUrl=img.landscape16x9.src
+      columns="1"
+      spaceYClass="u-space-my--huge"
+    }}
+    <div class="panel">
+      {{> molecules-alignable-promo hideImage=true excerptText=firstAlignablePromoExcerpt }}
+    </div>
+    {{/molecules-layout-section}}
+
+    {{! Tile links 3 across }}
+    {{#> molecules-layout-section
+      bgImageUrl=img.landscape16x9.src
+      columns="3"
+      spaceYClass="u-space-py--huge"
+      columnWidths="33-34-33"
+    }}
+    <div class="l-first">
+      {{> molecules-tile-link (withDefaults homepageTileLinks.first) modifierClass="category-brand--tahoe" }}
+    </div>
+    <div class="l-second">
+      {{> molecules-tile-link (withDefaults homepageTileLinks.second) modifierClass="category-brand--tahoe"}}
+    </div>
+    <div class="l-third">
+      {{> molecules-tile-link (withDefaults homepageTileLinks.third) modifierClass="category-brand--tahoe"}}
+    </div>
+    {{/molecules-layout-section}}
+
+    {{! Single column section with 3 focal links on the left and text on the right }}
+    {{#> molecules-layout-section
+      colorScheme="pinot"
+      forceContrast=true
+      bgImage=true
+      bgImageLazy="../images/sample/homepage/sitefarm-back-home.png"
+      bgImagePosition="right bottom"
+      bgImageSize="contain"
+      inlineStyle="min-height: 38rem; background-repeat: no-repeat;"
+      container="edge"
+      gutter="normal"
+      columns="2"
+      spaceYClass="u-space-pt--vast u-space-pb--huge u-space-mt--large"
+      columnWidths="33-67"
+    }}
+    <div class="l-first">
+      <div class="panel">
+        {{> molecules-focal-link (withDefaults homepageFocalLinks.first)}}
+      </div>
+      <div class="panel">
+        {{> molecules-focal-link (withDefaults homepageFocalLinks.second)}}
+      </div>
+      <div class="panel">
+        {{> molecules-focal-link (withDefaults homepageFocalLinks.third)}}
+      </div>
+    </div>
+    <div class="l-second">
+      <div  style="position: relative; z-index: 1;">
+        <h2>Keep your content fresh!</h2>
+        <p>With SiteFarm's new layout tools you can present your content to your audiences
+        in a new and refreshing ways. Fewer text-heavy pages and easier user flows will
+        keep both your users and stakeholders happy! Don't want to make them yourself?
+        Don't worry! We have an every evolving library of plug and play options in the
+        SiteFarm Community Library.
+        </p>
+        <p><a href="#" class="btn--lg btn--primary">Find out more</a></p>
+      </div>
+    </div>
+    {{/molecules-layout-section}}
+
+    {{! Marketing Highlight Horizontal 2x2 tiles + header text }}
+    {{#> molecules-layout-section
+      colorScheme="light-gray"
+      gutter="normal"
+      container="edge"
+      forceContrast=true
+      columns="2"
+      spaceYClass="u-space-py--huge"
+      header="<h2 class='heading--center-underline u-space-mb--large'><span
+              class='heading--weighted--weighted'>SiteFarm Resources</span></h2>"
+    }}
+    <div class="l-first">
+      <div class="panel">
+        {{> molecules-marketing-highlight-horizontal (withDefaults homepageMarketingHighlights.topLeft) brandClass="category-brand--redbud"
+          styleModifier="marketing-highlight-horizontal--overlay"
+        }}
+      </div>
+      <div class="panel">
+        {{> molecules-marketing-highlight-horizontal (withDefaults homepageMarketingHighlights.bottomLeft) brandClass="category-brand--redbud"
+          styleModifier="marketing-highlight-horizontal--overlay"
+        }}
+      </div>
+    </div>
+    <div class="l-second">
+      <div class="panel">
+        {{> molecules-marketing-highlight-horizontal (withDefaults homepageMarketingHighlights.topRight) brandClass="category-brand--redbud"
+          styleModifier="marketing-highlight-horizontal--overlay"
+        }}
+      </div>
+      <div class="panel">
+        {{> molecules-marketing-highlight-horizontal (withDefaults homepageMarketingHighlights.bottomRight) brandClass="category-brand--redbud"
+          styleModifier="marketing-highlight-horizontal--overlay"
+        }}
+      </div>
+    </div>
+    {{/molecules-layout-section}}
+
+    {{! Alignable promos stacked in the same section }}
+    {{#> molecules-layout-section
+      brandClass="category-brand--admin-blue"
+      bgImageUrl=img.landscape16x9.src
+      container="edge"
+      gutter="normal"
+      columns="1"
+      spaceYClass="u-space-py--huge u-space-mt--large"
+    }}
+    <div class="panel">
+      {{> molecules-alignable-promo (withDefaults homepageAlignablePromos.left)
+        modifierClass="alignable-promo--left"
+      }}
+    </div>
+    <div class="panel">
+      {{> molecules-alignable-promo (withDefaults homepageAlignablePromos.right)
+        modifierClass="alignable-promo--right"
+      }}
+    </div>
+    {{/molecules-layout-section}}
+
+      {{! two column section with image on the left and text on the right
+      }}
+      {{#> molecules-layout-section
+        colorScheme="wonder-blue"
+        bgImage=true
+        bgImageLazy="../images/sample/homepage/gunrock-sitefarm-back.png"
+        bgImagePosition="left bottom"
+        bgImageSize="contain"
+        inlineStyle="background-repeat: no-repeat;"
+        container="edge"
+        gutter="normal"
+        forceContrast=true
+        columns="2"
+        spaceYClass="u-space-py--vast"
+        columnWidths="50-50"
+      }}
+      <div class="l-first">
+      </div>
+      <div class="l-second"
+        style="display: flex; align-items: center;">
+        {{#withDefaults homepageConsultation}}
+          <div>
+            <h2>{{ headline.short }}</h2>
+            <p>{{ excerpt.short }}</p>
+            <p><a href="{{ url }}" class="btn--lg btn--primary">{{#if buttonText}}{{ buttonText }}{{else}}Primary Button{{/if}}</a></p>
+          </div>
+        {{/withDefaults}}
+      </div>
+      {{/molecules-layout-section}}
+  </main>
+  {{> organisms-footer modifierClass="footer--flush"}}
+</div>

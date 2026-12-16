@@ -1,0 +1,6 @@
+{
+  "componentName": "Photo Card Oval",
+  "componentPattern": "molecules-photo-card-oval",
+  "modifierClass": "photo-card--oval",
+  "rectangleImage": "true"
+}

@@ -1,0 +1,7 @@
+{
+  "componentName": "Factoid",
+  "componentPattern": "molecules-factoid",
+  "modifierClass": "factoid--brackets",
+  "brackets": true,
+  "icon": "fas fa-atlas"
+}

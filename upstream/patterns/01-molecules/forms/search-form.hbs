@@ -1,0 +1,14 @@
+<form action="{{ url }}" method="post" class="search-form {{ formClass }}">
+  <div class="search-form__input-wrapper {{ wrapperClass }}">
+    <label for="{{ search-field-id }}" class="u-hidden--visually">Search</label>
+    <input type="input" placeholder="{{ placeholder }}..." id="{{ search-field-id }}" class="search-form__input {{ styleModifier }}" name="searchterm" value="{{ search-term }}">
+    <input type="submit" class="search-form__submit" name="search" alt="Search" value="Submit">
+  </div>
+
+  {{#if hasSearchButtons }}
+    <div class="search-form__buttons">
+      <input type="submit" class="search-form__btn" name="directory" alt="Directory Search" value="Directory">
+      <input type="submit" class="search-form__btn" name="news" alt="News Search" value="News">
+    </div>
+  {{/if }}
+</form>

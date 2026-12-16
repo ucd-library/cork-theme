@@ -1,0 +1,27 @@
+<div
+  class="layout-section l-container{{~#if container}}--{{container}}{{~/if~}}
+    {{~#if bgImage}} layout-section__bg-image{{~/if~}}
+    {{~#if bgImageDarken}} layout-section__bg-image--darken{{~/if~}}
+    {{~#if noGap}} layout-section--no-gap{{~/if~}}
+    {{~#if colorScheme}} layout-section--{{colorScheme}}{{~/if~}}
+    {{~#if forceContrast}} layout-section--force-contrast{{~/if~}}
+    {{~#if gutter}} l-gutter{{#unless (eq gutter "normal")}}--{{gutter}}{{/unless}}{{~/if~}}
+    {{~#if spaceYClass}} {{spaceYClass}}{{~/if}}"
+  style="
+    {{~#if bgImageUrl}}--layout-section-bg-url: url({{bgImageUrl}});{{~/if~}}
+    {{~#if bgImagePosition}} --layout-section-bg-position: {{bgImagePosition}};{{~/if~}}
+    {{~#if bgImageSize}} --layout-section-bg-size: {{bgImageSize}};{{~/if~}}
+    {{~#if bgDarkenAmount}} --layout-section-bg-darken: {{bgDarkenAmount}};{{~/if~}}
+    {{~#if inlineStyle}} {{inlineStyle}}{{~/if~}}
+  "
+  {{#if bgImageLazy}}data-lazy-bg-url="url({{bgImageLazy}})"{{/if}}
+>
+  {{#if columns}}
+    {{{ header }}}
+    <div class="l-{{columns}}col{{#if columnWidths}} l-{{columns}}col--{{columnWidths}}{{/if}}">
+      {{#if content}}{{{ content }}}{{else}}{{> @partial-block}}{{/if}}
+    </div>
+  {{else}}
+    {{#if content}}{{{ content }}}{{else}}{{> @partial-block}}{{/if}}
+  {{/if}}
+</div>

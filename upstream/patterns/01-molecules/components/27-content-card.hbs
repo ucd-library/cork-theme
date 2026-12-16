@@ -1,0 +1,22 @@
+<section class="content-card">
+  <div class="content-card__figure">
+    {{> atoms-landscape-4x3 }}
+  </div>
+  <div class="content-card__body">
+    <div class="content-card__pre-title">{{ contentCard.preTitle }}</div>
+    <div class="content-card__title">{{ contentCard.title }}</div>
+    <div class="content-card__subtitle">{{ contentCard.subTitle }}</div>
+    <div class="content-card__content">
+      {{ contentCard.content }}
+    </div>
+    <div class="content-card__badge">
+      <span class="{{ contentCard.badgeIcon }}"></span>
+      {{ contentCard.badgeText }}
+    </div>
+    <footer class="content-card__cta">
+      <a href="#" class="btn btn--icon btn--round-corners {{ contentCard.ctaIcon }}">
+        {{ contentCard.ctaText }}
+      </a>
+    </footer>
+  </div>
+</section>

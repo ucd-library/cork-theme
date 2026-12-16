@@ -1,0 +1,18 @@
+<div class="flip-fact" role="button" aria-pressed="false" tabindex="0" aria-describedby="flip-desc">
+  <div class="flip-fact__face flip-fact__front" aria-hidden="false">
+    <span class="{{ flipFact.icon }} flip-fact__icon--large flip-fact__icon--color"></span>
+    <div class="flip-fact__title">{{ flipFact.frontTitle }}</div>
+    <div class="flip-fact__subtitle">{{ flipFact.frontSubTitle }}</div>
+    <span class="flip-fact__flipper" aria-hidden="true"></span>
+  </div>
+  <div class="flip-fact__face flip-fact__back" aria-hidden="true">
+    <div class="flip-fact__subtitle flip-fact__subtitle--light flip-fact__subtitle--narrow">
+      <span class="{{ flipFact.icon }} flip-fact__icon flip-fact__icon--color"></span>
+      <div>{{ flipFact.backTitle }}</div>
+    </div>
+    <div class="flip-fact__body">
+      {{ excerpt.short }}
+    </div>
+    <span class="flip-fact__flipper" aria-hidden="true"></span>
+  </div>
+</div>

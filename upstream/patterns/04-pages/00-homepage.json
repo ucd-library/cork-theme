@@ -1,0 +1,184 @@
+{
+  "previewDefaults": false,
+  "title": "Home Page",
+  "firstAlignablePromoExcerpt": "If you are facing a web redesign, or a need an option to start a new web channel from scratch, SiteFarm is the tool to get the job done. There is simply no easier way to create a pre-branded, professional and secure website at UC Davis.",
+  "img": {
+    "hero": {
+      "src": "../../images/sample/homepage/horse-hero.jpg",
+      "alt": "It's Right HERE"
+    }
+  },
+  "heroBanner": {
+    "btnVideo": true,
+    "title": "Welcome to your new SiteFarm Website",
+    "excerpt": {
+      "short": "This site is a Pattern Library of all the components and styles for a UC Davis website with approved branding."
+    },
+    "btnText": "Get to know SiteFarm!",
+    "url": "https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one"
+  },
+  "alignablePromo": {
+    "title1": "SiteFarm is the place",
+    "title2": "to grow your web ecosystem",
+    "btn1": "Learn more",
+    "btn2": "Training"
+  },
+  "homepageTileLinks": {
+    "first": {
+      "url": "#",
+      "headline": {
+        "short": "Learn about SiteFarm"
+      },
+      "img": {
+        "tileLink": {
+          "src": "../../images/sample/homepage/sitefarm-learn.jpg",
+          "alt": "Image of a field of flowers"
+        }
+      }
+    },
+    "second": {
+      "url": "#",
+      "headline": {
+        "short": "Built with Pattern Lab"
+      },
+      "img": {
+        "tileLink": {
+          "src": "../../images/sample/homepage/sitefarm-build.jpg",
+          "alt": "Build with SiteFarm"
+        }
+      }
+    },
+    "third": {
+      "url": "#",
+      "headline": {
+        "short": "Create more dynamic designs with the Layout Builder"
+      },
+      "img": {
+        "tileLink": {
+          "src": "../../images/sample/homepage/sitefarm-layout-builder.jpg",
+          "alt": "Build layouts with SiteFarm"
+        }
+      }
+    }
+  },
+  "homepageFocalLinks": {
+    "first": {
+      "url": "#",
+      "actionText": "SiteFarm Website",
+      "icon": "fas fa-home",
+      "brandClass": "category-brand--secondary"
+    },
+    "second": {
+      "url": "#",
+      "actionText": "Get some Training in SiteFarm",
+      "icon": "fas fa-dolly",
+      "brandClass": "category-brand--secondary"
+    },
+    "third": {
+      "url": "#",
+      "actionText": "Get Support for SiteFarm",
+      "icon": "fas fa-phone",
+      "brandClass": "category-brand--secondary"
+    }
+  },
+  "homepageMarketingHighlights": {
+    "topLeft": {
+      "url": "#",
+      "headline": {
+        "short": "Template Library"
+      },
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/sample/homepage/california-college-town-16:9mh.jpg",
+          "alt": "California college town"
+        }
+      }
+    },
+    "bottomLeft": {
+      "url": "#",
+      "headline": {
+        "short": "SiteFarm Documentation"
+      },
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/sample/homepage/professional-development-jobs-uc-davis-16:9mh.jpg",
+          "alt": "Professional development and jobs at UC Davis"
+        }
+      }
+    },
+    "topRight": {
+      "url": "#",
+      "headline": {
+        "short": "UX Best Practices"
+      },
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/sample/homepage/locations-TERC-uc-davis-16:9mh.jpg",
+          "alt": "UC Davis TERC location"
+        }
+      }
+    },
+    "bottomRight": {
+      "url": "#",
+      "headline": {
+        "short": "Web Workers Training"
+      },
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/sample/homepage/decarbonizing-transportation-climate-change-uc-davis-16:9mh.jpg",
+          "alt": "Decarbonizing transportation to address climate change"
+        }
+      }
+    }
+  },
+  "homepageAlignablePromos": {
+    "left": {
+      "url": "#",
+      "img": {
+        "landscape4x3": {
+          "src": "../../images/sample/homepage/not-sure-where-to-start.webp",
+          "alt": "Not sure where to start"
+        }
+      },
+      "alignablePromo": {
+        "title1": "Not sure where to start with your project?",
+        "btn1": "The SiteFarm Blog",
+        "btn2": "Try our demo site"
+      },
+      "excerpt": {
+        "short": "No worries! We have you covered. The SiteFarm team has created multiple avenues for you to find help. The first and easiest way to get help is to view our extensive documentation to get step by step instructions on how to get started and, when you are ready, take on more advanced site building."
+      }
+    },
+    "right": {
+      "url": "#",
+      "img": {
+        "landscape4x3": {
+          "src": "../../images/sample/homepage/help-improving-an-existing-site.webp",
+          "alt": "Help improving an existing site"
+        }
+      },
+      "alignablePromo": {
+        "title1": "Need help updating",
+        "title2": "an existing SiteFarm site?",
+        "btn1": "Contact us",
+        "btn2": "View the design library"
+      },
+      "excerpt": {
+        "short": "No problem, not only can we give you advice on the best design strategy for your channel, but you can import layouts we have already created to use on your site!"
+      }
+    }
+  },
+  "homepageConsultation": {
+    "headline": {
+      "short": "Need an in person consultation? Come by for a visit!"
+    },
+    "excerpt": {
+      "short": "When all else fails it may be best to sit down with the web production team to come up with a plan. We have weekly slack office hours, but are also available to meet one on one."
+    },
+    "buttonText": "Contact our office",
+    "url": "#"
+  },
+  "contentAbove": false,
+  "contentBelow": false,
+  "textCollapse": true
+}

@@ -1,0 +1,13 @@
+<details class="search-facets" open>
+  <summary class="search-facets__title">{{#if facetTitle}}{{facetTitle}}{{else}}Category{{/if}}</summary>
+  <ul class="search-facets__list">
+    {{#each facetOptions}}
+    <li class="search-facets__item">
+      <label class="search-facets__label">
+        <input class="search-facets__input" type="checkbox" name="category" value="{{value}}">
+        {{label}}
+      </label>
+    </li>
+    {{/each}}
+  </ul>
+</details>

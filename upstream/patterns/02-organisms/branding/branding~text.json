@@ -1,0 +1,6 @@
+{
+  "componentName": "Text",
+  "componentPattern": "organisms-stub-text",
+  "customMarkupBefore": "<section class=\"brand-textbox category-brand__background\">",
+  "customMarkupAfter": "</section>"
+}
