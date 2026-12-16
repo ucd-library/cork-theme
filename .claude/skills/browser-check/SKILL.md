@@ -1,6 +1,8 @@
 ---
 name: browser-check
 description: Check how cork-theme elements, styles and docs pages really render, in headless Chrome over the DevTools protocol, by running JavaScript on a page and taking screenshots. Use to verify a change before reporting it done, e.g. an element's shadow DOM, a demo's behavior, a computed style, or how campus markup looks with the global stylesheet.
+metadata:
+  internal: true
 ---
 
 # Browser check

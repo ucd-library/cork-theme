@@ -1,6 +1,8 @@
 ---
 name: new-element
 description: Add a new cork-* web component to cork-theme, or replace an element from the old theme (@ucd-lib/theme-elements, ucd-theme-* and ucdlib-* tags). Covers checking for a predecessor, agreeing the API, the element's files and JSDoc, styles, the docs site demo and menu, the generated docs, the upgrade guide and the styles docs map, and checking it in a browser.
+metadata:
+  internal: true
 ---
 
 # New element

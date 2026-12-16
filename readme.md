@@ -12,7 +12,7 @@ This repo holds:
 
 For more information about using `@ucd-lib/cork-theme`, see the [docs site](https://cork-theme.library.ucdavis.edu).
 
-Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and gotchas, and `.claude/skills/` has step-by-step skills (adding an element, checking in a browser, the styles docs). Claude Code reads both automatically, through `CLAUDE.md`.
+Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and gotchas, and `.claude/skills/` has step-by-step skills (adding an element, checking in a browser, the styles docs). Claude Code reads both automatically, through `CLAUDE.md`. For apps that *use* cork-theme, `skills/` has skills for their agents (see [For AI agents](docs/getting-started/readme.md#for-ai-agents)).
 
 ## Contents
 
@@ -312,7 +312,7 @@ cork-theme declares a caret range for each extension it works with, e.g. `"@ucd-
 
 ### Docs in the npm package
 
-The published package includes the docs, under `docs/`: the getting started guides, the styles docs, the reference (with extensions), the extension notes, the upgrade guides and `llms.txt`. `npm pack` and `npm publish` copy them from the repo's `docs/` into `services/docs/` (gitignored) just before packing, and remove them after.
+The published package includes the docs, under `docs/`: the getting started guides, the styles docs, the reference (with extensions), the extension notes, the upgrade guides and `llms.txt`; and the consumer skills, under `skills/`. `npm pack` and `npm publish` copy them from the repo's `docs/` and `skills/` into `services/docs/` and `services/skills/` (gitignored) just before packing, and remove them after.
 
 ### Element Demos
 

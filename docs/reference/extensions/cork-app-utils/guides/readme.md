@@ -90,7 +90,7 @@ Start a new kind of data with the [CLI](#cli), then see the reference for [BaseM
 
 ## CLI
 
-Install the package globally to get the `cork-app-utils` command:
+In an app that has the package installed, run the `cork-app-utils` command with `npx`, e.g. `npx cork-app-utils model book`. Or install the package globally to run it anywhere:
 
 ```bash
 npm install -g @ucd-lib/cork-app-utils

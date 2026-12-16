@@ -6,7 +6,8 @@
   "license": "MIT",
   "files": [
     "package",
-    "docs"
+    "docs",
+    "skills"
   ],
   "customElements": "./package/custom-elements.json",
   "bin": {
@@ -28,8 +29,8 @@
     "client-build-dev": "cd ./client/build && webpack --config webpack-watch.config.js",
     "client-build-dist": "cd ./client/build && webpack --config webpack-dist.config.js",
     "start-client": "node ./client/index.js",
-    "prepack": "rm -rf docs && mkdir docs && cp -R ../docs/getting-started ../docs/styles ../docs/reference ../docs/extensions ../docs/upgrade-guides ../docs/readme.md ../docs/llms.txt docs/",
-    "postpack": "rm -rf docs"
+    "prepack": "rm -rf docs skills && mkdir docs && cp -R ../docs/getting-started ../docs/styles ../docs/reference ../docs/extensions ../docs/upgrade-guides ../docs/readme.md ../docs/llms.txt docs/ && cp -R ../skills skills",
+    "postpack": "rm -rf docs skills"
   },
   "devDependencies": {
     "@api-viewer/demo": "^1.0.0-pre.10",
@@ -70,7 +71,7 @@
   },
   "peerDependencies": {
     "@awesome.me/webawesome": "^3.15.0",
-    "@ucd-lib/cork-app-state": "^3.0.0",
+    "@ucd-lib/cork-app-state": "^3.0.0 || ^4.0.0",
     "@ucd-lib/cork-app-utils": "^6.0.0"
   },
   "peerDependenciesMeta": {

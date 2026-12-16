@@ -6,8 +6,6 @@
 ## Overview
 
 - [Cork Theme Docs](/docs/readme.md)
-- [Campus Styles Bugs](/docs/upstream-styles-bugs.md)
-- [Upstream Styles Sync Log](/docs/upstream-styles-log.md)
 
 ## Getting started
 

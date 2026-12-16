@@ -8,6 +8,7 @@ import archiver from 'archiver';
 import { dist } from '@ucd-lib/cork-app-build';
 
 import { copyImages, copyFonts } from '../../package/utils/assets/copy.js';
+import fontFaces from '../../package/styles/font-faces.js';
 
 const SERVICES_DIR = fileURLToPath(new URL('../../', import.meta.url));
 const PACKAGE_DIR = path.join(SERVICES_DIR, 'package');
@@ -61,6 +62,7 @@ const MANIFEST_PACKAGES = ['lit', '@ucd-lib/cork-icon', '@ucd-lib/cork-app-utils
  * module) and icon system (none, cork, ucdlib, fa), in client/bundles/<version>/<kind>-<icon>/, plus:
  * - styles.js: adds the global stylesheet, which the endpoint appends to a bundle unless no-styles is set;
  * - style-ucdlib.css: the global stylesheet as is;
+ * - fonts.css: the theme's @font-face rules, for pages that link the stylesheet without the bundle script;
  * - assets.zip: the fonts and images folders, for self-hosting with assets-url;
  * - manifest.json: the version, build date, builds and dependency versions.
  *
@@ -112,6 +114,7 @@ class Bundles {
     }
 
     await this._writeStyles(outDir);
+    await this._writeFontsCss(outDir);
     await this._writeAssetsZip(outDir);
     await this._writeManifest(outDir, version);
     console.log(`Wrote ${path.relative(SERVICES_DIR, outDir)}`);
@@ -339,6 +342,26 @@ class Bundles {
       '})();'
     ].join('\n');
     await fs.writeFile(path.join(outDir, 'styles.js'), script + '\n');
+  }
+
+  /**
+   * @description Writes the version's fonts.css: the theme's @font-face rules (from styles/font-faces.js, as setFontFaces() uses
+   * them), with root-relative URLs (/fonts/...). A stylesheet's URLs resolve against its own, so a page that links
+   * /bundle/files/<version>/fonts.css from any site gets the fonts from whichever site serves the bundle.
+   * @param {String} outDir - The version's folder.
+   * @returns {Promise<void>}
+   */
+  async _writeFontsCss(outDir) {
+    const toCss = name => name.replace(/[A-Z]/g, c => `-${c.toLowerCase()}`);
+    const rules = fontFaces.map(({ family, src, unicodeRange, ...descriptors }) => {
+      const lines = [`  font-family: "${family}";`];
+      for ( const [name, value] of Object.entries(descriptors) ) lines.push(`  font-${toCss(name)}: ${value};`);
+      if ( unicodeRange ) lines.push(`  unicode-range: ${unicodeRange};`);
+      lines.push(`  src: ${src.map(({ path: file, format }) => `url("/fonts/${file}") format("${format}")`).join(', ')};`);
+      return `@font-face {\n${lines.join('\n')}\n}`;
+    });
+    const header = '/* cork-theme bundle: the theme fonts. Link it with style-ucdlib.css on pages without the bundle script. */';
+    await fs.writeFile(path.join(outDir, 'fonts.css'), [header, ...rules].join('\n') + '\n');
   }
 
   /**

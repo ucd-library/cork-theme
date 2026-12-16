@@ -65,7 +65,7 @@ A fuller list item: thumbnail, title and summary, with extra details for each ki
 
 The byline and categories are for articles. Leave out what an item doesn't have.
 
-- **Categories:** each marker's dot, and its text, take a [category brand color](../utilities/category-brand.md), from its brand name, e.g. `tahoe` or `quad`.
+- **Categories:** each marker's dot takes a [category brand color](../utilities/category-brand.md), from its brand name, e.g. `tahoe` or `quad`. The text is the ordinary link color.
 - **An event** adds its contact details after the summary:
 
   ```html

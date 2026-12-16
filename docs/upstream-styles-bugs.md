@@ -29,6 +29,8 @@ Where the styles docs work around a bug, the entry says how.
 | `l-search` has `min-height: 100vh` with `grid-template-rows: auto 1fr`, leaving a large gap between the controls and few results | Search layout | Open | Noted on [Advanced Search](styles/pages/search-advanced.md) |
 | `panel--intro` and `panel--weighted-underline` render the same | Panels | Open | Documented on [Panels](styles/content/panels.md) |
 | `table--bordered` adds only a gold line under the header, no borders | Tables | Open | Documented on [Tables](styles/content/tables.md) |
+| When a `list--pipe` row wraps, the line before the break ends with a dangling separator | Lists | Open | Noted on [Lists](styles/content/lists.md) |
+| Category marker text (`vm-teaser__cat-marker`) isn't brand colored; only the dot is | Cards and teasers | Open | Documented on [Cards and Teasers](styles/content/cards-and-teasers.md) |
 | `category-brand--<name>` on the page title section doesn't color the title | Taxonomy term page | Open | Noted on [Taxonomy Term](styles/pages/taxonomy-term.md) |
 
 ## Markup and sample data

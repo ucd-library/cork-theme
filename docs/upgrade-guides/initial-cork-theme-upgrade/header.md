@@ -406,7 +406,7 @@ Buttons in the menu are styled like its links. The styles are in `@ucd-lib/cork-
    ```
 
 3. Change the attributes, as in the table below.
-4. If the old element had nav links, they aren't shown yet. See [Nav](#nav).
+4. If the old element had nav links, `cork-branding-bar` drops them: decide where each goes. See [Links](#links).
 
 ### Attributes and properties
 
@@ -419,7 +419,7 @@ Buttons in the menu are styled like its links. The styles are in `@ucd-lib/cork-
 | `figure-custom-width` | Removed. Size the slotted logo with your own CSS. See [Logo](#logo). |
 | `branding-figure-aria-label` | Removed. The logo link is now hidden from screen readers. See [Logo](#logo). |
 | (new) `no-site-logo` (`noSiteLogo`) | Hides the logo. |
-| `nav-aria-label`, `navItems` | Not supported yet. See [Nav](#nav). |
+| `nav-aria-label`, `navItems`, child links | Removed. See [Links](#links). |
 
 ### Logo
 
@@ -442,6 +442,18 @@ cork-branding-bar img {
 
 The logo and the site name link to the same URL, so the logo link is hidden from screen readers and skipped by the Tab key. Your logo doesn't need alt text.
 
-### Nav
+### Links
 
-Not supported yet. `ucdlib-branding-bar` showed its child links as a nav next to the branding. `cork-branding-bar` will too, but its styles aren't done, and child links are ignored for now.
+Removed. `ucdlib-branding-bar` showed its child links as a nav next to the branding; `cork-branding-bar` ignores child links. Move each link somewhere else in the header. Where depends on the link, so it's the app's decision (an AI agent upgrading the app should ask, not choose):
+
+- **Header links,** [`cork-nav-icons`](../../reference/elements/cork-nav-icons.md): icon-only links or buttons in the header bar, for a few things users need on every page, such as their account or logging out.
+- **The main nav,** [`cork-primary-nav`](../../reference/elements/cork-primary-nav.md) (and [`cork-nav-lite`](../../reference/elements/cork-nav-lite.md)): for links that are part of the site's structure, such as Help.
+- **Quick links,** [`cork-quick-links`](../../reference/elements/cork-quick-links.md): a tray of secondary links, such as a staff intranet. Rename its tray to suit, with `header-component-label`, e.g. "Staff Links".
+
+Find them with:
+
+```bash
+grep -rnE -A10 "<ucdlib-branding-bar" src
+```
+
+Buttons that run code rather than navigate, e.g. logging out or renewing a session, work in `cork-nav-icons` and the nav as `<button>`s; see [Nav Markup](nav-markup.md).

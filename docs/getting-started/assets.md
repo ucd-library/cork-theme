@@ -67,7 +67,7 @@ setImageCssCustomProperties('https://cork-theme.library.ucdavis.edu/images');
 setFontFaces('https://cork-theme.library.ucdavis.edu/fonts');
 ```
 
-Or, for the fonts, link the stylesheet that points at the docs site: `@ucd-lib/cork-theme/styles/css/fonts.css`.
+Or, for the fonts, link the stylesheet that points at the docs site: `@ucd-lib/cork-theme/styles/css/fonts.css`. A page with no build can link the bundle's copy, `https://cork-theme.library.ucdavis.edu/bundle/files/<version>/fonts.css` (see [Bundles](bundles.md#options)).
 
 This suits small apps and demos. Your app then depends on the docs site being up, and gets the docs site's copies, which are the newest version's rather than necessarily your app's. For a production app, copy them in.
 

@@ -149,7 +149,7 @@ On a dark background, use `list--white-arrow` for white arrows. Here the backgro
 
 ## Pipe
 
-`list--pipe` lays the items out in a row, separated by thin gray lines. Campus uses it for short runs of details, such as an event's date, place and link.
+`list--pipe` lays the items out in a row, separated by thin gray lines. Campus uses it for short runs of details, such as an event's date, place and link. Keep the items short: when the row wraps, the line before the break ends with a dangling separator.
 
 ```html preview
 <ul class="list--pipe">

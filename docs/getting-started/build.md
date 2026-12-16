@@ -181,12 +181,14 @@ const style = document.createElement('style');
 style.textContent = styles;
 document.head.prepend(style);
 
-// copied into public/ at build time (step 8)
+// copied into public/ by the commands in step 8 (run them once in development too)
 setImageCssCustomProperties('/images/cork-theme');
 setFontFaces('/fonts/cork-theme');
 ```
 
 See [Images and Fonts](assets.md) for the other ways to load them.
+
+The stylesheet is large, about 300 KB before compression, and this puts it inside the app's bundle: one request, but every release of the app makes users download it again. An app that releases often can link it instead, so browsers cache it separately: copy it into `public/` with the images and fonts (in the Dockerfile, `cp node_modules/@ucd-lib/cork-theme/package/styles/css/style-ucdlib.css public/css/`), link it from `public/index.html` with `<link rel="stylesheet" href="/css/style-ucdlib.css">`, and drop the import from `src/styles.js`.
 
 ### 5. App state
 

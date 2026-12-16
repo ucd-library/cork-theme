@@ -1,6 +1,8 @@
 ---
 name: campus-style-docs
 description: Write or update cork-theme's campus styles docs (docs/styles/), which show app developers how to use campus's markup, from campus's Pattern Lab patterns. Use after merging campus styles (merge-upstream-styles.sh), when `styles patterns --check` reports unmapped or changed patterns, or when asked to write, fix or extend a styles docs page.
+metadata:
+  internal: true
 ---
 
 # Campus styles docs

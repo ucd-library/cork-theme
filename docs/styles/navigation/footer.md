@@ -95,7 +95,7 @@ For footer content that isn't a menu, such as an address or opening hours, [`cor
 
 ## Site credits
 
-The site's logo and contact details, in slightly larger text. Campus puts it first in `footer__primary`.
+The site's logo and contact details, in slightly larger text. Campus puts it first in `footer__primary`. `site-logo.svg` is campus's placeholder, served by the docs site: use your own site's logo.
 
 ```html
 <div class="site-credits">

@@ -98,6 +98,7 @@ This is an exception to the [icons guide](../../getting-started/icons.md)'s advi
 | --- | --- | --- |
 | `btn` | `<a>`, `<button>`, `<input>` | Makes it a button |
 | `btn--primary`, `btn--alt`, `btn--alt2`, `btn--alt3`, `btn--invert` | with `btn` | The button's style (see [Styles](#styles)) |
+| `btn--primary-input` | `<input type="submit">` | The primary style, for an input, which can't show the primary button's arrow. `btn btn--primary` on an `<input>` gets the same style |
 | `btn--icon` | with `btn` and a Font Awesome class | A primary button with an icon |
 | `btn--lg`, `btn--sm` | with `btn` | Larger or smaller |
 | `btn--round-corners` | with `btn` | Small rounded corners, instead of the pill shape |

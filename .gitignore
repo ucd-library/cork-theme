@@ -10,4 +10,5 @@ secrets
 /upstream/rendered
 /devops/compose/cork-theme-local-dev/compose.override.yaml
 /services/docs
+/services/skills
 

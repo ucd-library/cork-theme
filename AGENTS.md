@@ -73,6 +73,7 @@ Everything runs in the local dev container (`cork-theme-local-dev-app-1`); see t
 ## Docs
 
 - **Generated:** `docs/reference/` (from JSDoc), `custom-elements.json`, `docs/llms.txt`. Don't edit them; regenerate with `docs run-all` (or `docs jsdoc <tag>`, `docs cem`).
+- **Util index pages:** a folder's intro text comes from a `@file` block at the top of its `index.js` (see the readme's [Markdown](readme.md#markdown)). An `@example` in that block replaces the import line the generator would otherwise write on the index page, e.g. in `utils/controllers/index.js`.
 - **Written:** `docs/getting-started/`, `docs/styles/` (see the `campus-style-docs` skill), `docs/upgrade-guides/`, `docs/extensions/`.
 - **American spelling:** color, gray, center, catalog.
 - **Examples** use books and P. G. Wodehouse: "Right Ho, Jeeves", "Leave It to Psmith", Blandings Castle. Images are real photos from the Library's website (`https://library.ucdavis.edu/wp-content/uploads/...`), not made-up paths.
@@ -97,3 +98,16 @@ Step-by-step procedures, in Agent Skills format (a `SKILL.md` with `name` and `d
 | [`new-element`](.claude/skills/new-element/SKILL.md) | Add a `cork-*` element, or replace an old theme element |
 | [`browser-check`](.claude/skills/browser-check/SKILL.md) | Check rendered behavior in headless Chrome: element demos, shadow DOM, styles, screenshots |
 | [`campus-style-docs`](.claude/skills/campus-style-docs/SKILL.md) | Write or update the styles docs (`docs/styles/`), e.g. after a campus merge |
+
+### Consumer skills
+
+`skills/` holds skills for people building *with* cork-theme, which they install into their own projects (`npx skills add ucd-library/cork-theme`) and which ship in the npm package (`skills/`):
+
+| Skill | For |
+| --- | --- |
+| [`cork-app`](skills/cork-app/SKILL.md) | An app with a build step, on the whole cork suite |
+| [`cork-page`](skills/cork-page/SKILL.md) | A page without a build, from a prebuilt bundle |
+| [`ucd-styles`](skills/ucd-styles/SKILL.md) | Choosing campus markup, elements, layout and colors |
+| [`cork-upgrade`](skills/cork-upgrade/SKILL.md) | Moving an app from the old theme to cork-theme, with the upgrade guides |
+
+They point to the docs rather than repeating them, so keep them in step when the getting-started guides, the styles docs or the upgrade guides change. A new upgrade guide should follow the shape of `initial-cork-theme-upgrade` (a readme listing topics in order, each with what to search for and before-and-after code), which `cork-upgrade` relies on. The maintainer skills above have `metadata: internal: true` in their frontmatter, which keeps the `skills` CLI from offering them to consumers; keep it on any new maintainer skill.

@@ -34,6 +34,21 @@ Use a build step if you can. A build has four advantages over a prebuilt bundle:
 
 ## For AI agents
 
+Install cork-theme's skills into your project, so your agent knows how to build with the theme:
+
+```bash
+npx skills add ucd-library/cork-theme
+```
+
+| Skill | For |
+| --- | --- |
+| `cork-app` | An app with a build step, on the whole stack: cork-theme, cork-app-utils, cork-app-state, cork-icon, spa-router-middleware and cork-app-build |
+| `cork-page` | A page without a build: a static page, a CMS block, a demo, or an agent's single-file page |
+| `ucd-styles` | The UC Davis look: which campus markup and elements to use, layout, colors and accessibility |
+| `cork-upgrade` | Moving an app from `@ucd-lib/theme-elements` and `@ucd-lib/theme-sass` to cork-theme, with the [upgrade guides](../upgrade-guides/readme.md) |
+
+Then ask, e.g., "make me a front end based on the cork suite", or "add a page listing our new books, with UC Davis styles". The skills also ship in the npm package, in `node_modules/@ucd-lib/cork-theme/skills/`, matching the installed version.
+
 - Every page of these docs is markdown, listed with its URL in [`/llms.txt`](/llms.txt).
 - To build a demo page without a build step, with cork-theme and the cork libraries (`lit`, cork-app-utils, cork-app-state), use the cork-suite bundle: [Without a Build](bundles.md#cork-suite-your-own-elements-and-models). If your page can only load its own files, as an Artifact page can, see [Self-hosting](bundles.md#self-hosting-and-ai-agent-pages).
 

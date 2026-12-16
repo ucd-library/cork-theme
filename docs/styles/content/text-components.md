@@ -9,7 +9,7 @@ Small pieces of styled text that most pages use: the page title, a byline, tags,
 
 ## Page title
 
-The page's `<h1>`, with `page-title`: large, bold and mid blue, indented to line up with the page's container. It's smaller on phones. Campus puts it in a `<section>` above the page's breadcrumbs and content.
+The page's `<h1>`, with `page-title`: large, bold and mid blue, with a small indent of its own (about 1rem). It doesn't line up exactly with the content of an `l-container` below it, inside or outside one: campus's pages have the same small offset. It's smaller on phones. Campus puts it in a `<section>` above the page's breadcrumbs and content.
 
 ```html preview
 <section>

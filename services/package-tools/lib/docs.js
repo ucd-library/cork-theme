@@ -22,6 +22,8 @@ const CLIENT_EXTENSIONS_MODULE = path.join(SERVICES_DIR, 'client', 'dev', 'exten
 // The published docs site. An extension's guides can link to it, e.g. from its README for people on GitHub; when a guide is copied in,
 // those links become relative links to the generated pages, so they work on any host (see _siteLinkToDoc)
 const DOCS_SITE_URL = 'https://cork-theme.library.ucdavis.edu';
+// Maintainer pages in docs/ that llms.txt, an index for people and agents using the theme, leaves out
+const LLMS_EXCLUDE = ['upstream-styles-bugs.md', 'upstream-styles-log.md'];
 
 // Marks text in a guide that's only for its own repository, e.g. a link to the docs site, which is left out when the guide is copied in
 const GUIDE_SKIP = /<!--\s*cork-theme:skip\s*-->[\s\S]*?<!--\s*\/cork-theme:skip\s*-->/g;
@@ -167,7 +169,8 @@ class Docs {
 
   /**
    * @description Writes docs/llms.txt: an index of every markdown page in docs/, with its title and URL on the docs site,
-   * so a person or an AI agent can find any page from one file. Pages are grouped by their top folder.
+   * so a person or an AI agent can find any page from one file. Pages are grouped by their top folder. Maintainer pages
+   * (LLMS_EXCLUDE) are left out: the index is for people and agents using the theme.
    * @param {Object} opts - Command options (none yet).
    * @returns {Promise<void>}
    */
@@ -176,6 +179,7 @@ class Docs {
     const groups = new Map();
     for ( const file of files ) {
       const rel = path.relative(DOCS_DIR, file).split(path.sep).join('/');
+      if ( LLMS_EXCLUDE.includes(rel) ) continue;
       const group = rel.includes('/') ? rel.split('/')[0] : '';
       const markdown = await fs.readFile(file, 'utf8');
       const title = markdown.match(/^# (.+)$/m)?.[1].trim() || rel;

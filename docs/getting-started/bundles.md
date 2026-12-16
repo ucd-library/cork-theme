@@ -36,6 +36,14 @@ Other URLs:
 - [/bundle/versions](/bundle/versions): the versions, newest first, each with its build date and the versions of the libraries it includes.
 - `/bundle/assets?ver=1.2.0`: a zip of the version's `fonts/` and `images/` folders, for self-hosting.
 - `/bundle/files/<version>/...`: the version's files as built, e.g. `style-ucdlib.css` on its own, and the source maps, which browser dev tools load for you.
+- `/bundle/files/<version>/fonts.css`: the theme's fonts, for a page that can only link stylesheets, e.g. a CMS without the bundle script. Link it with `style-ucdlib.css`:
+
+  ```html
+  <link rel="stylesheet" href="https://cork-theme.library.ucdavis.edu/bundle/files/1.2.0/style-ucdlib.css">
+  <link rel="stylesheet" href="https://cork-theme.library.ucdavis.edu/bundle/files/1.2.0/fonts.css">
+  ```
+
+  The `cork-*` elements need the bundle script; the stylesheets give the page campus's markup and classes only.
 
 ## Icons
 
@@ -158,7 +166,7 @@ unzip assets.zip
 
 Or, to self-host the standard bundle with a regular `<script>` tag: `curl -o cork-theme.js "...bundle?icon=fa&ver=1.2.0&download&assets-url=."` and `<script src="cork-theme.js"></script>`.
 
-For AI agents building a single-file page:
+For AI agents building a page that can only load its own files, such as an Artifact (a page that can load remote scripts can use the bundle URL as usual):
 
 - Use `cork-suite` for your own elements and models, and `icon=fa` for icons. Font Awesome needs nothing more; cork-icon fetches each icon from the docs site's icon API, which a page restricted to its own files may not be allowed to reach.
 - Fetch an exact `ver`, and the assets zip for the same version, and ship the files with the page. Without the assets, add `no-fonts no-images`: the page falls back to system fonts and plain header backgrounds.
