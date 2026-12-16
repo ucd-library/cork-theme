@@ -1,0 +1,65 @@
+<main class="l-main pl-layout-section-contrast-demo">
+  <h1>Layout Section - {{ componentName }}</h1>
+
+  {{#each layoutSectionContrastDemo }}
+    <h2>{{label}}</h2>
+    <div class="layout-section {{classes}}">
+      <div class="panel">
+        {{#with @root}}
+          {{{ customMarkupBefore }}}
+          {{#if componentPattern}}
+            {{> (lookup . 'componentPattern') }}
+          {{/if}}
+          {{{ customMarkupAfter }}}
+        {{/with}}
+      </div>
+    </div>
+  {{/each}}
+
+  <h2>Layout Section - Category Brands</h2>
+  {{#each colors.sectionBrands }}
+    <div class="layout-section layout-section--force-contrast {{class}}">
+      <div class="panel">
+        {{#with @root}}
+          {{{ customMarkupBefore }}}
+          {{#if componentPattern}}
+            {{> (lookup . 'componentPattern') }}
+          {{/if}}
+          {{{ customMarkupAfter }}}
+        {{/with}}
+      </div>
+    </div>
+  {{/each}}
+
+  {{#each layoutSectionForcedContrastDemo }}
+    <h2>{{label}}</h2>
+    <div class="layout-section {{classes}}">
+      <div class="panel">
+        {{#with @root}}
+          {{{ customMarkupBefore }}}
+          {{#if componentPattern}}
+            {{> (lookup . 'componentPattern') }}
+          {{/if}}
+          {{{ customMarkupAfter }}}
+        {{/with}}
+      </div>
+
+      <h3>Nested Category Brands</h3>
+      <p>This is to determine if branded components inside of a layout section maintain their intended styles and contrast.</p>
+      {{#with @root}}
+        {{#each colors.brandCategory }}
+          <div class="{{class}}">
+            {{#with @root}}
+              {{{ customMarkupBefore }}}
+              {{#if componentPattern}}
+                {{> (lookup . 'componentPattern') }}
+              {{/if}}
+              {{{ customMarkupAfter }}}
+            {{/with}}
+          </div>
+        {{/each}}
+      {{/with}}
+    </div>
+  {{/each}}
+
+</main>

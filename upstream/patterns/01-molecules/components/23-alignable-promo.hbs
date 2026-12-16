@@ -1,0 +1,20 @@
+<div class="alignable-promo {{ modifierClass }}">
+  <div class="alignable-promo__wrapper">
+    {{#unless hideImage}}
+    <div class="alignable-promo__figure">
+      {{> atoms-landscape-4x3 }}
+    </div>
+    {{/unless}}
+    <div class="alignable-promo__body">
+      <h2 class="alignable-promo__title"><span class="alignable-promo__line1">{{ alignablePromo.title1 }}</span>{{#if alignablePromo.title2}}<span
+        class="alignable-promo__line2">{{ alignablePromo.title2 }}</span>{{/if}}</h2>
+      <div class="alignable-promo__text">
+        <p>{{#if excerptText}}{{ excerptText }}{{else}}{{{ excerpt.short }}}{{/if}}</p>
+      </div>
+      <div class="alignable-promo__buttons">
+        <a href="{{ url }}" class="btn btn--primary btn--round">{{ alignablePromo.btn1 }}</a>
+        <a href="{{ url }}" class="btn btn--invert  btn--round">{{ alignablePromo.btn2 }}</a>
+      </div>
+    </div>
+  </div>
+</div>

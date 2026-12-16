@@ -1,0 +1,18 @@
+<main class="l-main">
+  <h1>Branding - {{ componentName }}</h1>
+  {{#if componentPattern}}
+    {{> (lookup . 'componentPattern') }}
+  {{/if}}
+
+  {{#each colors.brandCategory }}
+    <div class="{{class}}">
+      {{#with @root}}
+        {{{ customMarkupBefore }}}
+        {{#if componentPattern}}
+          {{> (lookup . 'componentPattern') }}
+        {{/if}}
+        {{{ customMarkupAfter }}}
+      {{/with}}
+    </div>
+  {{/each}}
+</main>

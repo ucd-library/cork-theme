@@ -1,0 +1,6 @@
+{
+  "componentName": "Pull Quote",
+  "componentPattern": "molecules-pullquote",
+  "customMarkupBefore": "<section class=\"brand-textbox category-brand__background\">",
+  "customMarkupAfter": "</section>"
+}

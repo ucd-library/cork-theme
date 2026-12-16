@@ -1,0 +1,222 @@
+{
+  "previewDefaults": false,
+  "title": "Spring Quarter: Schedule Adjustment",
+  "bodyClass": "event",
+  "location": "1 Shields Ave., Davis, CA 95616",
+  "singleCategory": [
+    {
+      "tagList": [
+        {
+          "linkTitle": "Academic"
+        }
+      ]
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "url": "../04-pages-00-homepage/04-pages-00-homepage.html",
+      "linkTitle": "Home"
+    },
+    {
+      "url": "",
+      "linkTitle": "Events"
+    },
+    {
+      "url": "",
+      "linkTitle": "Spring Quarter: Schedule Adjustment"
+    }
+  ],
+  "pageCopy": {
+    "section01": {
+      "heading": "",
+      "text": "Schedule Adjustment begins after the registration freeze ends for the quarter. During this time you may adjust your schedule on Schedule Builder or SISWeb by adding or dropping courses, selecting the P/NP grading option for courses, or changing the number of units for variable-unit courses until the deadlines as published in the Academic Calendar."
+    },
+    "section02": {
+      "heading": "When can I do this?",
+      "text": "<strong>Weekdays</strong> 6:00 a.m.–midnight <br> <strong>Weekends</strong> 10:00 a.m.–6:00 p.m."
+    },
+    "section03": {
+      "heading": "",
+      "text": ""
+    }
+  },
+  "img": {
+    "landscape4x3": {
+      "src": "../../images/sample/event/clock-4x3.jpg",
+      "alt": "Swaddled baby"
+    },
+    "landscape16x9": {
+      "src": "../../images/sample/event/clock-16x9.jpg",
+      "alt": "Foal"
+    }
+  },
+  "eventList": [
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/event/event-04-thumbnail.jpg",
+          "alt": "doctoral student researching"
+        }
+      },
+      "headline": {
+        "medium": "Native Plants: Home Landscape Champions"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "11"
+      }
+    },
+    {
+      "hasMediaFigure": false,
+      "headline": {
+        "medium": "Neighbors for Nepal Benefit Dinner and Concert"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/event/event-05-thumbnail.jpg",
+          "alt": "Public Univerities"
+        }
+      },
+      "headline": {
+        "medium": "“Public Universities and Regional Development”"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "16"
+      }
+    }
+  ],
+  "categoryFilter": [
+    {
+      "brandColor": "category-brand--admin-blue",
+      "isActiveLink": false,
+      "text": "University News"
+    },
+    {
+      "brandColor": "category-brand--double-decker",
+      "text": "Society, Arts & Culture"
+    },
+    {
+      "brandColor": "category-brand--cabernet",
+      "text": "Food & Agriculture"
+    },
+    {
+      "brandColor": "category-brand--quad",
+      "text": "Environment"
+    },
+    {
+      "brandColor": "category-brand--tahoe",
+      "text": "Science & Technology"
+    },
+    {
+      "brandColor": "category-brand--redbud",
+      "text": "Student Life"
+    },
+    {
+      "brandColor": "category-brand--poppy",
+      "text": "Education"
+    }
+  ],
+  "tagList": [
+    {
+      "linkTitle": "Time Change"
+    },
+    {
+      "linkTitle": "Schedule"
+    },
+    {
+      "linkTitle": "Spring Quarter"
+    },
+    {
+      "linkTitle": "Schedule Builder"
+    },
+    {
+      "linkTitle": "Academic Calendar"
+    },
+    {
+      "linkTitle": "Registration"
+    },
+    {
+      "linkTitle": "Campus"
+    }
+  ],
+  "listDownloads": [
+    {
+      "listDownload": "Academic Schedule"
+    },
+    {
+      "listDownload": "Policies"
+    },
+    {
+      "listDownload": "Guidelines"
+    }
+  ],
+  "peopleListShort": [
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/person/person-04-thumbnail.jpg",
+          "alt": "Dr. Nafario"
+        }
+      },
+      "headline": {
+        "medium": "Dr. Nafario",
+        "short": "Research Scientist"
+      },
+      "person": {
+        "dept": "College of Neurological Sciences"
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/person/person-05-thumbnail.jpg",
+          "alt": "Mr. Jake Edly"
+        }
+      },
+      "headline": {
+        "medium": "Mr. Jake Edly",
+        "short": "Director of Communications"
+      },
+      "person": {
+        "dept": "Biology"
+      }
+    }
+  ],
+  "dropdownTitle": "Add to my Calendar",
+  "dropdownItems": [
+    {
+      "dropdownItem": "Google Calendar"
+    },
+    {
+      "dropdownItem": "Yahoo! Calendar"
+    },
+    {
+      "dropdownItem": "iCal Calendar"
+    },
+    {
+      "dropdownItem": "Outlook Calendar"
+    }
+  ]
+}

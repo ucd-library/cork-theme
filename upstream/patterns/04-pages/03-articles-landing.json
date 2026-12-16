@@ -1,0 +1,489 @@
+{
+  "previewDefaults": false,
+  "title": "News",
+  "bodyClass": "article",
+  "breadcrumbs": [
+    {
+      "url": "../04-pages-00-homepage/04-pages-00-homepage.html",
+      "linkTitle": "Home"
+    },
+    {
+      "url": "",
+      "linkTitle": "News"
+    }
+  ],
+  "img": {
+    "landscape16x9": {
+      "src": "../../images/sample/article/foal.jpg",
+      "alt": "Foal"
+    }
+  },
+  "headline": {
+    "short": "Newborn Horses Give Clues to Autism",
+    "medium": "Just a few hours after its birth, the long-legged brown foal stands in its stall..."
+  },
+  "latestNews": [
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-14-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Rice disease-resistance discovery closes the loop for scientific integrity"
+      },
+      "author": {
+        "firstName": "Pat",
+        "lastName": "Bailey"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "24"
+      },
+      "catList": [
+        {
+          "categoryValue": "Science & Technology",
+          "brandColor": "redwood"
+        },
+        {
+          "categoryValue": "Society, Arts & Culture",
+          "brandColor": "double-decker"
+        }
+      ],
+      "excerpt": {
+        "short": "When disease-resistant rice is invaded by disease-causing bacteria, a small protein produced by the bacteria betrays the invader."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-02-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "brandClass": "category-brand--redbud",
+      "headline": {
+        "medium": "Drought and climate change fuel high-elevation California fires, study finds"
+      },
+      "author": {
+        "firstName": "Pat",
+        "lastName": "Bailey"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "24"
+      },
+      "catList": [
+        {
+          "categoryValue": "Science & Technology",
+          "brandColor": "redwood"
+        }
+      ],
+      "excerpt": {
+        "short": "Wildfires in California’s fabled Sierra Nevada mountain range are increasingly burning high-elevation forests..."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-03-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Campus earns 2 state awards for sustainability"
+      },
+      "author": {
+        "firstName": "Dave",
+        "lastName": "Jones"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "23"
+      },
+      "catList": [
+        {
+          "categoryValue": "University News",
+          "brandColor": "admin-blue"
+        }
+      ],
+      "excerpt": {
+        "short": "UC Davis received two best practice awards July 21 at the 2015 California Higher Education Sustainability Conference — one in the category of sustainable food service and the other in waste reduction."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-08-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Study in calves offers hope for respiratory-disease treatment"
+      },
+      "author": {
+        "firstName": "Pat",
+        "lastName": "Bailey"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "23"
+      },
+      "catList": [
+        {
+          "categoryValue": "Science & Technology",
+          "brandColor": "redwood"
+        }
+      ],
+      "excerpt": {
+        "short": "As every parent knows, respiratory illnesses — complete with runny nose, sore throat and cough — are quite routine for young children and usually pass as quickly as they appear."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-13-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Children of imprisoned parents have health problems"
+      },
+      "author": {
+        "firstName": "Jeffrey",
+        "lastName": "Day"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "17"
+      },
+      "catList": [
+        {
+          "categoryValue": "Human & Animal Health",
+          "brandColor": "delta"
+        }
+      ],
+      "excerpt": {
+        "short": "Children whose parents are in prison have worse health, poorer school performance and are at a greater risk for depression, anxiety, asthma and HIV/AIDS..."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-06-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "brandClass": "category-brand--admin-blue",
+      "headline": {
+        "medium": "UC Davis receives ‘A’ grade in Money’s ‘Best Colleges’"
+      },
+      "author": {
+        "firstName": "Karen",
+        "lastName": "Nikos-Rose"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "14"
+      },
+      "catList": [
+        {
+          "categoryValue": "Science & Technology",
+          "brandColor": "redwood"
+        }
+      ],
+      "excerpt": {
+        "short": "The University of California, Davis, is one of the nation’s top five universities, according to Money Magazine’s 2019 “Best Colleges” ranking released today (Aug. 12)."
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-07-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Residents use video and other tech effectively to report environmental hazards"
+      },
+      "author": {
+        "firstName": "Jeffrey",
+        "lastName": "Day"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "10"
+      },
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "Science & Technology",
+          "brandColor": "redwood"
+        },
+        {
+          "categoryValue": "Society, Arts & Culture",
+          "brandColor": "double-decker"
+        }
+      ]
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-04-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "‘Cool’ conservation: UC Davis saves 61 million gallons of water a year"
+      },
+      "author": {
+        "firstName": "Kat",
+        "lastName": "Kerlin"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "June"
+      },
+      "day": {
+        "short": "30"
+      },
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "University News",
+          "brandColor": "admin-blue"
+        }
+      ]
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-09-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Baboon study reveals surprises, breaks ground in tracking behavior"
+      },
+      "author": {
+        "firstName": "Jeffrey",
+        "lastName": "Day"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "June"
+      },
+      "day": {
+        "short": "18"
+      },
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "University News",
+          "brandColor": "admin-blue"
+        }
+      ]
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/random/random-12-thumbnail.jpg",
+          "alt": "News photo"
+        }
+      },
+      "headline": {
+        "medium": "Craft-brewing leader gives $1 million to enhance UC Davis brewing facility"
+      },
+      "author": {
+        "firstName": "Pat",
+        "lastName": "Bailey"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "June"
+      },
+      "day": {
+        "short": "15"
+      },
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "University News",
+          "brandColor": "admin-blue"
+        }
+      ]
+    }
+  ],
+  "articleList": [
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/article/almonds.jpg",
+          "alt": "almonds"
+        }
+      },
+      "headline": {
+        "medium": "Almonds contribute little to carbon emissions, study finds"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "July"
+      },
+      "day": {
+        "short": "24"
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/article/warbler.jpg",
+          "alt": "warbler"
+        }
+      },
+      "headline": {
+        "medium": "Keep Tahoe blue? Less algae, not clarity, key factor for blueness"
+      },
+      "year": {
+        "long": "2021",
+        "short": "15"
+      },
+      "month": {
+        "long": "July",
+        "short": "Jul",
+        "digit": "07"
+      },
+      "day": {
+        "long": "23",
+        "short": "23",
+        "ordinal": "rd"
+      }
+    },
+    {
+      "img": {
+        "thumbnail": {
+          "src": "../../images/sample/article/vole.jpg",
+          "alt": "vole"
+        }
+      },
+      "headline": {
+        "medium": "Lyme disease subverts immune system, prevents future protection"
+      },
+      "year": {
+        "long": "2021",
+        "short": "15"
+      },
+      "month": {
+        "long": "July",
+        "short": "Jul",
+        "digit": "07"
+      },
+      "day": {
+        "long": "02",
+        "short": "2",
+        "ordinal": "nd"
+      }
+    }
+  ],
+  "categoryFilter": [
+    {
+      "brandColor": "category-brand--admin-blue",
+      "isActiveLink": true,
+      "text": "University News"
+    },
+    {
+      "brandColor": "category-brand--double-decker",
+      "text": "Society, Arts & Culture"
+    },
+    {
+      "brandColor": "category-brand--cabernet",
+      "text": "Food & Agriculture"
+    },
+    {
+      "brandColor": "category-brand--delta",
+      "text": "Environment"
+    },
+    {
+      "brandColor": "category-brand--redwood",
+      "text": "Science & Technology"
+    },
+    {
+      "brandColor": "category-brand--redbud",
+      "text": "Student Life"
+    },
+    {
+      "brandColor": "category-brand--poppy",
+      "text": "Education"
+    }
+  ],
+  "tagList": [
+    {
+      "linkTitle": "Autism"
+    },
+    {
+      "linkTitle": "Veterinary Medicine"
+    },
+    {
+      "linkTitle": "Equine Health"
+    },
+    {
+      "linkTitle": "Research"
+    },
+    {
+      "linkTitle": "Agriculture"
+    },
+    {
+      "linkTitle": "One Health"
+    },
+    {
+      "linkTitle": "Breakthrough"
+    }
+  ]
+}

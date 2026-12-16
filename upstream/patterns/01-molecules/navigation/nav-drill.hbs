@@ -1,0 +1,199 @@
+{{#if wrapperInlineStyles }}
+  <div style="{{ wrapperInlineStyles }}">
+{{/if}}
+
+<nav id="nav-drill" class="nav-drill {{ styleModifier }}" aria-label="Drilldown Menu">
+  <div class="nav-drill__inner">
+    <ul class="nav-drill__list" data-cy="drillMenu">
+      <li>
+        <div class="nav-drill__top-link">
+          <button data-cy="l2Toggle" class="nav-drill__submenu-toggle">
+            About Us<span class="nav-drill__top-link-line"></span></button>
+        </div>
+        <div class="nav-drill__submenu nav-drill__submenu--level-2">
+          <div class="nav-drill__submenu-wrapper">
+            <div class="nav-drill__description">
+              <button data-cy="l2Close" class="nav-drill__submenu-close"
+                aria-label="Close menu"></button>
+              <div class="nav-drill__description-content">
+                <div class="nav-drill__description-title"><a href="#"
+                    data-cy="firstLink">About Us</a></div>
+                <p>This is an optional description about the submenu.</p>
+              </div>
+            </div>
+            <ul data-cy="l2Menu" class="nav-drill__list">
+              <li><a href="#">Our Story</a></li>
+              <li><a href="#">Initiatives</a></li>
+              <li>
+                <div>
+                  <button data-cy="l3Toggle" class="nav-drill__submenu-toggle">Facts
+                    &amp;
+                    Rankings</button>
+                </div>
+                <div class="nav-drill__submenu nav-drill__submenu--level-3">
+                  <div class="nav-drill__submenu-wrapper">
+                    <div class="nav-drill__description">
+                      <button data-cy="l3Close" class="nav-drill__submenu-close"
+                        aria-label="Close menu"></button>
+                      <div class="nav-drill__description-content">
+                        <div class="nav-drill__description-title"><a href="#"
+                            data-cy="submenuFirstLink">Facts &amp; Rankings</a>
+                        </div>
+                        <p>This is an optional description with a long paragraph
+                          of text that should not fall off the page.</p>
+                      </div>
+                    </div>
+                    <ul data-cy="l3Menu" class="nav-drill__list">
+                      <li><a href="#">Child Item</a></li>
+                      <li><span class="nav-drill__nolink">Child Item 2</span>
+                      </li>
+                      <li><a href="#">Child Item 3</a></li>
+                      <li>
+                        <div>
+                          <button data-cy="l4Toggle"
+                            class="nav-drill__submenu-toggle">Child Item
+                            4</button>
+                        </div>
+                        <div class="nav-drill__submenu nav-drill__submenu--level-4">
+                          <div class="nav-drill__submenu-wrapper">
+                            <div class="nav-drill__description">
+                              <button data-cy="l4Close"
+                                class="nav-drill__submenu-close"
+                                aria-label="Close menu"></button>
+                              <div class="nav-drill__description-content">
+                                <div class="nav-drill__description-title"><a
+                                    href="#">Child Item 4</a></div>
+                              </div>
+                            </div>
+                            <ul data-cy="l4Menu" class="nav-drill__list">
+                              <li><a href="#">Grandchild Item 1</a></li>
+                              <li>
+                                <div>
+                                  <button data-cy="l5Toggle"
+                                    class="nav-drill__submenu-toggle">Grandchild
+                                    Item 2</button>
+                                </div>
+                                <div class="nav-drill__submenu nav-drill__submenu--level-5">
+                                  <div class="nav-drill__submenu-wrapper">
+                                    <div class="nav-drill__description">
+                                      <button data-cy="l5Close"
+                                        class="nav-drill__submenu-close"
+                                        aria-label="Close menu"></button>
+                                      <div class="nav-drill__description-content">
+                                        <div class="nav-drill__description-title">
+                                          <a href="#">Grandchild Item 2</a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <ul data-cy="l5Menu" class="nav-drill__list">
+                                      <li><a href="#">Great Grandchild Item
+                                          1</a>
+                                      </li>
+                                      <li><a href="#">Great Grandchild Item
+                                          2</a>
+                                      </li>
+                                      <li><a href="#">Great Grandchild Item
+                                          3</a>
+                                      </li>
+                                    </ul>
+                                  </div>
+                                </div>
+                              </li>
+                              <li><a href="#">Grandchild Item 3</a></li>
+                              <li><a href="#">Grandchild Item 4</a></li>
+                              <li><a href="#">Grandchild Item 5</a></li>
+                              <li><a href="#">Grandchild Item 6</a></li>
+                              <li><a href="#">Grandchild Item 7</a></li>
+                              <li><a href="#">Grandchild Item 8</a></li>
+                              <li><a href="#">Grandchild Item 9</a></li>
+                              <li data-cy="lastGrandchild"><a
+                                  href="#">Grandchild
+                                  Item 10</a></li>
+                            </ul>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+              <li><a href="#" data-cy="secondLink">Locations &amp; Maps</a></li>
+              <li><a href="#">Visit UC Davis</a></li>
+              <li><a href="#">UC Davis Health</a></li>
+              <li><a href="#">Administration</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link"><a href="#">Admissions<span
+              class="nav-drill__top-link-line"></span></a></div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link">
+          <button class="nav-drill__submenu-toggle">Academics<span
+              class="nav-drill__top-link-line"></span></button>
+        </div>
+        <div class="nav-drill__submenu nav-drill__submenu--level-2">
+          <div class="nav-drill__submenu-wrapper">
+            <div class="nav-drill__description">
+              <button class="nav-drill__submenu-close"
+                aria-label="Close menu"></button>
+            </div>
+            <ul class="nav-drill__list">
+              <li><a href="#">Child Item</a></li>
+              <li><span class="nav-drill__nolink">Child Item 2</span></li>
+              <li><a href="#">Child Item 3</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link">
+          <button class="nav-drill__submenu-toggle">Research<span
+              class="nav-drill__top-link-line"></span></button>
+        </div>
+        <div class="nav-drill__submenu nav-drill__submenu--level-2">
+          <div class="nav-drill__submenu-wrapper">
+            <div class="nav-drill__description">
+              <button class="nav-drill__submenu-close"
+                aria-label="Close menu"></button>
+              <div class="nav-drill__description-content">
+                <div class="nav-drill__description-title"><a href="#">Research</a>
+                </div>
+              </div>
+            </div>
+            <ul class="nav-drill__list">
+              <li><a href="#">Child Item</a></li>
+              <li><span class="nav-drill__nolink">Child Item 2</span></li>
+              <li><a href="#">Child Item 3</a></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link"><a href="#">Campus Life<span
+              class="nav-drill__top-link-line"></span></a></div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link">
+          <a href="#">News<span class="nav-drill__top-link-line"></span></a>
+        </div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link">
+          <button class="nav-drill__button">Button<span class="nav-drill__top-link-line"></span></button>
+        </div>
+      </li>
+      <li>
+        <div class="nav-drill__top-link">
+          <span class="nav-drill__nolink">No Link<span class="nav-drill__top-link-line"></span></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+{{#if wrapperInlineStyles }}
+</div>
+{{/if}}

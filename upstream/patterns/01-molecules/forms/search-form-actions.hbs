@@ -1,0 +1,18 @@
+{{!-- This is actually part of the search_form component --}}
+<div class="search-form__actions">
+  <button class="search-form__btn-filter search-form__actions-btn">
+    <span class="fa-solid fa-sliders"></span> Filter
+  </button>
+  <button class="search-form__btn-sort search-form__actions-btn" popovertarget="search-sort-popover">
+    <span class="fa-solid fa-arrow-up-short-wide"></span> Sort
+  </button>
+  <div class="search-form__sort-popover" id="search-sort-popover" popover>
+    <ul>
+      <li><button data-cy="search-form-sort-option">Relevance</button></li>
+      <li><button>Popularity</button></li>
+      <li><button>College</button></li>
+      <li><a href="#">Interest Area</a></li>
+      <li><a href="#">Career Options</a></li>
+    </ul>
+  </div>
+</div>

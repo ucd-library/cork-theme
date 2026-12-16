@@ -1,0 +1,2797 @@
+{
+  "siteName": "SiteFarm",
+  "slogan": "Websites Grown Here",
+  "title": "Page Title",
+  "subTitle": "Page Subtitle",
+  "htmlClass": "pl",
+  "bodyClass": "body",
+  "siteLogo": "../../images/site-logo.svg",
+  "ucdLogo": {
+    "white": "../../images/uc-logo-white.svg",
+    "blue": "../../images/uc-logo-blue.svg",
+    "gold": "../../images/uc-logo-gold.svg"
+  },
+  "colors": {
+    "brand": [
+      {
+        "label": "Aggie Blue",
+        "variable": "--brand-primary",
+        "hex": "#022851"
+      },
+      {
+        "label": "Aggie Gold",
+        "variable": "--brand-secondary",
+        "hex": "#FFBF00"
+      }
+    ],
+    "brandPrimaryTint": [
+      {
+        "label": "Aggie Blue",
+        "variable": "--brand-primary",
+        "hex": "#022851"
+      },
+      {
+        "label": "Aggie Blue 90%",
+        "variable": "--brand-primary-90",
+        "hex": "#14447A"
+      },
+      {
+        "label": "Aggie Blue 80%",
+        "variable": "--brand-primary-80",
+        "hex": "#13639E"
+      },
+      {
+        "label": "Aggie Blue 70%",
+        "variable": "--brand-primary-70",
+        "hex": "#73ABDD"
+      },
+      {
+        "label": "Aggie Blue 60%",
+        "variable": "--brand-primary-60",
+        "hex": "#B0D0ED"
+      },
+      {
+        "label": "Aggie Blue 50%",
+        "variable": "--brand-primary-50",
+        "hex": "#CCE0F3"
+      },
+      {
+        "label": "Aggie Blue 40%",
+        "variable": "--brand-primary-40",
+        "hex": "#DBEAF7"
+      },
+      {
+        "label": "Aggie Blue 30%",
+        "variable": "--brand-primary-30",
+        "hex": "#EBF3FA"
+      },
+      {
+        "label": "Aggie Blue 20%",
+        "variable": "--brand-primary-20",
+        "hex": "#F7FAFD"
+      }
+    ],
+    "brandSecondaryTint": [
+      {
+        "label": "Aggie Gold",
+        "variable": "--brand-secondary",
+        "hex": "#FFBF00"
+      },
+      {
+        "label": "Aggie Gold 90%",
+        "variable": "--brand-secondary-90",
+        "hex": "#FFC519"
+      },
+      {
+        "label": "Aggie Gold 80%",
+        "variable": "--brand-secondary-80",
+        "hex": "#FFD24C"
+      },
+      {
+        "label": "Aggie Gold 70%",
+        "variable": "--brand-secondary-70",
+        "hex": "#FFDF80"
+      },
+      {
+        "label": "Aggie Gold 60%",
+        "variable": "--brand-secondary-60",
+        "hex": "#FFECB2"
+      },
+      {
+        "label": "Aggie Gold 50%",
+        "variable": "--brand-secondary-50",
+        "hex": "#FDE9AC"
+      },
+      {
+        "label": "Aggie Gold 40%",
+        "variable": "--brand-secondary-40",
+        "hex": "#FFF4D2"
+      },
+      {
+        "label": "Aggie Gold 30%",
+        "variable": "--brand-secondary-30",
+        "hex": "#FFF9E6"
+      },
+      {
+        "label": "Aggie Gold 20%",
+        "variable": "--brand-secondary-20",
+        "hex": "#FFFBED"
+      }
+    ],
+    "black": [
+      {
+        "label": "Black",
+        "variable": "--black",
+        "hex": "#000000"
+      },
+      {
+        "label": "Black 90%",
+        "variable": "--black-90",
+        "hex": "#191919"
+      },
+      {
+        "label": "Black 80%",
+        "variable": "--black-80",
+        "hex": "#333333"
+      },
+      {
+        "label": "Black 70%",
+        "variable": "--black-70",
+        "hex": "#4C4C4C"
+      },
+      {
+        "label": "Black 60%",
+        "variable": "--black-60",
+        "hex": "#666666"
+      },
+      {
+        "label": "Black 50%",
+        "variable": "--black-50",
+        "hex": "#7F7F7F"
+      },
+      {
+        "label": "Black 40%",
+        "variable": "--black-40",
+        "hex": "#999999"
+      },
+      {
+        "label": "Black 30%",
+        "variable": "--black-30",
+        "hex": "#B2B2B2"
+      },
+      {
+        "label": "Black 20%",
+        "variable": "--black-20",
+        "hex": "#CCCCCC"
+      },
+      {
+        "label": "Black 10%",
+        "variable": "--black-10",
+        "hex": "#E5E5E5"
+      },
+      {
+        "label": "White",
+        "variable": "--white",
+        "hex": "#FFFFFF"
+      }
+    ],
+    "secondaryColors": [
+      {
+        "label": "Rec Pool",
+        "variable": "--rec-pool",
+        "class": "category-brand--rec-pool",
+        "hex": "#6FCFEB"
+      },
+      {
+        "label": "Tahoe",
+        "variable": "--tahoe",
+        "class": "category-brand--tahoe",
+        "hex": "#00B2E3"
+      },
+      {
+        "label": "Gunrock",
+        "variable": "--gunrock",
+        "class": "category-brand--gunrock",
+        "hex": "#0047BA"
+      },
+      {
+        "label": "Bodega",
+        "variable": "--bodega",
+        "class": "category-brand--bodega",
+        "hex": "#003A5D"
+      },
+      {
+        "label": "Rain",
+        "variable": "--rain",
+        "class": "category-brand--rain",
+        "hex": "#03F9E6"
+      },
+      {
+        "label": "Arboretum",
+        "variable": "--arboretum",
+        "class": "category-brand--arboretum",
+        "hex": "#00C4B3"
+      },
+      {
+        "label": "Putah Creek",
+        "variable": "--putah-creek",
+        "class": "category-brand--putah-creek",
+        "hex": "#008EAA"
+      },
+      {
+        "label": "Delta",
+        "variable": "--delta",
+        "class": "category-brand--delta",
+        "hex": "#00524C"
+      },
+      {
+        "label": "Farmer’s Market",
+        "variable": "--farmers-market",
+        "class": "category-brand--farmers-market",
+        "hex": "#AADA91"
+      },
+      {
+        "label": "Sage",
+        "variable": "--sage",
+        "class": "category-brand--sage",
+        "hex": "#6CCA98"
+      },
+      {
+        "label": "Quad",
+        "variable": "--quad",
+        "class": "category-brand--quad",
+        "hex": "#3DAE2B"
+      },
+      {
+        "label": "Redwood",
+        "variable": "--redwood",
+        "class": "category-brand--redwood",
+        "hex": "#266041"
+      },
+      {
+        "label": "Golden State",
+        "variable": "--golden-state",
+        "class": "category-brand--golden-state",
+        "hex": "#FFFF3B"
+      },
+      {
+        "label": "Sunflower",
+        "variable": "--sunflower",
+        "class": "category-brand--sunflower",
+        "hex": "#FFDC00"
+      },
+      {
+        "label": "Poppy",
+        "variable": "--poppy",
+        "class": "category-brand--poppy",
+        "hex": "#F18A00"
+      },
+      {
+        "label": "California",
+        "variable": "--california",
+        "class": "category-brand--california",
+        "hex": "#8A532F"
+      },
+      {
+        "label": "Rose",
+        "variable": "--rose",
+        "class": "category-brand--rose",
+        "hex": "#FF8189"
+      },
+      {
+        "label": "Strawberry",
+        "variable": "--strawberry",
+        "class": "category-brand--strawberry",
+        "hex": "#F93549"
+      },
+      {
+        "label": "Double Decker",
+        "variable": "--double-decker",
+        "class": "category-brand--double-decker",
+        "hex": "#C10230"
+      },
+      {
+        "label": "Merlot",
+        "variable": "--merlot",
+        "class": "category-brand--merlot",
+        "hex": "#79242F"
+      },
+      {
+        "label": "Thiebaud Icing",
+        "variable": "--thiebaud-icing",
+        "class": "category-brand--thiebaud-icing",
+        "hex": "#F095CD"
+      },
+      {
+        "label": "Redbud",
+        "variable": "--redbud",
+        "class": "category-brand--redbud",
+        "hex": "#C6007E"
+      },
+      {
+        "label": "Pinot",
+        "variable": "--pinot",
+        "class": "category-brand--pinot",
+        "hex": "#76236C"
+      },
+      {
+        "label": "Cabernet",
+        "variable": "--cabernet",
+        "class": "category-brand--cabernet",
+        "hex": "#481268"
+      }
+    ],
+    "brandCategory": [
+      {
+        "label": "Rec Pool",
+        "variable": "--rec-pool",
+        "class": "category-brand--rec-pool",
+        "hex": "#6FCFEB"
+      },
+      {
+        "label": "Tahoe",
+        "variable": "--tahoe",
+        "class": "category-brand--tahoe",
+        "hex": "#00B2E3"
+      },
+      {
+        "label": "Gunrock",
+        "variable": "--gunrock",
+        "class": "category-brand--gunrock",
+        "hex": "#0047BA"
+      },
+      {
+        "label": "Bodega",
+        "variable": "--bodega",
+        "class": "category-brand--bodega",
+        "hex": "#003A5D"
+      },
+      {
+        "label": "Rain",
+        "variable": "--rain",
+        "class": "category-brand--rain",
+        "hex": "#03F9E6"
+      },
+      {
+        "label": "Arboretum",
+        "variable": "--arboretum",
+        "class": "category-brand--arboretum",
+        "hex": "#00C4B3"
+      },
+      {
+        "label": "Putah Creek",
+        "variable": "--putah-creek",
+        "class": "category-brand--putah-creek",
+        "hex": "#008EAA"
+      },
+      {
+        "label": "Delta",
+        "variable": "--delta",
+        "class": "category-brand--delta",
+        "hex": "#00524C"
+      },
+      {
+        "label": "Farmer’s Market",
+        "variable": "--farmers-market",
+        "class": "category-brand--farmers-market",
+        "hex": "#AADA91"
+      },
+      {
+        "label": "Sage",
+        "variable": "--sage",
+        "class": "category-brand--sage",
+        "hex": "#6CCA98"
+      },
+      {
+        "label": "Quad",
+        "variable": "--quad",
+        "class": "category-brand--quad",
+        "hex": "#3DAE2B"
+      },
+      {
+        "label": "Redwood",
+        "variable": "--redwood",
+        "class": "category-brand--redwood",
+        "hex": "#266041"
+      },
+      {
+        "label": "Golden State",
+        "variable": "--golden-state",
+        "class": "category-brand--golden-state",
+        "hex": "#FFFF3B"
+      },
+      {
+        "label": "Sunflower",
+        "variable": "--sunflower",
+        "class": "category-brand--sunflower",
+        "hex": "#FFDC00"
+      },
+      {
+        "label": "Poppy",
+        "variable": "--poppy",
+        "class": "category-brand--poppy",
+        "hex": "#F18A00"
+      },
+      {
+        "label": "California",
+        "variable": "--california",
+        "class": "category-brand--california",
+        "hex": "#8A532F"
+      },
+      {
+        "label": "Rose",
+        "variable": "--rose",
+        "class": "category-brand--rose",
+        "hex": "#FF8189"
+      },
+      {
+        "label": "Strawberry",
+        "variable": "--strawberry",
+        "class": "category-brand--strawberry",
+        "hex": "#F93549"
+      },
+      {
+        "label": "Double Decker",
+        "variable": "--double-decker",
+        "class": "category-brand--double-decker",
+        "hex": "#C10230"
+      },
+      {
+        "label": "Merlot",
+        "variable": "--merlot",
+        "class": "category-brand--merlot",
+        "hex": "#79242F"
+      },
+      {
+        "label": "Thiebaud Icing",
+        "variable": "--thiebaud-icing",
+        "class": "category-brand--thiebaud-icing",
+        "hex": "#F095CD"
+      },
+      {
+        "label": "Redbud",
+        "variable": "--redbud",
+        "class": "category-brand--redbud",
+        "hex": "#C6007E"
+      },
+      {
+        "label": "Pinot",
+        "variable": "--pinot",
+        "class": "category-brand--pinot",
+        "hex": "#76236C"
+      },
+      {
+        "label": "Cabernet",
+        "variable": "--cabernet",
+        "class": "category-brand--cabernet",
+        "hex": "#481268"
+      },
+      {
+        "label": "Centennial Walk Gray",
+        "variable": "--black-30",
+        "class": "category-brand--centennial-walk-gray",
+        "hex": "#B2B2B2"
+      },
+      {
+        "label": "Brand Primary",
+        "variable": "--brand-primary",
+        "class": "category-brand--primary",
+        "hex": "#022851"
+      },
+      {
+        "label": "Brand Primary 50%",
+        "variable": "--brand-primary-50",
+        "class": "category-brand--primary-50",
+        "hex": "#cce0f3"
+      },
+      {
+        "label": "Brand Secondary",
+        "variable": "--brand-secondary",
+        "class": "category-brand--secondary",
+        "hex": "#FFBF00"
+      },
+      {
+        "label": "Brand Secondary 50%",
+        "variable": "--brand-secondary-50",
+        "class": "category-brand--secondary-50",
+        "hex": "#fde9ac"
+      }
+    ],
+    "sectionBrands": [
+      {
+        "label": "Brand Primary",
+        "variable": "--brand-primary",
+        "class": "layout-section--primary",
+        "hex": "#022851"
+      },
+      {
+        "label": "Brand Secondary",
+        "variable": "--brand-secondary",
+        "class": "layout-section--secondary",
+        "hex": "#FFBF00"
+      },
+      {
+        "label": "Wonder Blue",
+        "variable": "--brand-primary-80",
+        "class": "layout-section--wonder-blue",
+        "hex": "#13639E"
+      },
+      {
+        "label": "Rec Pool",
+        "variable": "--rec-pool",
+        "class": "layout-section--rec-pool",
+        "hex": "#6FCFEB"
+      },
+      {
+        "label": "Gunrock",
+        "variable": "--gunrock",
+        "class": "layout-section--gunrock",
+        "hex": "#0047BA"
+      },
+      {
+        "label": "Bodega",
+        "variable": "--bodega",
+        "class": "layout-section--bodega",
+        "hex": "#003A5D"
+      },
+      {
+        "label": "Rain",
+        "variable": "--rain",
+        "class": "layout-section--rain",
+        "hex": "#03F9E6"
+      },
+      {
+        "label": "Arboretum",
+        "variable": "--arboretum",
+        "class": "layout-section--arboretum",
+        "hex": "#00C4B3"
+      },
+      {
+        "label": "Delta",
+        "variable": "--delta",
+        "class": "layout-section--delta",
+        "hex": "#00524C"
+      },
+      {
+        "label": "Farmer’s Market",
+        "variable": "--farmers-market",
+        "class": "layout-section--farmers-market",
+        "hex": "#AADA91"
+      },
+      {
+        "label": "Sage",
+        "variable": "--sage",
+        "class": "layout-section--sage",
+        "hex": "#6CCA98"
+      },
+      {
+        "label": "Golden State",
+        "variable": "--golden-state",
+        "class": "layout-section--golden-state",
+        "hex": "#FFFF3B"
+      },
+      {
+        "label": "Rose",
+        "variable": "--rose",
+        "class": "layout-section--rose",
+        "hex": "#FF8189"
+      },
+      {
+        "label": "Double Decker",
+        "variable": "--double-decker",
+        "class": "layout-section--double-decker",
+        "hex": "#C10230"
+      },
+      {
+        "label": "Merlot",
+        "variable": "--merlot",
+        "class": "layout-section--merlot",
+        "hex": "#79242F"
+      },
+      {
+        "label": "Thiebaud Icing",
+        "variable": "--thiebaud-icing",
+        "class": "layout-section--thiebaud-icing",
+        "hex": "#F095CD"
+      },
+      {
+        "label": "Pinot",
+        "variable": "--pinot",
+        "class": "layout-section--pinot",
+        "hex": "#76236C"
+      },
+      {
+        "label": "Cabernet",
+        "variable": "--cabernet",
+        "class": "layout-section--cabernet",
+        "hex": "#481268"
+      },
+      {
+        "label": "Dark Gray",
+        "variable": "--black-80",
+        "class": "layout-section--dark-gray",
+        "hex": "#333333"
+      },
+      {
+        "label": "Light Gray",
+        "variable": "--black-10",
+        "class": "layout-section--light-gray",
+        "hex": "#E5E5E5"
+      }
+    ]
+  },
+  "img": {
+    "landscape4x3": {
+      "src": "../../images/placeholders/640x480.png",
+      "alt": "4x3 Image"
+    },
+    "landscape16x9": {
+      "src": "../../images/placeholders/1280x720.png",
+      "alt": "16x9 Image"
+    },
+    "thumbnail": {
+      "src": "../../images/placeholders/135x135.png",
+      "alt": "Thumbnail"
+    },
+    "focalLink": {
+      "src": "../../images/placeholders/63x63.png",
+      "alt": "Focal Link Image"
+    },
+    "featured": {
+      "src": "../../images/placeholders/500x375.png",
+      "alt": "Featured Image"
+    },
+    "hero": {
+      "src": "../../images/placeholders/2000x770.png",
+      "alt": "Featured Hero Image"
+    },
+    "heroLarge": {
+      "src": "../../images/placeholders/2000x1125.png",
+      "alt": "Featured Hero Image Large"
+    },
+    "slideshow": {
+      "src": "../../images/placeholders/1000x563.png",
+      "lazy": "../../images/placeholders/1000x563.png",
+      "alt": "Slideshow Image"
+    },
+    "slideshowThumbnail": {
+      "src": "../../images/placeholders/320x180.png",
+      "lazy": "../../images/placeholders/320x180.png",
+      "alt": "Slideshow Thumbnail Image"
+    },
+    "titleBanner": {
+      "src": "../../images/placeholders/2000x460.png",
+      "alt": "Title Banner"
+    },
+    "focus": {
+      "src": "../../images/placeholders/1000x380.png",
+      "alt": "Focus Image"
+    },
+    "profileImage": {
+      "src": "../../images/placeholders/520x580.png",
+      "alt": "Profile Highlight Image"
+    },
+    "galleryFull": {
+      "src": "../../images/placeholders/2000x1125.png",
+      "alt": "Gallery Full Image"
+    },
+    "galleryThumbnail": {
+      "src": "../../images/placeholders/352x198.png",
+      "alt": "Gallery Thumbnail Image"
+    },
+    "tileLink": {
+      "src": "../../images/placeholders/382x382.png",
+      "alt": "Tile Link Thumbnail Image"
+    },
+    "tileLinkPortrait": {
+      "src": "../../images/placeholders/720x1280.png",
+      "alt": "Tile Link Portrait Thumbnail Image"
+    },
+    "squareTile": {
+      "src": "../../images/placeholders/1000x1000.png",
+      "alt": "Square Tile Image"
+    },
+    "rectangleTile": {
+      "src": "../../images/placeholders/350x512.png",
+      "alt": "Rectangle Tile Image"
+    }
+  },
+  "heroBanner": {
+    "btnVideo": false,
+    "title": "Lorem ipsum (27 characters)",
+    "btnText": "Apply Now"
+  },
+  "headline": {
+    "short": "Lorem ipsum dolor sit (37 characters)",
+    "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+  },
+  "excerpt": {
+    "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
+    "medium": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "long": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+  },
+  "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced.",
+  "location": "123 Test St., Townsville, CA 95765",
+  "url": "#",
+  "figcaption": "This is some caption text for an image",
+  "name": {
+    "first": "Lacy",
+    "firsti": "L",
+    "middle": "Tommie",
+    "middlei": "T",
+    "last": "Way",
+    "lasti": "W"
+  },
+  "showDate": true,
+  "year": {
+    "long": "2021",
+    "short": "13"
+  },
+  "month": {
+    "long": "February",
+    "short": "Feb",
+    "digit": "2"
+  },
+  "dayofweek": {
+    "long": "Monday",
+    "short": "Mon"
+  },
+  "day": {
+    "long": "10",
+    "short": "10",
+    "ordinal": "th"
+  },
+  "hour": {
+    "long": "01",
+    "short": "1",
+    "military": "13",
+    "ampm": "pm"
+  },
+  "minute": {
+    "long": "20",
+    "short": "20"
+  },
+  "seconds": "31",
+  "author": {
+    "firstName": "Author",
+    "lastName": "Name"
+  },
+  "navFooterTitle": "Footer Navigation",
+  "breadcrumbs": [
+    {
+      "url": "../03-templates-00-homepage/03-templates-00-homepage.html",
+      "linkTitle": "Home"
+    },
+    {
+      "url": "#",
+      "linkTitle": "Current Page"
+    }
+  ],
+  "brandClass": "",
+  "emergency": false,
+  "actionText": "This is a Call to Action link",
+  "videoId": "nZZDAzErkIU",
+  "videoPlaylistId": "1_h5id0sfg",
+  "videoWidth": "853",
+  "videoHeight": "480",
+  "tertiary-page": true,
+  "parent-page-title": "SubNav Title",
+  "wysiwygFeatureBlock": {
+    "title": "Title for the wysiwyg-feature-block",
+    "text": "<p>Sed vehicula metus tellus, ut <a href='#'>scelerisque</a> justo posuere eget. Suspendisse eu feugiat nibh.</p><p><button class=\"btn btn--primary\">Call to Action</button></p>"
+  },
+  "teaserByline": true,
+  "teaserCategorized": true,
+  "ctaText": "Call to Action",
+  "btnIcon": "fa-solid fa-graduation-cap",
+  "highlightContent": true,
+  "highlightLabel": "Badge",
+  "slideshow": {
+    "slides": [
+      {
+        "slideTitle": {
+          "firstWord": "Slide",
+          "remaining": "Title"
+        },
+        "caption": "Look at me I'm a caption.",
+        "img": {
+          "slideshow": {
+            "src": "../../images/placeholders/1000x563.png",
+            "lazy": "../../images/placeholders/1000x563.png",
+            "alt": "Slideshow Image"
+          }
+        }
+      },
+      {
+        "caption": "I am also a caption.",
+        "img": {
+          "slideshow": {
+            "src": "../../images/placeholders/1000x563.png",
+            "lazy": "../../images/placeholders/1000x563.png",
+            "alt": "Slideshow Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshow": {
+            "src": "../../images/placeholders/1000x563.png",
+            "lazy": "../../images/placeholders/1000x563.png",
+            "alt": "Slideshow Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshow": {
+            "src": "../../images/placeholders/1000x563.png",
+            "lazy": "../../images/placeholders/1000x563.png",
+            "alt": "Slideshow Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshow": {
+            "src": "../../images/placeholders/1000x563.png",
+            "lazy": "../../images/placeholders/1000x563.png",
+            "alt": "Slideshow Image"
+          }
+        }
+      }
+    ],
+    "hasThumbnails": false,
+    "thumbSlides": [
+      {
+        "img": {
+          "slideshowThumbnail": {
+            "src": "../../images/placeholders/320x180.png",
+            "lazy": "../../images/placeholders/320x180.png",
+            "alt": "Slideshow Thumbnail Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshowThumbnail": {
+            "src": "../../images/placeholders/320x180.png",
+            "lazy": "../../images/placeholders/320x180.png",
+            "alt": "Slideshow Thumbnail Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshowThumbnail": {
+            "src": "../../images/placeholders/320x180.png",
+            "lazy": "../../images/placeholders/320x180.png",
+            "alt": "Slideshow Thumbnail Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshowThumbnail": {
+            "src": "../../images/placeholders/320x180.png",
+            "lazy": "../../images/placeholders/320x180.png",
+            "alt": "Slideshow Thumbnail Image"
+          }
+        }
+      },
+      {
+        "img": {
+          "slideshowThumbnail": {
+            "src": "../../images/placeholders/320x180.png",
+            "lazy": "../../images/placeholders/320x180.png",
+            "alt": "Slideshow Thumbnail Image"
+          }
+        }
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png"
+        }
+      },
+      "caption": "Look at me I'm a caption."
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text two",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": "I Also, am a caption."
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text three",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": null
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text three",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": null
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text three",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": null
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text three",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": null
+    },
+    {
+      "img": {
+        "galleryFull": {
+          "src": "../../images/placeholders/2000x1125.png",
+          "alt": "Alt text three",
+          "width": "2000",
+          "height": "1125"
+        },
+        "galleryThumbnail": {
+          "src": "../../images/placeholders/352x198.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "caption": "placeholder caption text"
+    }
+  ],
+  "focalLinks": [
+    {
+      "img": {
+        "focalLink": {
+          "src": "../../images/placeholders/63x63.png",
+          "alt": "Focal Link Image"
+        }
+      },
+      "actionText": "This is a Call to Action link"
+    },
+    {
+      "img": {
+        "focalLink": {
+          "src": "../../images/placeholders/63x63.png",
+          "alt": "Focal Link Image"
+        }
+      },
+      "actionText": "This is a Call to Action link"
+    },
+    {
+      "img": {
+        "focalLink": {
+          "src": "../../images/placeholders/63x63.png",
+          "alt": "Focal Link Image"
+        }
+      },
+      "actionText": "This is a Call to Action link"
+    }
+  ],
+  "searchResultsList": [
+    {
+      "url": "#",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "url": "#",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "url": "#",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "url": "#",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "url": "#",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      }
+    }
+  ],
+  "marketingHighlight": {
+    "shortBurst": [
+      {
+        "brandClass": "category-brand--poppy"
+      },
+      {
+        "brandClass": "category-brand--redbud"
+      },
+      {
+        "brandClass": "category-brand--cabernet"
+      }
+    ],
+    "longBurst": [
+      {
+        "brandClass": "category-brand--cabernet"
+      },
+      {
+        "brandClass": "category-brand--poppy"
+      },
+      {
+        "brandClass": "category-brand--redbud"
+      },
+      {
+        "brandClass": "category-brand--quad"
+      },
+      {
+        "brandClass": "category-brand--tahoe"
+      },
+      {
+        "brandClass": "category-brand--cabernet"
+      },
+      {
+        "brandClass": "category-brand--cabernet"
+      },
+      {
+        "brandClass": "category-brand--quad"
+      },
+      {
+        "brandClass": "category-brand--poppy"
+      },
+      {
+        "brandClass": "category-brand--redbud"
+      }
+    ]
+  },
+  "marketingHighlightFeatured": {
+    "shortBurst": [
+      {
+        "brandClass": "category-brand--poppy",
+        "highlightLabel": "Lorem Ipsum",
+        "ctaText": "Lorem Ipsum Dolar",
+        "img": {
+          "landscape4x3": {
+            "src": "../../images/placeholders/640x480.png",
+            "alt": "4x3 Image"
+          }
+        },
+        "headline": {
+          "short": "Lorem ipsum dolor sit (37 characters)"
+        },
+        "highlightContent": true,
+        "excerpt": {
+          "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+        }
+      },
+      {
+        "brandClass": "category-brand--redbud",
+        "highlightLabel": "Lorem Ipsum",
+        "ctaText": "Lorem Ipsum Dolar",
+        "img": {
+          "landscape4x3": {
+            "src": "../../images/placeholders/640x480.png",
+            "alt": "4x3 Image"
+          }
+        },
+        "headline": {
+          "short": "Lorem ipsum dolor sit (37 characters)"
+        }
+      }
+    ]
+  },
+  "spotlight": {
+    "url": "",
+    "callout": "5"
+  },
+  "tagList": [
+    {
+      "linkTitle": "tag 1"
+    },
+    {
+      "linkTitle": "tag 2"
+    },
+    {
+      "linkTitle": "tag 3"
+    },
+    {
+      "linkTitle": "tag 4"
+    },
+    {
+      "linkTitle": "tag 5"
+    },
+    {
+      "linkTitle": "tag 6"
+    },
+    {
+      "linkTitle": "tag 7"
+    }
+  ],
+  "latestNews": [
+    {
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Primary Category",
+          "brandColor": "tahoe"
+        }
+      ],
+      "secondaryCatList": [
+        {
+          "categoryValue": "Sample Secondary Category",
+          "brandColor": "quad"
+        }
+      ]
+    },
+    {
+      "featured": true,
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "brandClass": "category-brand--admin-blue",
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Primary Category",
+          "brandColor": "tahoe"
+        },
+        {
+          "categoryValue": "Sample Secondary Category",
+          "brandColor": "tahoe"
+        }
+      ]
+    },
+    {
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "external": true,
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ]
+    },
+    {
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ]
+    },
+    {
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ]
+    },
+    {
+      "featured": true,
+      "brandClass": "category-brand--admin-blue",
+      "teaserByline": true,
+      "teaserCategorized": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ]
+    }
+  ],
+  "taxonomyResults": [
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "teaserByline": true,
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ],
+      "teaserSummary": true,
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "featured": true,
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "teaserByline": true,
+      "author": {
+        "firstName": "Author",
+        "lastName": "Name"
+      },
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "day": {
+        "short": "10"
+      },
+      "teaserCategorized": true,
+      "catList": [
+        {
+          "categoryValue": "Sample Category One",
+          "brandColor": "tahoe"
+        }
+      ],
+      "teaserSummary": true,
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "featured": true,
+      "hasMediaFigure": true,
+      "teaserSummary": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    }
+  ],
+  "category": {
+    "primary": "Snozzberries",
+    "secondary": "Gobstopper"
+  },
+  "articleList": [
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "external": true,
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      }
+    }
+  ],
+  "eventList": [
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February",
+        "short": "Feb"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      },
+      "hour": {
+        "long": "01",
+        "ampm": "pm"
+      },
+      "minute": {
+        "long": "20"
+      },
+      "address": {
+        "number": "5555",
+        "street": "Wabash Ave.",
+        "city": "Townsville",
+        "state": "CA",
+        "zip": "95666"
+      },
+      "event": {
+        "mapLink": "View Map",
+        "linkText": "Event Details"
+      }
+    },
+    {
+      "featured": true,
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February",
+        "short": "Feb"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      },
+      "hour": {
+        "long": "01",
+        "ampm": "pm"
+      },
+      "minute": {
+        "long": "20"
+      },
+      "address": {
+        "number": "5555",
+        "street": "Wabash Ave.",
+        "city": "Townsville",
+        "state": "CA",
+        "zip": "95666"
+      },
+      "event": {
+        "mapLink": "View Map",
+        "linkText": "Event Details"
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)",
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      },
+      "showDate": true,
+      "year": {
+        "long": "2021"
+      },
+      "month": {
+        "long": "February",
+        "short": "Feb"
+      },
+      "dayofweek": {
+        "long": "Monday",
+        "short": "Mon"
+      },
+      "day": {
+        "short": "10"
+      },
+      "hour": {
+        "long": "01",
+        "ampm": "pm"
+      },
+      "minute": {
+        "long": "20"
+      },
+      "address": {
+        "number": "5555",
+        "street": "Wabash Ave.",
+        "city": "Townsville",
+        "state": "CA",
+        "zip": "95666"
+      },
+      "event": {
+        "mapLink": "View Map",
+        "linkText": "Event Details"
+      }
+    }
+  ],
+  "peopleGroups": [
+    {
+      "peopleGroupTitle": "Group Title",
+      "peopleList": [
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        },
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "peopleGroupTitle": "Group Title",
+      "peopleList": [
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        },
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        }
+      ]
+    },
+    {
+      "peopleGroupTitle": "Group Title",
+      "peopleList": [
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        },
+        {
+          "teaserPerson": true,
+          "teaserSummary": true,
+          "headline": {
+            "medium": "Full Name",
+            "short": "Position Title"
+          },
+          "excerpt": {
+            "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+          },
+          "hasMediaFigure": true,
+          "img": {
+            "thumbnail": {
+              "src": "../../images/placeholders/135x135.png",
+              "alt": "Thumbnail"
+            }
+          },
+          "person": {
+            "headline": "Mr. John Smith",
+            "title": [
+              {
+                "positionTitle": "Position Title"
+              }
+            ],
+            "dept": [
+              {
+                "unit": "Unit"
+              }
+            ],
+            "location": "Room 22 Legendary Hall",
+            "address": true,
+            "officeHours": "9am-5pm",
+            "contactInfo": true
+          },
+          "phoneNum": "530-752-5555",
+          "emailAdd": "Joe@ucdavis.edu",
+          "webLink": "www.mypage.com",
+          "personLink": "View Listing",
+          "address": {
+            "number": "5555",
+            "street": "Wabash Ave.",
+            "city": "Townsville",
+            "state": "CA",
+            "zip": "95666"
+          },
+          "url": "#"
+        }
+      ]
+    }
+  ],
+  "peopleList": [
+    {
+      "teaserPerson": true
+    },
+    {
+      "teaserPerson": true
+    },
+    {
+      "teaserPerson": true
+    },
+    {
+      "teaserPerson": true
+    },
+    {
+      "teaserPerson": true
+    }
+  ],
+  "peopleListShort": [
+    {
+      "headline": {
+        "medium": "Full Name",
+        "short": "Position Title"
+      },
+      "showDate": false,
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      }
+    },
+    {
+      "headline": {
+        "medium": "Full Name",
+        "short": "Position Title"
+      },
+      "showDate": false,
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      }
+    }
+  ],
+  "peopleGroupTitle": "Group Title",
+  "searchResultNum": "5",
+  "categoryFilter": [
+    {
+      "brandColor": "category-brand--admin-blue",
+      "isActiveLink": true,
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--double-decker",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--cabernet",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--quad",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--tahoe",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--redbud",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--poppy",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--primary",
+      "text": "Lorem Ipsum"
+    },
+    {
+      "brandColor": "category-brand--secondary",
+      "text": "Lorem Ipsum"
+    }
+  ],
+  "placeholder": "Search",
+  "textInputText": "Input Title",
+  "textInputPlaceholder": "Enter Text...",
+  "pageCopy": {
+    "section01": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, <a href='#'>consectetur adipisicing elit</a>, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "section02": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "section03": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "section04": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "section05": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    },
+    "section06": {
+      "heading": "Lorem ipsum dolor sit (37 characters)",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    }
+  },
+  "focusBoxTitle": "Focus Box Title",
+  "focusBoxText": "Lorem ipsum dolar sit amet.",
+  "hasFigure": true,
+  "hasMediaFigure": true,
+  "isCircle": false,
+  "presenter": {
+    "prefix": "Presented by",
+    "name": "UC Davis"
+  },
+  "addToCalendar": "Add to your calendar",
+  "phoneNum": "530-752-5555",
+  "emailAdd": "Joe@ucdavis.edu",
+  "webLink": "www.mypage.com",
+  "officeHours": "9am to 5pm",
+  "address": {
+    "number": "5555",
+    "street": "Wabash Ave.",
+    "city": "Townsville",
+    "state": "CA",
+    "zip": "95666"
+  },
+  "filterList": [
+    {
+      "filter": "filter",
+      "filterNum": "(2)"
+    },
+    {
+      "filter": "filter",
+      "filterNum": "(2)"
+    },
+    {
+      "filter": "filter",
+      "filterNum": "(2)"
+    },
+    {
+      "filter": "filter",
+      "filterNum": "(2)"
+    },
+    {
+      "filter": "filter",
+      "filterNum": "(2)"
+    }
+  ],
+  "catList": [
+    {
+      "categoryValue": "Sample Primary Category",
+      "brandColor": "tahoe"
+    },
+    {
+      "categoryValue": "Sample Secondary Category",
+      "brandColor": "california"
+    },
+    {
+      "categoryValue": "Sample Secondary Category",
+      "brandColor": "quad"
+    }
+  ],
+  "listDownloads": [
+    {
+      "listDownload": "Unordered List Download"
+    },
+    {
+      "listDownload": "Unordered List Download"
+    },
+    {
+      "listDownload": "Unordered List Download"
+    }
+  ],
+  "person": {
+    "headline": "Mr. John Smith",
+    "title": [
+      {
+        "positionTitle": "Position Title"
+      }
+    ],
+    "dept": [
+      {
+        "unit": "Unit"
+      }
+    ],
+    "type": "Type",
+    "location": "Room 22 Legendary Hall",
+    "address": true,
+    "officeHours": "9am-5pm",
+    "contactInfo": true
+  },
+  "event": {
+    "mapLink": "View Map",
+    "date": "Feb 10-11, 2021",
+    "time": "1:20pm - 5:00pm",
+    "officeHours": true,
+    "contactInfo": true,
+    "linkText": "Event Details",
+    "summary": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+  },
+  "singleCategory": [
+    {
+      "tagList": [
+        {
+          "linkTitle": "Type/Category"
+        }
+      ]
+    }
+  ],
+  "multiCategory": [
+    {
+      "tagList": [
+        {
+          "linkTitle": "Secondary Category"
+        },
+        {
+          "linkTitle": "Secondary Category"
+        },
+        {
+          "linkTitle": "Secondary Category"
+        }
+      ]
+    }
+  ],
+  "personReference": [{}, {}, {}],
+  "personLink": "View Listing",
+  "photoGalleries": [
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "short": "Lorem ipsum dolor sit (37 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    }
+  ],
+  "teaserSummary": true,
+  "priorityLinks": [
+    {
+      "hasFigure": true,
+      "isCircle": true,
+      "icon": "fas fa-atlas",
+      "actionText": "This is a Call to Action link",
+      "brandCategory": "category-brand--tahoe"
+    },
+    {
+      "hasFigure": true,
+      "isCircle": true,
+      "icon": "fas fa-graduation-cap",
+      "actionText": "This is a Call to Action link",
+      "brandCategory": "category-brand--sage"
+    },
+    {
+      "hasFigure": true,
+      "isCircle": true,
+      "icon": "fas fa-dollar-sign",
+      "actionText": "This is a Call to Action link",
+      "brandCategory": "category-brand--redwood"
+    },
+    {
+      "hasFigure": true,
+      "isCircle": true,
+      "icon": "fas fa-calendar-alt",
+      "actionText": "This is a Call to Action link",
+      "brandCategory": "category-brand--strawberry"
+    }
+  ],
+  "dropdownTitle": "Drop Down",
+  "dropdownItems": [
+    {
+      "dropdownItem": "Item 1"
+    },
+    {
+      "dropdownItem": "Item 2"
+    },
+    {
+      "dropdownItem": "Item 3"
+    }
+  ],
+  "contentAbove": [
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    }
+  ],
+  "contentBelow": [
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    },
+    {
+      "img": {
+        "landscape16x9": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      }
+    }
+  ],
+  "comments": [
+    {
+      "name": {
+        "first": "Lacy",
+        "last": "Way"
+      },
+      "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced."
+    },
+    {
+      "name": {
+        "first": "Lacy",
+        "last": "Way"
+      },
+      "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced."
+    },
+    {
+      "name": {
+        "first": "Lacy",
+        "last": "Way"
+      },
+      "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced."
+    },
+    {
+      "name": {
+        "first": "Lacy",
+        "last": "Way"
+      },
+      "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced."
+    },
+    {
+      "name": {
+        "first": "Lacy",
+        "last": "Way"
+      },
+      "description": "So, setting about it as methodically as men might smoke out a wasps' nest, the Martians spread this strange stifling vapour over the Londonward country. The horns of the crescent slowly moved apart, until at last they formed a line from Hanwell to Coombe and Malden. All night through their destructive tubes advanced."
+    }
+  ],
+  "subNavListOne": [
+    {
+      "currentPage": "Current Page"
+    }
+  ],
+  "subNavListTwo": [
+    {
+      "siblingPageName": "Sibling Page"
+    },
+    {
+      "siblingPageName": "Sibling Page"
+    },
+    {
+      "siblingPageName": "Sibling Page"
+    },
+    {
+      "siblingPageName": "Sibling Page"
+    },
+    {
+      "siblingPageName": "Sibling Page"
+    },
+    {
+      "siblingPageName": "Sibling Page"
+    }
+  ],
+  "layoutSectionContrastDemo": [
+    {
+      "label": "Primary Brand (no forced contrast)",
+      "classes": "layout-section--primary"
+    },
+    {
+      "label": "Secondary Brand (no forced contrast)",
+      "classes": "layout-section--secondary"
+    }
+  ],
+  "layoutSectionForcedContrastDemo": [
+    {
+      "label": "Light on Dark",
+      "classes": "layout-section--force-contrast layout-section--light-on-dark"
+    },
+    {
+      "label": "Dark on Light",
+      "classes": "layout-section--force-contrast layout-section--dark-on-light"
+    }
+  ],
+  "formClass": "inline-form",
+  "search-field-id": "search-field",
+  "mediaResources": [
+    {
+      "mediaResource": "<a href='#'>Name</a>, name@ucdavis.edu, (555)555-5555"
+    },
+    {
+      "mediaResource": "<a href='#'>External Link</a>"
+    }
+  ],
+  "quickSummaryItems": [
+    {
+      "quickSummaryItem": "Item One"
+    },
+    {
+      "quickSummaryItem": "Item Two"
+    }
+  ],
+  "preferredPronoun": "He/Him/His",
+  "textCollapse": false,
+  "textBoxCollapseID": "msg-1",
+  "alignablePromo": {
+    "title1": "Alignable",
+    "title2": "Promo",
+    "btn1": "Left Button",
+    "btn2": "Right Button"
+  },
+  "factoid": {
+    "bigtext": "38,000"
+  },
+  "circleRanking": {
+    "title": "Ranked 1st Nationally in Veterinary Medicine",
+    "rankNumber": "1",
+    "poster": "../../images/placeholders/382x382.png",
+    "circleLineColor": "--tahoe",
+    "circleLineHoverColor": "--rain",
+    "video": "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+  },
+  "flipFact": {
+    "id": "flip-icon",
+    "icon": "fa-solid fa-dumbbell",
+    "frontTitle": "150,000",
+    "frontSubTitle": "Square Foot Fitness Center",
+    "backTitle": "ARC Fitness Center"
+  },
+  "contentCard": {
+    "badgeIcon": "fa-solid fa-thumbs-up",
+    "badgeText": "Popular",
+    "ctaIcon": "fa-solid fa-graduation-cap",
+    "ctaText": "Call to Action",
+    "preTitle": "Academics",
+    "title": "African American Studies Major",
+    "subTitle": "College of Letters & Science",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+  },
+  "percentageCounter": {
+    "percent": "32",
+    "title": "Amount of Applicants Admitted to UC Davis"
+  },
+  "facetOptions": [
+    { "value": "option1", "label": "Option 1" },
+    { "value": "option2", "label": "Option 2" },
+    { "value": "option3", "label": "Option 3" }
+  ],
+  "rssFeedList": [
+    {
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/1280x720.png",
+          "alt": "16x9 Image"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    },
+    {
+      "hasMediaFigure": true,
+      "img": {
+        "thumbnail": {
+          "src": "../../images/placeholders/135x135.png",
+          "alt": "Thumbnail"
+        }
+      },
+      "headline": {
+        "medium": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. (72 characters)"
+      },
+      "excerpt": {
+        "short": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+      }
+    }
+  ]
+}

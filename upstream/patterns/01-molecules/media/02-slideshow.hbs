@@ -1,0 +1,29 @@
+{{#if slideshow }}
+  <wa-carousel class="slideshow" navigation pagination mouse-dragging loop>
+    {{#each slideshow.slides }}
+      <wa-carousel-item class="slideshow__item {{#if slideTitle}}slideshow__item--has-title{{/if}}">
+        {{> atoms-slideshow }}
+        <div class="slideshow__text">
+          {{#with slideTitle }}
+            <div class="slideshow__title">
+              {{ firstWord }} {{ remaining }}
+            </div>
+          {{/ with }}
+          {{#if caption }}
+            <div class="slideshow__caption">{{{ caption }}}</div>
+          {{/if }}
+        </div>
+      </wa-carousel-item>
+    {{/each }}
+  </wa-carousel>
+
+  {{#if hasThumbnails }}
+    <div class="slideshow-nav" role="group" aria-label="Slideshow thumbnails">
+      {{#each slideshow.thumbSlides }}
+        <button class="slideshow-nav__thumb">
+          {{> atoms-slideshow-thumbnail }}
+        </button>
+      {{/each }}
+    </div>
+  {{/if }}
+{{/if }}

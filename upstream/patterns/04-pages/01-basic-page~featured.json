@@ -1,0 +1,13 @@
+{
+  "title": "Basic Page - Featured Image",
+  "featuredImage": {
+    "categoryBrand": "category-brand--redbud"
+  },
+  "navSubPopover": true,
+  "img": {
+    "titleBanner": {
+      "src": "../../images/sample/campus-life-homecoming.jpg",
+      "alt": "Homecoming revelers"
+    }
+  }
+}

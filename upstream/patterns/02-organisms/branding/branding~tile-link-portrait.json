@@ -1,0 +1,6 @@
+{
+  "componentName": "Tile Link",
+  "componentPattern": "molecules-tile-link-portrait",
+  "modifierClass": "tile-link--portrait",
+  "portraitImage": true
+}
