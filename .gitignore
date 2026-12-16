@@ -2,7 +2,9 @@ node_modules
 .env
 .DS_Store
 secrets
-.claude
+# Claude Code: local settings stay out; the repo skills are shared
+.claude/*
+!.claude/skills/
 /services/client/public/js
 /services/client/bundles
 /upstream/rendered

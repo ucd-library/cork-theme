@@ -12,6 +12,8 @@ This repo holds:
 
 For more information about using `@ucd-lib/cork-theme`, see the [docs site](https://cork-theme.library.ucdavis.edu).
 
+Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and gotchas, and `.claude/skills/` has step-by-step skills (adding an element, checking in a browser, the styles docs). Claude Code reads both automatically, through `CLAUDE.md`.
+
 ## Contents
 
 - [Local Development](#local-development)
