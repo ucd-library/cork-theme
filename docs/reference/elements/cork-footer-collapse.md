@@ -21,7 +21,7 @@ The content's text, link and heading colors come from campus's footer (the foote
 
 | Name | Description |
 | --- | --- |
-| (default) | The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see [`HeadingController`](../utils/controllers/HeadingController.md)). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. Everything else is the content. |
+| (default) | The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see [`HeadingController`](../utils/controllers/HeadingController.md)). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). Everything else is the content. |
 
 ## Events
 

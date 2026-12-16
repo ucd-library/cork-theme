@@ -93,7 +93,7 @@ element.style.setProperty('--my-icon', cssUrl(svgToDataUri(svg)));
 ## svgToAccent(svg, opts)
 
 Makes the quick links tray's accent image from an icon's SVG, as campus does with its lightning bolt:
-the icon, in white and faint, turned, scaled up and cropped off the top left. Any fill or stroke colours in the icon are replaced.
+the icon, in white and faint, turned, scaled up and cropped off the top left. Any fill or stroke colors in the icon are replaced.
 The defaults suit most compact icons; each icon's shape differs, so tune it with the options below until enough of it shows around the tray's links.
 
 | Param | Type | Description |
@@ -101,7 +101,7 @@ The defaults suit most compact icons; each icon's shape differs, so tune it with
 | `svg` | `String\|SVGSVGElement` | The icon's SVG markup or element. Needs a viewBox, which icons have. |
 | `opts` | `Object` | Options. |
 | `opts.style` | `String` | 'outline' (the default: the icon's edges, like campus's) or 'fill' (the solid icon). |
-| `opts.color` | `String` | The colour. Default: 'white'. |
+| `opts.color` | `String` | The color. Default: 'white'. |
 | `opts.opacity` | `Number` | The opacity. Default: .3 for outline, .12 for fill. |
 | `opts.rotate` | `Number` | Degrees to turn the icon, clockwise, so a compact icon sweeps across the tray's corner as campus's diagonal bolt does. Default: -25. 0 leaves it upright. |
 | `opts.scale` | `Number` | How much bigger to draw the icon, growing from the top left corner, e.g. 1.5. Default: 1. |

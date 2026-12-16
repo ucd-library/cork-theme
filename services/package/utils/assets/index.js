@@ -115,12 +115,12 @@ export function svgToDataUri(svg) {
 
 /**
  * @description Makes the quick links tray's accent image from an icon's SVG, as campus does with its lightning bolt:
- * the icon, in white and faint, turned, scaled up and cropped off the top left. Any fill or stroke colours in the icon are replaced.
+ * the icon, in white and faint, turned, scaled up and cropped off the top left. Any fill or stroke colors in the icon are replaced.
  * The defaults suit most compact icons; each icon's shape differs, so tune it with the options below until enough of it shows around the tray's links.
  * @param {String|SVGSVGElement} svg - The icon's SVG markup or element. Needs a viewBox, which icons have.
  * @param {Object} opts - Options.
  * @param {String} opts.style - 'outline' (the default: the icon's edges, like campus's) or 'fill' (the solid icon).
- * @param {String} opts.color - The colour. Default: 'white'.
+ * @param {String} opts.color - The color. Default: 'white'.
  * @param {Number} opts.opacity - The opacity. Default: .3 for outline, .12 for fill.
  * @param {Number} opts.rotate - Degrees to turn the icon, clockwise, so a compact icon sweeps across the tray's corner as campus's
  * diagonal bolt does. Default: -25. 0 leaves it upright.

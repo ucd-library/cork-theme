@@ -16,7 +16,7 @@ import { NavController } from '@ucd-lib/cork-theme/utils/controllers';
  * @property {Boolean} noCollapse - Keeps the nav expanded on narrow screens, with a plain title. Attribute: no-collapse.
  * @slot - Title and links. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers.
  * The title is an h1-h6, or a div/span with the data-heading attribute, optionally wrapping a link. See {@link HeadingController}.
- * Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers.
+ * Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works).
  * The links are a/button elements, or a ul/ol of li elements. See {@link NavController} for the markup formats.
  * @event cork-nav-footer-toggle - Fired when the title button or Escape opens or closes the nav on narrow screens. Not fired when open is set from code.
  * detail.open: whether the links are now showing. Bubbles and is composed.
@@ -55,7 +55,7 @@ import { NavController } from '@ucd-lib/cork-theme/utils/controllers';
  * </cork-nav-footer>
  *
  * <cork-nav-footer>
- *   <h2 class="visually-hidden">Library policies</h2>
+ *   <h2 class="u-hidden--visually">Library policies</h2>
  *   <a href="/accessibility">Accessibility</a>
  *   <a href="/privacy">Privacy</a>
  * </cork-nav-footer>

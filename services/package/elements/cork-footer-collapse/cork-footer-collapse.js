@@ -20,8 +20,8 @@ const HIDDEN_TITLE_CLASSES = ['visually-hidden', 'u-hidden--visually'];
  * and goes back to false when the screen crosses 768px. Attribute: open (reflected).
  * @property {Boolean} noCollapse - Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.
  * @slot - The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}).
- * It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's visually-hidden (or u-hidden--visually) class
- * to hide it from view, but not from screen readers. Everything else is the content.
+ * It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's u-hidden--visually class
+ * to hide it from view, but not from screen readers (visually-hidden also works). Everything else is the content.
  * @event cork-footer-collapse-toggle - Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code.
  * detail.open: whether the content is now showing. Bubbles and is composed.
  * @event cork-heading-click - Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.
@@ -110,7 +110,7 @@ export default class CorkFooterCollapse extends LitElement {
   }
 
   /**
-   * @description Whether the title is only for screen readers, with campus's visually-hidden or u-hidden--visually class.
+   * @description Whether the title is only for screen readers, with campus's u-hidden--visually class, or visually-hidden.
    * @returns {Boolean}
    */
   get _titleHidden(){

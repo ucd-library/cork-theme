@@ -21,7 +21,7 @@ Only top-level items are shown: sub menus and fields are ignored.
 
 | Name | Description |
 | --- | --- |
-| (default) | Title and links. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute, optionally wrapping a link. See [`HeadingController`](../utils/controllers/HeadingController.md). Give it campus's visually-hidden (or u-hidden--visually) class to hide it from view, but not from screen readers. The links are a/button elements, or a ul/ol of li elements. See [`NavController`](../utils/controllers/NavController.md) for the markup formats. |
+| (default) | Title and links. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute, optionally wrapping a link. See [`HeadingController`](../utils/controllers/HeadingController.md). Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). The links are a/button elements, or a ul/ol of li elements. See [`NavController`](../utils/controllers/NavController.md) for the markup formats. |
 
 ## Events
 
@@ -85,7 +85,7 @@ import CorkNavFooter from '@ucd-lib/cork-theme/elements/cork-nav-footer/cork-nav
 </cork-nav-footer>
 
 <cork-nav-footer>
-  <h2 class="visually-hidden">Library policies</h2>
+  <h2 class="u-hidden--visually">Library policies</h2>
   <a href="/accessibility">Accessibility</a>
   <a href="/privacy">Privacy</a>
 </cork-nav-footer>

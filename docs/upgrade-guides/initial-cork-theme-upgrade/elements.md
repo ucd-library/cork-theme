@@ -189,7 +189,7 @@ New, with no old equivalent. It renders campus's footer navigation (the `nav-foo
 ```
 
 - Below 768px wide (the window's width, as campus does), a footer nav with a title collapses: the title becomes a button with `aria-expanded` that slides the links open and closed, and Escape closes it. `open` (reflected) is whether it's open, and `cork-nav-footer-toggle` fires when the user opens or closes it.
-- It doesn't collapse without a title, with a title that has campus's `visually-hidden` (or `u-hidden--visually`) class, or with `no-collapse`.
+- It doesn't collapse without a title, with a title that has campus's `u-hidden--visually` class (or `visually-hidden`), or with `no-collapse`.
 - The nav is labelled with `nav-aria-label`, or the title's text, or 'Footer'.
 - The collapse is shared with `cork-footer-collapse`, which `cork-nav-footer` extends.
 
@@ -749,7 +749,7 @@ Replaces `ucd-theme-slim-select`. It's built on Web Awesome's select (`wa-select
 
    ```html
    <div class="field-container">
-     <label for="library" class="visually-hidden">Choose a library</label>
+     <label for="library" class="u-hidden--visually">Choose a library</label>
      <cork-select>
        <select id="library" name="library">
          <option value="">Choose a library</option>

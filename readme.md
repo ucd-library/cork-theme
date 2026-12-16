@@ -27,6 +27,7 @@ For more information about using `@ucd-lib/cork-theme`, see the [docs site](http
   - [Web Awesome Tokens](#web-awesome-tokens)
   - [Generating Docs](#generating-docs)
     - [Markdown](#markdown)
+    - [Styles Docs](#styles-docs)
     - [Custom Element Manifest](#custom-element-manifest)
   - [Extensions](#extensions)
     - [Adding an extension](#adding-an-extension)
@@ -128,7 +129,7 @@ Then check the styles docs against campus's new markup:
 ./devops/cmds/run-package-tool.sh styles patterns --check
 ```
 
-It lists patterns campus added, and patterns whose markup changed since their docs page was written. Update those pages: the `campus-style-docs` skill (`.claude/skills/campus-style-docs/`) has the steps, for you or an AI agent.
+It lists patterns campus added, and patterns whose markup changed since their docs page was written. Update those pages, then stamp them: see [Styles Docs](#styles-docs).
 
 #### 6. Add, Commit, and Push
 
@@ -151,6 +152,7 @@ git push
   ```
 
 - Every campus update is recorded in [docs/upstream-styles-log.md](docs/upstream-styles-log.md).
+- Bugs we find in campus's styles and markup are listed in [docs/upstream-styles-bugs.md](docs/upstream-styles-bugs.md). Add to it when you find one, and after a merge, update the entries campus has fixed.
 
 ### Web Awesome Tokens
 
@@ -202,6 +204,25 @@ import AppStateController from './AppStateController.js';
 The indexes, `docs/reference/readme.md` and `docs/reference/utils/controllers/readme.md`, are rebuilt every time.
 
 `docs run-all` also builds the extensions' pages (see [Extensions](#extensions)) and `docs/llms.txt`, an index of every markdown page with its URL on the docs site (served at `/llms.txt`), so a person or an AI agent can find any page from one file. Build them alone with `docs extensions` and `docs llms`.
+
+#### Styles Docs
+
+[docs/styles](docs/styles/readme.md) shows app developers how to use campus's markup: a page per component family, with examples, classes and what cork-theme offers instead. Unlike the reference, it's written, not generated: `docs run-all` doesn't touch it. Its source is campus's Pattern Lab markup, which the campus sync brings into `upstream/` (see [Merging Campus (IET) Styles](#merging-campus-iet-styles)).
+
+The `campus-style-docs` skill (`.claude/skills/campus-style-docs/`) has the procedure, the page template and the writing rules, for you or an AI agent. Ask an agent to use it after a campus merge, or to write or fix a page. In short:
+
+```bash
+./devops/cmds/run-package-tool.sh styles patterns                # render the patterns to upstream/rendered (gitignored)
+./devops/cmds/run-package-tool.sh styles patterns --check        # what's unmapped, missing, or changed by campus
+./devops/cmds/run-package-tool.sh styles patterns --stamp <ids>  # mark patterns' pages as up to date
+```
+
+- **Coverage map:** `docs/styles/_map.json` maps every campus pattern to the page that documents it, the `cork-*` element that replaces it, or a reason to skip it. `--stamp` records a hash of each pattern's rendered HTML, so `--check` can tell which pages campus's changes affect. It exits with an error while there's something to do.
+- **Examples:** taken from the rendered patterns, with placeholder text swapped for book and Wodehouse examples, and images from the Library's website. Code blocks fenced as ` ```html preview ` get buttons on the docs site to show the example rendered and to edit it live; elsewhere they read as plain HTML.
+- **Check by rendering:** describe what the markup actually does in a browser, not what the Sass suggests. Campus's bugs go in [docs/upstream-styles-bugs.md](docs/upstream-styles-bugs.md).
+- **New pages** go in the index (`docs/styles/readme.md`) and the docs site's Styles menu (`services/client/dev/elements/cork-theme-app.tpl.js`).
+
+The container reads `upstream/` from a mount (`/upstream`), so recreate the container if `styles patterns` can't find it.
 
 #### Custom Element Manifest
 
@@ -289,7 +310,7 @@ cork-theme declares a caret range for each extension it works with, e.g. `"@ucd-
 
 ### Docs in the npm package
 
-The published package includes the docs, under `docs/`: the reference (with extensions), the extension notes, the upgrade guides and `llms.txt`. `npm pack` and `npm publish` copy them from the repo's `docs/` into `services/docs/` (gitignored) just before packing, and remove them after.
+The published package includes the docs, under `docs/`: the getting started guides, the styles docs, the reference (with extensions), the extension notes, the upgrade guides and `llms.txt`. `npm pack` and `npm publish` copy them from the repo's `docs/` into `services/docs/` (gitignored) just before packing, and remove them after.
 
 ### Element Demos
 

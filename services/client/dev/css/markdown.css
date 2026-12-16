@@ -20,3 +20,15 @@ cork-markdown a:hover code {
 cork-markdown > .list--bordered {
   margin-bottom: var(--spacer);
 }
+
+/*
+  A color swatch in the docs' tables, e.g. on the styles Colors page:
+  <span class="docs-swatch" style="background-color: var(--tahoe)"></span>
+*/
+.docs-swatch {
+  display: inline-block;
+  width: 3rem;
+  height: 1.5rem;
+  border: 1px solid var(--black-20);
+  vertical-align: middle;
+}

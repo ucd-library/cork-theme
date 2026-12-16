@@ -20,7 +20,7 @@ import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controller
  * With required, an empty selection stops the form submitting, with the message shown on this element.
  *
  * Label it as you would the select: with a label element outside this element whose for is the select's id, which is used as its name
- * for screen readers, and focuses it when clicked. For no visible label, use a visually hidden label (campus's visually-hidden class),
+ * for screen readers, and focuses it when clicked. For no visible label, use a visually hidden label (campus's u-hidden--visually class),
  * whose text includes the placeholder's words, so voice control users can say what they see. An aria-label on the select also works.
  *
  * In a single select, an option with an empty value, e.g. <option value="">Choose a format</option>, is the empty choice:
@@ -86,7 +86,7 @@ import { MutationObserverController } from '@ucd-lib/cork-theme/utils/controller
  *
  * @example <caption>Without a visible label</caption>
  * <div class="field-container">
- *   <label for="library" class="visually-hidden">Choose a library</label>
+ *   <label for="library" class="u-hidden--visually">Choose a library</label>
  *   <cork-select>
  *     <select id="library" name="library">
  *       <option value="">Choose a library</option>

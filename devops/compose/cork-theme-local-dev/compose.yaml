@@ -12,6 +12,8 @@ services:
     volumes:
       - ../../../services:/services
       - ../../../docs:/docs
+      # campus's Pattern Lab markup, for package-tools styles patterns (see upstream-styles.sh)
+      - ../../../upstream:/upstream
       - ../../../secrets:/secrets:ro
       - /services/node_modules
     ports:

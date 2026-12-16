@@ -23,10 +23,10 @@ Ways to show content items, such as articles, events and people, in a list, or t
 
 A compact row: a square thumbnail, a linked title and a date. For lists of articles, events or people.
 
-```html
+```html preview
 <div class="vm-listing">
   <div class="vm-listing__figure">
-    <a href="#"><img src="/images/books/right-ho-jeeves.jpg" alt="" width="135" height="135" loading="lazy"></a>
+    <a href="#"><img src="https://library.ucdavis.edu/wp-content/uploads/2025/08/20250304-weathering-books-square-135x135.jpg" alt="" width="135" height="135" loading="lazy"></a>
   </div>
   <div class="vm-listing__body">
     <h3 class="vm-listing__title"><a href="#">Right Ho, Jeeves returns to the reading room</a></h3>
@@ -43,10 +43,10 @@ A compact row: a square thumbnail, a linked title and a date. For lists of artic
 
 A fuller list item: thumbnail, title and summary, with extra details for each kind of content.
 
-```html
+```html preview
 <article class="vm-teaser">
   <div class="vm-teaser__figure category">
-    <a href="#"><img src="/images/books/leave-it-to-psmith.jpg" alt="" width="135" height="135" loading="lazy"></a>
+    <a href="#"><img src="https://library.ucdavis.edu/wp-content/uploads/2025/12/ASC_P500_002-135x135.jpg" alt="" width="135" height="135" loading="lazy"></a>
   </div>
   <div class="vm-teaser__body">
     <h3 class="vm-teaser__title"><a href="#">Leave It to Psmith, newly digitized</a></h3>
@@ -65,7 +65,7 @@ A fuller list item: thumbnail, title and summary, with extra details for each ki
 
 The byline and categories are for articles. Leave out what an item doesn't have.
 
-- **Categories:** each marker's dot, and its text, take a [category brand colour](../utilities/category-brand.md), from its brand name, e.g. `tahoe` or `quad`.
+- **Categories:** each marker's dot, and its text, take a [category brand color](../utilities/category-brand.md), from its brand name, e.g. `tahoe` or `quad`.
 - **An event** adds its contact details after the summary:
 
   ```html
@@ -94,11 +94,11 @@ The byline and categories are for articles. Leave out what an item doesn't have.
 
 A person, with a tall photo, their name, title and department, a summary and a button. Campus uses it for profiles.
 
-```html
+```html preview
 <section class="vm-card">
   <header class="vm-card__header">
     <div class="vm-card__figure">
-      <a href="#"><img src="/images/people/jeeves.jpg" alt="" width="520" height="580" loading="lazy"></a>
+      <a href="#"><img src="https://library.ucdavis.edu/wp-content/uploads/2023/01/CometNeowise_WayneTilcock-s-2-768x768.jpg" alt="" width="520" height="520" loading="lazy"></a>
     </div>
     <div class="vm-card__body">
       <h3 class="vm-card__title"><a href="#">Reginald Jeeves</a></h3>
@@ -117,10 +117,10 @@ A person, with a tall photo, their name, title and department, a summary and a b
 
 A topic, such as a degree program or a service, with a pre-title, title and subtitle, a description, an optional badge, and a call to action.
 
-```html
+```html preview
 <section class="content-card">
   <div class="content-card__figure">
-    <img src="/images/reading-room.jpg" alt="" width="640" height="480" loading="lazy">
+    <img src="https://library.ucdavis.edu/wp-content/uploads/2022/07/24-hour-study-768x576.jpg" alt="" width="640" height="480" loading="lazy">
   </div>
   <div class="content-card__body">
     <div class="content-card__pre-title">Services</div>
@@ -138,15 +138,15 @@ A topic, such as a degree program or a service, with a pre-title, title and subt
 </section>
 ```
 
-The badge's icon and the [icon button](buttons.md#icon-buttons) use Font Awesome classes, and the button's icon is drawn by CSS, so they need Font Awesome's webfont CSS on the page. Leave out the badge, or use a plain `btn btn--primary`, without it.
+The badge's icon and campus's [icon button](buttons.md#campuss-icon-button) use Font Awesome classes, and the button's icon is drawn by CSS, so they need Font Awesome's webfont CSS on the page. Without it, use a `<cork-icon>` in the badge and a [cork-icon button](buttons.md#icon-buttons) for the call to action, or leave out the icons.
 
 ## Featured
 
 One item, with a wide image above its title and subtitle.
 
-```html
+```html preview
 <section class="vm-featured">
-  <img src="/images/blandings-castle.jpg" alt="" width="1280" height="720" loading="lazy">
+  <img src="https://library.ucdavis.edu/wp-content/uploads/2026/06/ArtScapes_16x9-1536x864.jpg" alt="" width="1280" height="720" loading="lazy">
   <h2 class="vm-featured__title">Blandings Castle Archive</h2>
   <h3 class="vm-featured__subtitle">Letters, photographs and estate records, 1915 to 1975</h3>
 </section>
@@ -156,14 +156,14 @@ One item, with a wide image above its title and subtitle.
 
 One item, as a link: a large callout, a number or a word, beside its title, over an image. On hover, an arrow slides in.
 
-```html
+```html preview
 <a href="#" class="vm-spotlight">
   <h3 class="vm-spotlight__body">
     <div class="vm-spotlight__callout">5</div>
     <div class="vm-spotlight__title">Wodehouse novels added this month</div>
   </h3>
   <div class="vm-spotlight__image">
-    <img src="/images/new-books.jpg" alt="" width="640" height="480" loading="lazy">
+    <img src="https://library.ucdavis.edu/wp-content/uploads/2025/07/Bookshelves-near-Circ-Desk-2025-768x576.jpg" alt="" width="640" height="480" loading="lazy">
   </div>
 </a>
 ```
@@ -174,9 +174,9 @@ Add `vm-spotlight--rev` to put the image on the other side.
 
 One item, as a link: a wide image with its title and text over it.
 
-```html
+```html preview
 <a href="#" class="vm-poster">
-  <img src="/images/summer-lightning.jpg" alt="" width="1280" height="720" loading="lazy">
+  <img src="https://library.ucdavis.edu/wp-content/uploads/2026/04/arch_specol_r66c_08-1536x862.jpg" alt="" width="1280" height="720" loading="lazy">
   <div class="vm-poster__body">
     <div class="vm-poster__body-text">
       <h2 class="vm-poster__title">Summer Lightning</h2>
@@ -190,9 +190,9 @@ To lay out several, two to a row on wider screens, wrap them in `<section class=
 
 ## Photo card
 
-A link with a round photo in a ring of its brand colour (Aggie Blue by default), an arrow that appears on hover, and a title below.
+A link with a round photo in a ring of its brand color (Aggie Blue by default), an arrow that appears on hover, and a title below.
 
-```html
+```html preview
 <a href="#" class="photo-card">
   <div class="photo-card__image">
     <div class="photo-card__indicator">
@@ -200,13 +200,13 @@ A link with a round photo in a ring of its brand colour (Aggie Blue by default),
         <path d="M35 0C54.3347 0 70 15.6653 70 35C70 54.3347 54.3347 70 35 70C15.6653 70 0 54.3347 0 35C0 15.6653 15.6653 0 35 0ZM30.9214 20.2661L41.5766 30.4839H15.8065C13.9294 30.4839 12.4194 31.994 12.4194 33.871V36.129C12.4194 38.0061 13.9294 39.5161 15.8065 39.5161H41.5766L30.9214 49.7339C29.5524 51.0464 29.5242 53.2339 30.8649 54.5746L32.4173 56.1129C33.7439 57.4395 35.8891 57.4395 37.2016 56.1129L55.9294 37.3992C57.256 36.0726 57.256 33.9274 55.9294 32.6149L37.2016 13.873C35.875 12.5464 33.7298 12.5464 32.4173 13.873L30.8649 15.4113C29.5242 16.7661 29.5524 18.9536 30.9214 20.2661Z" fill="white"/>
       </svg>
     </div>
-    <img src="/images/the-drones-club.jpg" alt="" width="1000" height="1000" loading="lazy">
+    <img src="https://library.ucdavis.edu/wp-content/uploads/2025/11/chachat-1_4-05-1000x1000.jpg" alt="" width="1000" height="1000" loading="lazy">
   </div>
   <h3 class="photo-card__title">Visit the Drones Club Collection</h3>
 </a>
 ```
 
-Use a square image: it's cropped to a circle. For a tall oval instead, add `photo-card--oval`, with a portrait image (e.g. 350 by 512). To change the ring's colour, add a [category brand class](../utilities/category-brand.md).
+Use a square image: it's cropped to a circle. For a tall oval instead, add `photo-card--oval`, with a portrait image (e.g. 350 by 512). To change the ring's color, add a [category brand class](../utilities/category-brand.md).
 
 ## Lists of items
 
@@ -220,7 +220,7 @@ Campus wraps lists of these in a `<section>`, e.g. `article-list` around listing
 | `vm-listing__title--external` | the title | Adds an external-link icon |
 | `vm-teaser`, with `__figure`, `__body`, `__title`, `__byline`, `__categories`, `__summary`, `__contact` | `<article>` | A teaser |
 | `vm-teaser--featured` | the teaser | Sets it on a dark background |
-| `vm-teaser__cat-marker` | a category `<li>` | A category, with a dot in its brand colour |
+| `vm-teaser__cat-marker` | a category `<li>` | A category, with a dot in its brand color |
 | `vm-teaser__title--external` | the title | Adds an external-link icon |
 | `vm-card`, with `__header`, `__figure`, `__body`, `__title`, `__summary`, `__btn` | `<section>` | A person card |
 | `content-card`, with `__figure`, `__body`, `__pre-title`, `__title`, `__subtitle`, `__content`, `__badge`, `__cta` | `<section>` | A content card |

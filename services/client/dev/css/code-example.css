@@ -1,0 +1,53 @@
+/*
+  Docs site styles for cork-theme-code-example: the code blocks tagged `html preview` in the docs, with buttons to show the example
+  rendered and to edit it. It renders in the page, so these are global styles.
+*/
+
+cork-theme-code-example {
+  display: block;
+  margin-bottom: var(--spacer);
+}
+
+.code-example__toggle-all {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacer);
+}
+
+.code-example__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-small);
+  margin-bottom: var(--spacer-small);
+}
+
+cork-theme-code-example pre {
+  margin-bottom: 0;
+}
+
+.code-example__editor {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacer-small);
+  border: 1px solid var(--ucd-blue-60);
+  font-family: var(--font-family-monospace);
+  font-size: .875rem;
+  line-height: 1.5;
+  white-space: pre;
+  resize: vertical;
+}
+
+/* the rendered example, set apart from the page around it */
+.code-example__preview {
+  margin-top: var(--spacer-small);
+  padding: var(--spacer);
+  border: 1px dashed var(--ucd-blue-60);
+  background: var(--white);
+}
+
+.code-example__preview::after {
+  display: block;
+  clear: both;
+  content: "";
+}

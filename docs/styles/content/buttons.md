@@ -6,13 +6,13 @@ Buttons are for actions and for calls to action. Start with the **primary** butt
 
 - **In a page:** the global stylesheet, `style-ucdlib.css`, includes these styles. Use the markup below.
 - **In a Lit element's shadow DOM:** import the partial: `@ucd-lib/cork-theme/styles/js/2_base_class/_buttons.css.js`.
-- **Icon buttons** need Font Awesome's webfont CSS on the page (see [Icon buttons](#icon-buttons)).
+- **Buttons with icons:** use cork-icon's buttons (see [Icon buttons](#icon-buttons)).
 
 ## The button
 
 Add `btn` to a link, a `<button>` or an `<input type="submit">`. Each class on this page works on all three.
 
-```html
+```html preview
 <a href="#" class="btn">Borrow Right Ho, Jeeves</a>
 <button class="btn">Borrow Right Ho, Jeeves</button>
 <input type="submit" class="btn" value="Borrow Right Ho, Jeeves">
@@ -22,7 +22,7 @@ On its own, `btn` is a pill-shaped button outlined in light blue, with blue text
 
 ## Styles
 
-```html
+```html preview
 <a href="#" class="btn btn--primary">Renew Leave It to Psmith</a>
 <a href="#" class="btn btn--alt">Renew Leave It to Psmith</a>
 <a href="#" class="btn btn--alt2">Renew Leave It to Psmith</a>
@@ -36,13 +36,13 @@ On its own, `btn` is a pill-shaped button outlined in light blue, with blue text
 | `btn--alt` | Dark blue (Aggie Blue), with white text | A strong secondary action |
 | `btn--alt2` | Mid blue, with white text | A secondary action |
 | `btn--alt3` | Light blue, with dark blue text | A quiet secondary action |
-| `btn--invert` | White, with a gold outline | Next to a primary button, or on a coloured background |
+| `btn--invert` | White, with a gold outline | Next to a primary button, or on a colored background |
 
 ## Sizes and shapes
 
 Add any of these to a styled button:
 
-```html
+```html preview
 <a href="#" class="btn btn--primary btn--lg">Large</a>
 <a href="#" class="btn btn--primary btn--sm">Small</a>
 <a href="#" class="btn btn--primary btn--round">Round</a>
@@ -59,7 +59,7 @@ Add any of these to a styled button:
 
 A `<button>` or `<input>` uses its `disabled` attribute. A link can't be disabled, so give it `btn--disabled` and `aria-disabled="true"`, and leave out its `href`:
 
-```html
+```html preview
 <button class="btn btn--primary" disabled>Renew Summer Lightning</button>
 <a class="btn btn--primary btn--disabled" aria-disabled="true">Renew Summer Lightning</a>
 ```
@@ -68,15 +68,29 @@ Anything with `btn` inside a disabled element, e.g. a `<fieldset disabled>`, is 
 
 ## Icon buttons
 
-`btn--icon` is a primary-style button with an icon before its text, which grows slightly on hover. The icon comes from a Font Awesome class on the button itself:
+For a button with an icon, use the buttons from [cork-icon](../../reference/extensions/cork-icon/readme.md), which load just the icons they show:
 
-```html
+- [`cork-prefixed-icon-button`](../../reference/extensions/cork-icon/elements/cork-prefixed-icon-button.md): a pill-shaped button or link with an icon before its text.
+- [`cork-icon-button`](../../reference/extensions/cork-icon/elements/cork-icon-button.md): a round button or link that's just an icon, with a label for screen readers.
+
+```html preview
+<cork-prefixed-icon-button icon="fas.bookmark">Save Right Ho, Jeeves</cork-prefixed-icon-button>
+<cork-icon-button icon="fas.rotate" label="Renew Right Ho, Jeeves"></cork-icon-button>
+```
+
+See [Icons](../../getting-started/icons.md) for setting up cork-icon.
+
+### Campus's icon button
+
+Campus also has `btn--icon`: a primary-style button with an icon before its text, which grows slightly on hover. The icon comes from a Font Awesome class on the button itself:
+
+```html preview
 <a href="#" class="btn btn--icon fa-solid fa-graduation-cap">Apply to the Drones Club</a>
 ```
 
 The icon is drawn by CSS, from Font Awesome's webfont, so it needs **Font Awesome's webfont CSS** on the page, e.g. `@fortawesome/fontawesome-free/css/all.min.css`. Without it, the button shows with no icon.
 
-This is an exception to the [icons guide](../../getting-started/icons.md)'s advice to use Font Awesome's SVG+JS: SVG+JS replaces icon elements with SVGs, but this button's icon isn't an element.
+This is an exception to the [icons guide](../../getting-started/icons.md)'s advice to use Font Awesome's SVG+JS: SVG+JS replaces icon elements with SVGs, but this button's icon isn't an element. Use it if the page already loads Font Awesome's webfont; otherwise, use cork-icon's buttons.
 
 ## Classes
 

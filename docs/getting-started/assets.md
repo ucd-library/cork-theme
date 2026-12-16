@@ -5,7 +5,7 @@ The theme's large images and its fonts aren't built into the stylesheets or the 
 ## What needs setting up
 
 - **Fonts:** Proxima Nova, the UC Davis brand font, in its regular, bold, extra bold and light weights with their italics, and Ryman Eco. Without them, text falls back to the system font.
-- **Large images:** the header bar (whichever variant the header uses), the nav tray backgrounds, and the footer background. Without them, those places keep their background colour, with no image.
+- **Large images:** the header bar (whichever variant the header uses), the nav tray backgrounds, and the footer background. Without them, those places keep their background color, with no image.
 
 Everything else works with no setup, since it's built in:
 
@@ -98,7 +98,7 @@ See [Self-hosting](bundles.md#self-hosting-and-ai-agent-pages).
   }
   ```
 
-  Always give a full `url(...)`. An invalid value, such as a bare path, makes the browser drop the whole background, colour included. `setImageCssCustomProperties()` puts its values at the start of the page's `<head>`, so your own CSS overrides them. The full list is in `@ucd-lib/cork-theme/styles/image-properties.js`.
+  Always give a full `url(...)`. An invalid value, such as a bare path, makes the browser drop the whole background, color included. `setImageCssCustomProperties()` puts its values at the start of the page's `<head>`, so your own CSS overrides them. The full list is in `@ucd-lib/cork-theme/styles/image-properties.js`.
 
 ## How it works
 

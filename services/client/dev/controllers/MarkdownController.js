@@ -5,6 +5,43 @@ import { AppComponentController, ScrollController } from '@ucd-lib/cork-app-stat
 import { highlightExtension } from '../lib/prism.js';
 
 import '@ucd-lib/cork-theme/elements/cork-markdown';
+import '../elements/components/cork-theme-code-example.js';
+
+// localStorage key for the show or hide all examples choice, so examples open (or not) on every docs page the same way
+const SHOW_EXAMPLES_KEY = 'cork-theme-docs-show-examples';
+
+// A code block whose fence says `html preview` gets buttons to show the example rendered, and to edit it (cork-theme-code-example)
+const PREVIEW_INFO = /^html\s+preview\b/;
+
+/**
+ * @description marked extension: keeps a preview block's code, unhighlighted. It's taken from the token's raw markdown (the fence lines
+ * stripped), since marked-highlight may already have replaced token.text: marked runs extensions' walkTokens last-registered first.
+ * @type {Object}
+ */
+const previewSourceExtension = {
+  walkTokens(token) {
+    if ( token.type !== 'code' || !PREVIEW_INFO.test(token.lang || '') ) return;
+    const lines = token.raw.replace(/\s+$/, '').split('\n');
+    token.previewSource = lines.slice(1, /^\s*(`{3,}|~{3,})$/.test(lines.at(-1)) ? -1 : undefined).join('\n');
+  }
+};
+
+/**
+ * @description marked extension, registered after the highlighting, so its renderer goes first: renders a preview block's
+ * highlighted code in a div holding the code, which MarkdownController swaps for a cork-theme-code-example once it's rendered.
+ * The div gets through cork-markdown's sanitizing, which a custom element wouldn't.
+ * @type {Object}
+ */
+const previewRenderExtension = {
+  renderer: {
+    code(token) {
+      if ( token.previewSource === undefined ) return false;
+      const code = token.text.replace(/\n$/, '');
+      return `<div class="code-example-source" data-code="${encodeURIComponent(token.previewSource)}">` +
+        `<pre><code class="language-html">${code}\n</code></pre></div>`;
+    }
+  }
+};
 
 /**
  * @description App routes for docs, as [pattern, replacement] pairs, checked in order against a doc's path from the docs root (e.g. '/reference/elements/cork-header.md').
@@ -93,9 +130,13 @@ export default class MarkdownController {
     this._lastScrollKey = null;
     // the location _scroll() last acted on
     this._scrolledLocation = null;
+    // the page's interactive examples (cork-theme-code-example): how many, and how many are shown
+    this.examples = { total: 0, showing: 0 };
     this._rewriteLink = this._rewriteLink.bind(this);
     this._onAppStateUpdate = this._onAppStateUpdate.bind(this);
+    this._countExamples = this._countExamples.bind(this);
 
+    host.addEventListener('cork-theme-code-example-toggle', this._countExamples);
     host.addController(this);
   }
 
@@ -205,7 +246,9 @@ export default class MarkdownController {
     const key = markedOptions || NO_MARKED_OPTIONS;
     if ( !this._markedOptionsCache.has(key) ) {
       const options = [
+        previewSourceExtension,
         highlightExtension,
+        previewRenderExtension,
         { walkTokens: this._rewriteLink },
         ...[].concat(markedOptions || [])
       ];
@@ -330,6 +373,74 @@ export default class MarkdownController {
     // back, forward or reload: where you were. Otherwise, including a #hash with no heading: the top
     await this._rendered();
     this.scrollController.restore();
+  }
+
+  /**
+   * @description Lit controller lifecycle method. Makes the rendered preview blocks interactive (see _enhanceExamples).
+   */
+  hostUpdated(){
+    this._enhanceExamples();
+  }
+
+  /**
+   * @description Swaps each preview block that cork-markdown rendered (div.code-example-source) for a cork-theme-code-example,
+   * which can show the example rendered, and edit it. New examples start shown if the last show or hide all choice was to show.
+   * Runs after each render; blocks already swapped are gone, so it's cheap.
+   */
+  async _enhanceExamples(){
+    await this._rendered();
+    for ( const source of this.host.renderRoot.querySelectorAll('.code-example-source') ) {
+      const example = document.createElement('cork-theme-code-example');
+      example.code = decodeURIComponent(source.dataset.code || '');
+      example.showing = this._getShowExamples();
+      source.replaceWith(example);
+    }
+    this._countExamples();
+  }
+
+  /**
+   * @description Shows all the page's examples, or hides them all if they're all shown already. Remembers the choice, so examples
+   * on the docs pages opened next start shown or hidden to match.
+   */
+  toggleAllExamples(){
+    const show = this.examples.showing < this.examples.total;
+    for ( const example of this._getExamples() ) example.showing = show;
+    try {
+      localStorage.setItem(SHOW_EXAMPLES_KEY, show ? 'true' : 'false');
+    } catch (e) { /* storage blocked: the choice lasts for this page only */ }
+  }
+
+  /**
+   * @description Whether examples should start shown: the last show or hide all choice (see toggleAllExamples).
+   * @returns {Boolean} False if there's no choice yet, or storage is blocked.
+   */
+  _getShowExamples(){
+    try {
+      return localStorage.getItem(SHOW_EXAMPLES_KEY) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * @description The page's interactive examples.
+   * @returns {Element[]} The cork-theme-code-example elements.
+   */
+  _getExamples(){
+    return [...this.host.renderRoot.querySelectorAll('cork-theme-code-example')];
+  }
+
+  /**
+   * @description Counts the page's examples, and how many are shown, into this.examples. Re-renders the host if either changed,
+   * e.g. for a show or hide all button. Runs after each render, and when an example is shown or hidden.
+   */
+  _countExamples(){
+    const examples = this._getExamples();
+    const total = examples.length;
+    const showing = examples.filter(example => example.showing).length;
+    if ( total === this.examples.total && showing === this.examples.showing ) return;
+    this.examples = { total, showing };
+    this.host.requestUpdate();
   }
 
   /**

@@ -3,71 +3,88 @@
   "patterns": {
     "atoms-1column": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/01-1column.hbs"
+      "source": "00-atoms/layouts/01-1column.hbs",
+      "hash": "e2ddab9a90f20f0a"
     },
     "atoms-2column": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/02-2column.hbs"
+      "source": "00-atoms/layouts/02-2column.hbs",
+      "hash": "c6a7e5ec2e24820f"
     },
     "atoms-3column": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/03-3column.hbs"
+      "source": "00-atoms/layouts/03-3column.hbs",
+      "hash": "22fd7ba18c2667b3"
     },
     "atoms-4column": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/04-4column.hbs"
+      "source": "00-atoms/layouts/04-4column.hbs",
+      "hash": "c6f07e9ff816371f"
     },
     "atoms-alternative": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/02-alternative.hbs"
+      "source": "00-atoms/buttons/02-alternative.hbs",
+      "hash": "7f871c996f7e0e22"
     },
     "atoms-alternative2": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/03-alternative2.hbs"
+      "source": "00-atoms/buttons/03-alternative2.hbs",
+      "hash": "959ab97ab386300c"
     },
     "atoms-alternative3": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/04-alternative3.hbs"
+      "source": "00-atoms/buttons/04-alternative3.hbs",
+      "hash": "9e0793e908cd18a6"
     },
     "atoms-arrow": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/04-arrow.hbs"
+      "source": "00-atoms/lists/04-arrow.hbs",
+      "hash": "af86d1075192a125"
     },
     "atoms-audio": {
       "page": "content/media.md",
-      "source": "00-atoms/media/02-audio.hbs"
+      "source": "00-atoms/media/02-audio.hbs",
+      "hash": "91f3ab14005d9a4b"
     },
     "atoms-base-button": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/00-base-button.hbs"
+      "source": "00-atoms/buttons/00-base-button.hbs",
+      "hash": "cf627db7d66dfdd0"
     },
     "atoms-basic": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/00-basic.hbs"
+      "source": "00-atoms/layouts/00-basic.hbs",
+      "hash": "9743eb5ab27c8e57"
     },
     "atoms-blockquote": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/02-blockquote.hbs"
+      "source": "00-atoms/text/02-blockquote.hbs",
+      "hash": "266f4c83b7495453"
     },
     "atoms-checkbox": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/02-checkbox.hbs"
+      "source": "00-atoms/forms/02-checkbox.hbs",
+      "hash": "2b18dc9ff23503a8"
     },
     "atoms-checkbox-styled": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/03-checkbox-styled.hbs"
+      "source": "00-atoms/forms/03-checkbox-styled.hbs",
+      "hash": "b7c6e246377758de"
     },
     "atoms-colors": {
       "page": "foundations/colors.md",
-      "source": "00-atoms/global/00-colors.hbs"
+      "source": "00-atoms/global/00-colors.hbs",
+      "hash": "564f4cf9f5273358"
     },
     "atoms-container": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/00-container.hbs"
+      "source": "00-atoms/layouts/00-container.hbs",
+      "hash": "530b1cac1343e8a5"
     },
     "atoms-definition": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/02-definition.hbs"
+      "source": "00-atoms/lists/02-definition.hbs",
+      "hash": "9cabd6db8bfc1234"
     },
     "atoms-favicon": {
       "skip": "Site setup, not page markup",
@@ -75,407 +92,507 @@
     },
     "atoms-focal-link": {
       "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/10-focal-link.hbs"
+      "source": "00-atoms/images/10-focal-link.hbs",
+      "hash": "1ba2b14cc47f907e"
     },
     "atoms-focus": {
       "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/14-focus.hbs"
+      "source": "00-atoms/images/14-focus.hbs",
+      "hash": "0ffff6ec2867ca3b"
     },
     "atoms-fonts": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/global/01-fonts.hbs"
+      "source": "00-atoms/global/01-fonts.hbs",
+      "hash": "101ceaa798dabfb1"
     },
     "atoms-gallery-full": {
       "element": "cork-image-gallery",
       "source": "00-atoms/images/17-gallery-full.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "e7aff58f3c48e33b"
     },
     "atoms-gallery-thumbnail": {
       "element": "cork-image-gallery",
       "source": "00-atoms/images/18-gallery-thumbnail.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "a847d440d43976d0"
     },
     "atoms-headings": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/00-headings.hbs"
+      "source": "00-atoms/text/00-headings.hbs",
+      "hash": "512cb12301c6f2e8"
     },
     "atoms-hero": {
       "page": "content/hero-banners.md",
-      "source": "00-atoms/images/11-hero.hbs"
+      "source": "00-atoms/images/11-hero.hbs",
+      "hash": "fffab663aa3d30ad"
     },
     "atoms-hero-large": {
       "page": "content/hero-banners.md",
-      "source": "00-atoms/images/11-hero-large.hbs"
+      "source": "00-atoms/images/11-hero-large.hbs",
+      "hash": "d2765c3de807176e"
     },
     "atoms-hr": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/06-hr.hbs"
+      "source": "00-atoms/text/06-hr.hbs",
+      "hash": "ebb728474f913829"
     },
     "atoms-icon-button": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/06-icon-button.hbs"
+      "source": "00-atoms/buttons/06-icon-button.hbs",
+      "hash": "9c271b17d995159b"
     },
     "atoms-inline-elements": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/03-inline-elements.hbs"
+      "source": "00-atoms/text/03-inline-elements.hbs",
+      "hash": "0a99b98115deadf1"
     },
     "atoms-invert": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/05-invert.hbs"
+      "source": "00-atoms/buttons/05-invert.hbs",
+      "hash": "b5278011870d23c6"
     },
     "atoms-landscape-16x9": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/09-landscape-16x9.hbs"
+      "source": "00-atoms/images/09-landscape-16x9.hbs",
+      "hash": "06c9ef9e55be0ffd"
     },
     "atoms-landscape-4x3": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/08-landscape-4x3.hbs"
+      "source": "00-atoms/images/08-landscape-4x3.hbs",
+      "hash": "62efc9ab55bdffff"
     },
     "atoms-lazy-background": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "00-atoms/media/03-lazy-background.hbs"
+      "source": "00-atoms/media/03-lazy-background.hbs",
+      "hash": "6ae6159d5cd531a2"
     },
     "atoms-list-accordion": {
       "element": "cork-accordion",
       "source": "00-atoms/lists/13-list-accordion.hbs",
-      "page": "content/lists.md"
+      "page": "content/lists.md",
+      "hash": "010dcbfb42f4731f"
     },
     "atoms-list-bordered": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/06-list-bordered.hbs"
+      "source": "00-atoms/lists/06-list-bordered.hbs",
+      "hash": "4d2b7df75dabdf4d"
     },
     "atoms-list-download": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/10-list-download.hbs"
+      "source": "00-atoms/lists/10-list-download.hbs",
+      "hash": "a8ec36065632faab"
     },
     "atoms-list-faq": {
+      "element": "cork-accordion",
       "page": "content/lists.md",
-      "source": "00-atoms/lists/07-list-faq.hbs"
+      "source": "00-atoms/lists/07-list-faq.hbs",
+      "hash": "e7dab923b9b30664"
     },
     "atoms-list-flush": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/03-list-flush.hbs"
+      "source": "00-atoms/lists/03-list-flush.hbs",
+      "hash": "418b8405e5813722"
     },
     "atoms-list-multicolumn": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/14-list-multicolumn.hbs"
+      "source": "00-atoms/lists/14-list-multicolumn.hbs",
+      "hash": "fce98644b665f939"
     },
     "atoms-list-multilevel": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/11-list-multilevel.hbs"
+      "source": "00-atoms/lists/11-list-multilevel.hbs",
+      "hash": "c0d12f6fc92f8849"
     },
     "atoms-list-outline": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/12-list-outline.hbs"
+      "source": "00-atoms/lists/12-list-outline.hbs",
+      "hash": "216b3c81c3296f5e"
     },
     "atoms-list-pipe": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/08-list-pipe.hbs"
+      "source": "00-atoms/lists/08-list-pipe.hbs",
+      "hash": "827119cc9913917a"
     },
     "atoms-list-simple": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/09-list-simple.hbs"
+      "source": "00-atoms/lists/09-list-simple.hbs",
+      "hash": "09108bd79ac03083"
     },
     "atoms-logo-aggies": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/04-logo-aggies.hbs"
+      "source": "00-atoms/images/04-logo-aggies.hbs",
+      "hash": "704904ad13cdf60b"
     },
     "atoms-logo-aggies-white": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/05-logo-aggies-white.hbs"
+      "source": "00-atoms/images/05-logo-aggies-white.hbs",
+      "hash": "d30a17265e1d4ad0"
     },
     "atoms-ordered": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/01-ordered.hbs"
+      "source": "00-atoms/lists/01-ordered.hbs",
+      "hash": "ab8dadf20bbd2362"
     },
     "atoms-paragraph": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/01-paragraph.hbs"
+      "source": "00-atoms/text/01-paragraph.hbs",
+      "hash": "8fa5cc4e864e345e"
     },
     "atoms-preformatted-text": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/05-preformatted-text.hbs"
+      "source": "00-atoms/text/05-preformatted-text.hbs",
+      "hash": "8f0d2b195c2c17ca"
     },
     "atoms-primary": {
       "page": "content/buttons.md",
-      "source": "00-atoms/buttons/01-primary.hbs"
+      "source": "00-atoms/buttons/01-primary.hbs",
+      "hash": "215063f55c491463"
     },
     "atoms-profile-image": {
       "page": "content/cards-and-teasers.md",
-      "source": "00-atoms/images/16-profile-image.hbs"
+      "source": "00-atoms/images/16-profile-image.hbs",
+      "hash": "711847db7d5206ce"
     },
     "atoms-quad": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/00-quad.hbs"
+      "source": "00-atoms/quad-layouts/00-quad.hbs",
+      "hash": "7579588a30bede87"
     },
     "atoms-quad--full": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/01-quad--full.hbs"
+      "source": "00-atoms/quad-layouts/01-quad--full.hbs",
+      "hash": "83213ec9eaab67cd"
     },
     "atoms-quad--half": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/02-quad--half.hbs"
+      "source": "00-atoms/quad-layouts/02-quad--half.hbs",
+      "hash": "6f5aa305ccb1595f"
     },
     "atoms-quad--third": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/03-quad--third.hbs"
+      "source": "00-atoms/quad-layouts/03-quad--third.hbs",
+      "hash": "290812638b4c3a5f"
     },
     "atoms-quad-1x2x1": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/06-quad-1x2x1.hbs"
+      "source": "00-atoms/quad-layouts/06-quad-1x2x1.hbs",
+      "hash": "86ab52eb9b3ffa6f"
     },
     "atoms-quad-1x3": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/07-quad-1x3.hbs"
+      "source": "00-atoms/quad-layouts/07-quad-1x3.hbs",
+      "hash": "f3f60bc13bb61d48"
     },
     "atoms-quad-2x2": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/05-quad-2x2.hbs"
+      "source": "00-atoms/quad-layouts/05-quad-2x2.hbs",
+      "hash": "389e4fcc23c371de"
     },
     "atoms-quad-3x1": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/08-quad-3x1.hbs"
+      "source": "00-atoms/quad-layouts/08-quad-3x1.hbs",
+      "hash": "f5df6bc76c432fce"
     },
     "atoms-quad-66-33": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/10-quad-66-33.hbs"
+      "source": "00-atoms/quad-layouts/10-quad-66-33.hbs",
+      "hash": "e03243ef5658fbc4"
     },
     "atoms-quad-75-25": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/09-quad-75-25.hbs"
+      "source": "00-atoms/quad-layouts/09-quad-75-25.hbs",
+      "hash": "b332cc36623994a8"
     },
     "atoms-quad-fixed": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/quad-layouts/04-quad-fixed.hbs"
+      "source": "00-atoms/quad-layouts/04-quad-fixed.hbs",
+      "hash": "a215629efa11a3a0"
     },
     "atoms-radio-buttons": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/04-radio-buttons.hbs"
+      "source": "00-atoms/forms/04-radio-buttons.hbs",
+      "hash": "cef3a34568cadbe2"
     },
     "atoms-radio-buttons-styled": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/05-radio-buttons-styled.hbs"
+      "source": "00-atoms/forms/05-radio-buttons-styled.hbs",
+      "hash": "341bb0c106406e36"
     },
     "atoms-rectangle-tile": {
-      "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/21-rectangle-tile.hbs"
+      "page": "content/cards-and-teasers.md",
+      "source": "00-atoms/images/21-rectangle-tile.hbs",
+      "hash": "0cf7d78044ef3ed9"
     },
     "atoms-search-findings": {
       "page": "content/text-components.md",
-      "source": "00-atoms/text/07-search-findings.hbs"
+      "source": "00-atoms/text/07-search-findings.hbs",
+      "hash": "656e562d9a485c2a"
     },
     "atoms-select-menu": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/01-select-menu.hbs"
+      "source": "00-atoms/forms/01-select-menu.hbs",
+      "hash": "c7b1c2a23d68924c"
     },
     "atoms-sibling-grid": {
       "page": "layout/containers-and-columns.md",
-      "source": "00-atoms/layouts/05-sibling-grid.hbs"
+      "source": "00-atoms/layouts/05-sibling-grid.hbs",
+      "hash": "7425f9032dc0fa67"
     },
     "atoms-site-logo": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/00-site-logo.hbs"
+      "source": "00-atoms/images/00-site-logo.hbs",
+      "hash": "59502a24d1e6842c"
     },
     "atoms-slideshow": {
       "element": "cork-slideshow",
       "source": "00-atoms/images/12-slideshow.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "44f9c1a8a0685c31"
     },
     "atoms-slideshow-thumbnail": {
       "element": "cork-slideshow",
       "source": "00-atoms/images/13-slideshow-thumbnail.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "dd47ed5c9d699515"
     },
     "atoms-square-tile": {
-      "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/20-square-tile.hbs"
+      "page": "content/cards-and-teasers.md",
+      "source": "00-atoms/images/20-square-tile.hbs",
+      "hash": "edc291a231c8a97a"
     },
     "atoms-table": {
       "page": "content/tables.md",
-      "source": "00-atoms/tables/00-table.hbs"
+      "source": "00-atoms/tables/00-table.hbs",
+      "hash": "5b41922d20ed5699"
     },
     "atoms-table-admin": {
       "page": "content/tables.md",
-      "source": "00-atoms/tables/04-table-admin.hbs"
+      "source": "00-atoms/tables/04-table-admin.hbs",
+      "hash": "5776e461c5f2b413"
     },
     "atoms-table-bordered": {
       "page": "content/tables.md",
-      "source": "00-atoms/tables/02-table-bordered.hbs"
+      "source": "00-atoms/tables/02-table-bordered.hbs",
+      "hash": "a40fd79305820146"
     },
     "atoms-table-hover": {
       "page": "content/tables.md",
-      "source": "00-atoms/tables/01-table-hover.hbs"
+      "source": "00-atoms/tables/01-table-hover.hbs",
+      "hash": "4e392c1587364d10"
     },
     "atoms-table-striped": {
       "page": "content/tables.md",
-      "source": "00-atoms/tables/03-table-striped.hbs"
+      "source": "00-atoms/tables/03-table-striped.hbs",
+      "hash": "a58c167652901917"
     },
     "atoms-text-fields": {
       "page": "forms/fields-and-choices.md",
-      "source": "00-atoms/forms/00-text-fields.hbs"
+      "source": "00-atoms/forms/00-text-fields.hbs",
+      "hash": "09e38b4510a50519"
     },
     "atoms-thumbnail": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/07-thumbnail.hbs"
+      "source": "00-atoms/images/07-thumbnail.hbs",
+      "hash": "1390d826679ec18a"
     },
     "atoms-tile-link": {
       "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/19-tile-link.hbs"
+      "source": "00-atoms/images/19-tile-link.hbs",
+      "hash": "c6296c9e663bdb7d"
     },
     "atoms-tile-link-portrait": {
       "page": "content/links-and-promos.md",
-      "source": "00-atoms/images/19-tile-link-portrait.hbs"
+      "source": "00-atoms/images/19-tile-link-portrait.hbs",
+      "hash": "62e11525a5097e3f"
     },
     "atoms-time": {
       "page": "foundations/typography.md",
-      "source": "00-atoms/text/04-time.hbs"
+      "source": "00-atoms/text/04-time.hbs",
+      "hash": "19e8159f9c743f23"
     },
     "atoms-title-banner": {
       "page": "content/hero-banners.md",
-      "source": "00-atoms/images/15-title-banner.hbs"
+      "source": "00-atoms/images/15-title-banner.hbs",
+      "hash": "20893af3368adeae"
     },
     "atoms-u-alignment": {
       "page": "utilities/u-classes.md",
-      "source": "00-atoms/utility-helpers/00-u-alignment.hbs"
+      "source": "00-atoms/utility-helpers/00-u-alignment.hbs",
+      "hash": "1b9ac5b6b1c4a293"
     },
     "atoms-u-coloring": {
       "page": "utilities/u-classes.md",
-      "source": "00-atoms/utility-helpers/01-u-coloring.hbs"
+      "source": "00-atoms/utility-helpers/01-u-coloring.hbs",
+      "hash": "7f6c35e84f6c8d12"
     },
     "atoms-u-space": {
       "page": "utilities/u-classes.md",
-      "source": "00-atoms/utility-helpers/02-u-space.hbs"
+      "source": "00-atoms/utility-helpers/02-u-space.hbs",
+      "hash": "bfa7e6cf6c4d3cec"
     },
     "atoms-u-visibility": {
       "page": "utilities/u-classes.md",
-      "source": "00-atoms/utility-helpers/04-u-visibility.hbs"
+      "source": "00-atoms/utility-helpers/04-u-visibility.hbs",
+      "hash": "0d9832d2c9a8cf83"
     },
     "atoms-u-widths": {
       "page": "utilities/u-classes.md",
-      "source": "00-atoms/utility-helpers/03-u-widths.hbs"
+      "source": "00-atoms/utility-helpers/03-u-widths.hbs",
+      "hash": "235f4044d197ec95"
     },
     "atoms-ucd-logo": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/01-ucd-logo.hbs"
+      "source": "00-atoms/images/01-ucd-logo.hbs",
+      "hash": "69101dd15ffab7a6"
     },
     "atoms-ucd-logo-blue": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/02-ucd-logo-blue.hbs"
+      "source": "00-atoms/images/02-ucd-logo-blue.hbs",
+      "hash": "49b72f5843d1dd30"
     },
     "atoms-ucd-logo-gold": {
       "page": "foundations/images-and-logos.md",
-      "source": "00-atoms/images/03-ucd-logo-gold.hbs"
+      "source": "00-atoms/images/03-ucd-logo-gold.hbs",
+      "hash": "d698ed76389e5874"
     },
     "atoms-unordered": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/00-unordered.hbs"
+      "source": "00-atoms/lists/00-unordered.hbs",
+      "hash": "8144658b658445ac"
     },
     "atoms-video": {
       "page": "content/media.md",
-      "source": "00-atoms/media/00-video.hbs"
+      "source": "00-atoms/media/00-video.hbs",
+      "hash": "d62c0a51fa1255bb"
     },
     "atoms-video-aggie-playlist": {
       "page": "content/media.md",
-      "source": "00-atoms/media/01-video-aggie-playlist.hbs"
+      "source": "00-atoms/media/01-video-aggie-playlist.hbs",
+      "hash": "ef8a25dd6115eac3"
     },
     "atoms-video-aggie-playlist-modern": {
       "page": "content/media.md",
-      "source": "00-atoms/media/01-video-aggie-playlist-modern.hbs"
+      "source": "00-atoms/media/01-video-aggie-playlist-modern.hbs",
+      "hash": "283894491748543e"
     },
     "atoms-video-youtube": {
       "page": "content/media.md",
-      "source": "00-atoms/media/01-video-youtube.hbs"
+      "source": "00-atoms/media/01-video-youtube.hbs",
+      "hash": "162a91ad696bc29c"
     },
     "atoms-white-arrow": {
       "page": "content/lists.md",
-      "source": "00-atoms/lists/05-white-arrow.hbs"
+      "source": "00-atoms/lists/05-white-arrow.hbs",
+      "hash": "25ad92257d2b5a07"
     },
     "molecules-accordion": {
       "element": "cork-accordion",
       "source": "01-molecules/wysiwyg-widgets/accordion.hbs",
-      "page": "content/lists.md"
+      "page": "content/lists.md",
+      "hash": "cc6ff1196919d8c4"
     },
     "molecules-alert": {
       "page": "content/alerts.md",
-      "source": "01-molecules/messaging/00-alert.hbs"
+      "source": "01-molecules/messaging/00-alert.hbs",
+      "hash": "a03dc4cfcfa4c68b"
     },
     "molecules-alert-error": {
       "page": "content/alerts.md",
-      "source": "01-molecules/messaging/03-alert-error.hbs"
+      "source": "01-molecules/messaging/03-alert-error.hbs",
+      "hash": "d61b471d8e23413d"
     },
     "molecules-alert-success": {
       "page": "content/alerts.md",
-      "source": "01-molecules/messaging/01-alert-success.hbs"
+      "source": "01-molecules/messaging/01-alert-success.hbs",
+      "hash": "228fe66568b7a367"
     },
     "molecules-alert-warning": {
       "page": "content/alerts.md",
-      "source": "01-molecules/messaging/02-alert-warning.hbs"
+      "source": "01-molecules/messaging/02-alert-warning.hbs",
+      "hash": "eba1e77471dd5495"
     },
     "molecules-alignable-promo": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/23-alignable-promo.hbs"
+      "source": "01-molecules/components/23-alignable-promo.hbs",
+      "hash": "ea8cf0363a86f83b"
     },
     "molecules-background-colored": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/03-background-colored.hbs"
+      "source": "01-molecules/layout-section/03-background-colored.hbs",
+      "hash": "b9eece6dc6a7c5eb"
     },
     "molecules-background-colored-dark": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/05-background-colored-dark.hbs"
+      "source": "01-molecules/layout-section/05-background-colored-dark.hbs",
+      "hash": "a4c702b21720a0ec"
     },
     "molecules-background-colored-light": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/04-background-colored-light.hbs"
+      "source": "01-molecules/layout-section/04-background-colored-light.hbs",
+      "hash": "86e3512096ae24af"
     },
     "molecules-background-image": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/01-background-image.hbs"
+      "source": "01-molecules/layout-section/01-background-image.hbs",
+      "hash": "6819fc80d4385528"
     },
     "molecules-background-image-darken": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/01-background-image-darken.hbs"
+      "source": "01-molecules/layout-section/01-background-image-darken.hbs",
+      "hash": "d5d0ab0cfba07fb1"
     },
     "molecules-background-image-force-contrast": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/01-background-image-force-contrast.hbs"
+      "source": "01-molecules/layout-section/01-background-image-force-contrast.hbs",
+      "hash": "debd668e4a8257f0"
     },
     "molecules-brand-textbox": {
       "element": "cork-brand-textbox",
       "source": "01-molecules/components/20-brand-textbox.hbs",
-      "page": "content/stats-and-highlights.md"
+      "page": "content/stats-and-highlights.md",
+      "hash": "419e56826e292917"
     },
     "molecules-breadcrumbs": {
       "page": "navigation/breadcrumbs.md",
-      "source": "01-molecules/navigation/breadcrumbs.hbs"
+      "source": "01-molecules/navigation/breadcrumbs.hbs",
+      "hash": "e0502cc2dd2a4bde"
     },
     "molecules-byline": {
       "page": "content/text-components.md",
-      "source": "01-molecules/text/00-byline.hbs"
+      "source": "01-molecules/text/00-byline.hbs",
+      "hash": "1a0f4228a6001214"
     },
     "molecules-card": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/04-card.hbs"
+      "source": "01-molecules/view-modes/04-card.hbs",
+      "hash": "31b8661bba047971"
     },
     "molecules-category-filter": {
       "page": "forms/search.md",
-      "source": "01-molecules/navigation/category-filter.hbs"
+      "source": "01-molecules/navigation/category-filter.hbs",
+      "hash": "a76844f39c7fb1ff"
     },
     "molecules-circle-ranking": {
       "page": "content/stats-and-highlights.md",
-      "source": "01-molecules/components/29-circle-ranking.hbs"
+      "source": "01-molecules/components/29-circle-ranking.hbs",
+      "hash": "083dacce799fffc1"
     },
     "molecules-collapse": {
       "element": "cork-collapse",
       "source": "01-molecules/components/16-collapse.hbs",
-      "page": "content/panels.md"
+      "page": "content/panels.md",
+      "hash": "f9a51a44d01e3596"
     },
     "molecules-columns-2col": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/06-columns-2col.hbs"
+      "source": "01-molecules/layout-section/06-columns-2col.hbs",
+      "hash": "158a028587a1bd94"
     },
     "molecules-columns-3col": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/07-columns-3col.hbs"
+      "source": "01-molecules/layout-section/07-columns-3col.hbs",
+      "hash": "da7fc3e1c2a76eba"
     },
     "molecules-comment-form": {
       "skip": "Drupal comments",
@@ -483,290 +600,357 @@
     },
     "molecules-content-card": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/components/27-content-card.hbs"
+      "source": "01-molecules/components/27-content-card.hbs",
+      "hash": "780fdc1e2d09e6c9"
     },
     "molecules-dropdown": {
       "page": "navigation/header-and-menus.md",
-      "source": "01-molecules/navigation/dropdown.hbs"
+      "source": "01-molecules/navigation/dropdown.hbs",
+      "hash": "f79df4299c0464b9"
     },
     "molecules-exposed-filter": {
       "page": "forms/search.md",
-      "source": "01-molecules/forms/03-exposed-filter.hbs"
+      "source": "01-molecules/forms/03-exposed-filter.hbs",
+      "hash": "135eb7f0a03ccf24"
     },
     "molecules-factoid": {
       "page": "content/stats-and-highlights.md",
-      "source": "01-molecules/components/25-factoid.hbs"
+      "source": "01-molecules/components/25-factoid.hbs",
+      "hash": "7cb65f067830395a"
     },
     "molecules-feature-block": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/wysiwyg-widgets/00-feature-block.hbs"
+      "source": "01-molecules/wysiwyg-widgets/00-feature-block.hbs",
+      "hash": "38a6cb8cc8720074"
     },
     "molecules-featured": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/02-featured.hbs"
+      "source": "01-molecules/view-modes/02-featured.hbs",
+      "hash": "f888868a7dc93d32"
     },
     "molecules-figure-with-caption": {
       "page": "content/media.md",
-      "source": "01-molecules/media/00-figure-with-caption.hbs"
+      "source": "01-molecules/media/00-figure-with-caption.hbs",
+      "hash": "0af6974efa0b0ddf"
     },
     "molecules-flip-fact": {
       "element": "cork-flip-fact",
       "source": "01-molecules/components/28-flip-fact.hbs",
-      "page": "content/stats-and-highlights.md"
+      "page": "content/stats-and-highlights.md",
+      "hash": "f3abcee8aa7de24b"
     },
     "molecules-focal-link": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/05-focal-link.hbs"
+      "source": "01-molecules/components/05-focal-link.hbs",
+      "hash": "a454178552326911"
     },
     "molecules-focus-box": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/14-focus-box.hbs"
+      "source": "01-molecules/components/14-focus-box.hbs",
+      "hash": "6298169520a08f1d"
     },
     "molecules-header-with-columns": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/08-header-with-columns.hbs"
+      "source": "01-molecules/layout-section/08-header-with-columns.hbs",
+      "hash": "eac160aa4b2faeb6"
     },
     "molecules-hero-banner": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/01-hero-banner.hbs"
+      "source": "01-molecules/hero-banners/01-hero-banner.hbs",
+      "hash": "c4e0ce51ee16e610"
     },
     "molecules-hero-banner-centered": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/02-hero-banner-centered.hbs"
+      "source": "01-molecules/hero-banners/02-hero-banner-centered.hbs",
+      "hash": "8e7daa1f76b28edb"
     },
     "molecules-hero-banner-image-only": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/05-hero-banner-image-only.hbs"
+      "source": "01-molecules/hero-banners/05-hero-banner-image-only.hbs",
+      "hash": "d39bafb3e0e50b98"
     },
     "molecules-hero-banner-large": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/06-hero-banner-large.hbs"
+      "source": "01-molecules/hero-banners/06-hero-banner-large.hbs",
+      "hash": "e416305911bebb03"
     },
     "molecules-hero-banner-right": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/03-hero-banner-right.hbs"
+      "source": "01-molecules/hero-banners/03-hero-banner-right.hbs",
+      "hash": "2ff61f8da1401761"
     },
     "molecules-hero-banner-small": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/07-hero-banner-small.hbs"
+      "source": "01-molecules/hero-banners/07-hero-banner-small.hbs",
+      "hash": "0852c8e1241daf5e"
     },
     "molecules-hero-banner-video-button": {
       "page": "content/hero-banners.md",
-      "source": "01-molecules/hero-banners/04-hero-banner-video-button.hbs"
+      "source": "01-molecules/hero-banners/04-hero-banner-video-button.hbs",
+      "hash": "f1584c945bd1aff4"
     },
     "molecules-image-banner": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/21-image-banner.hbs"
+      "source": "01-molecules/components/21-image-banner.hbs",
+      "hash": "ac4714841959c011"
     },
     "molecules-image-gallery": {
       "element": "cork-image-gallery",
       "source": "01-molecules/media/01-image-gallery.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "24e3212bf9213d6f"
     },
     "molecules-image-gallery-poster": {
       "element": "cork-image-gallery",
       "source": "01-molecules/media/01-image-gallery-poster.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "ad2e88e2bb0859f6"
     },
     "molecules-info-copyright": {
       "page": "navigation/footer.md",
-      "source": "01-molecules/components/11-info-copyright.hbs"
+      "source": "01-molecules/components/11-info-copyright.hbs",
+      "hash": "f6d8a0a78b19f2a0"
     },
     "molecules-layout-columns": {
       "page": "layout/containers-and-columns.md",
-      "source": "01-molecules/wysiwyg-widgets/03-layout-columns.hbs"
+      "source": "01-molecules/wysiwyg-widgets/03-layout-columns.hbs",
+      "hash": "63d2bb7402adc711"
     },
     "molecules-layout-section": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/00-layout-section.hbs"
+      "source": "01-molecules/layout-section/00-layout-section.hbs",
+      "hash": "3833158a866cb264"
     },
     "molecules-lazy-background-image": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "01-molecules/layout-section/02-lazy-background-image.hbs"
+      "source": "01-molecules/layout-section/02-lazy-background-image.hbs",
+      "hash": "fae8aacebb0a9484"
     },
     "molecules-listing": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/00-listing.hbs"
+      "source": "01-molecules/view-modes/00-listing.hbs",
+      "hash": "301317882f130bf2"
     },
     "molecules-listing-article": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/00-listing-article.hbs"
+      "source": "01-molecules/view-modes/00-listing-article.hbs",
+      "hash": "c589d551f14917b8"
     },
     "molecules-listing-event": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/00-listing-event.hbs"
+      "source": "01-molecules/view-modes/00-listing-event.hbs",
+      "hash": "af01343cb723b34b"
     },
     "molecules-listing-person": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/00-listing-person.hbs"
+      "source": "01-molecules/view-modes/00-listing-person.hbs",
+      "hash": "94a65953d34b6e96"
     },
     "molecules-marketing-highlight": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/08-marketing-highlight.hbs"
+      "source": "01-molecules/components/08-marketing-highlight.hbs",
+      "hash": "d594df45995c0c65"
     },
     "molecules-marketing-highlight-horizontal": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/09-marketing-highlight-horizontal.hbs"
+      "source": "01-molecules/components/09-marketing-highlight-horizontal.hbs",
+      "hash": "d692a5104b657068"
     },
     "molecules-media-link": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/wysiwyg-widgets/02-media-link.hbs"
+      "source": "01-molecules/wysiwyg-widgets/02-media-link.hbs",
+      "hash": "bf054d5cb4be4e26"
     },
     "molecules-nav-drill": {
       "element": "cork-primary-nav",
       "source": "01-molecules/navigation/nav-drill.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "432efdde1e682fdf"
     },
     "molecules-nav-footer": {
       "element": "cork-nav-footer",
       "source": "01-molecules/navigation/nav-footer.hbs",
-      "page": "navigation/footer.md"
+      "page": "navigation/footer.md",
+      "hash": "f7612a594f4d0b75"
     },
     "molecules-nav-lite": {
       "element": "cork-nav-lite",
       "source": "01-molecules/navigation/nav-lite.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "372ae8b80a1a2b53"
     },
     "molecules-nav-primary": {
       "element": "cork-primary-nav",
       "source": "01-molecules/navigation/nav-primary.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "3d399410550e93f6"
     },
     "molecules-nav-quicklinks": {
       "element": "cork-quick-links",
       "source": "01-molecules/navigation/nav-quicklinks.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "e526cddd6f70e656"
     },
     "molecules-nav-quicklinks-2-columns": {
       "element": "cork-quick-links",
       "source": "01-molecules/navigation/nav-quicklinks-2-columns.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "30c59486f0d7ebae"
     },
     "molecules-nav-quicklinks-highlight": {
       "element": "cork-quick-links",
       "source": "01-molecules/navigation/nav-quicklinks-highlight.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "f239a4522db31eda"
     },
     "molecules-nav-quicklinks-home-site": {
       "element": "cork-quick-links",
       "source": "01-molecules/navigation/nav-quicklinks-home-site.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "c7dbae60fb222352"
     },
     "molecules-nav-sub": {
       "element": "cork-nav-sub",
       "source": "01-molecules/navigation/nav-sub.hbs",
-      "page": "navigation/sub-nav.md"
+      "page": "navigation/sub-nav.md",
+      "hash": "f6c3655febff8736"
     },
     "molecules-nav-sub-popover": {
       "element": "cork-nav-sub-popover",
       "source": "01-molecules/navigation/nav-sub-popover.hbs",
-      "page": "navigation/sub-nav.md"
+      "page": "navigation/sub-nav.md",
+      "hash": "7aba8b3a80412cbe"
     },
     "molecules-o-box": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/00-o-box.hbs"
+      "source": "01-molecules/objects/00-o-box.hbs",
+      "hash": "a49920c85d3caae7"
     },
     "molecules-o-box-wrapper": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/01-o-box-wrapper.hbs"
+      "source": "01-molecules/objects/01-o-box-wrapper.hbs",
+      "hash": "40ed28cddb8091e8"
     },
     "molecules-o-flex-region": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/02-o-flex-region.hbs"
+      "source": "01-molecules/objects/02-o-flex-region.hbs",
+      "hash": "99f08bd08ddfd74d"
     },
     "molecules-o-flow": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/05-o-flow.hbs"
+      "source": "01-molecules/objects/05-o-flow.hbs",
+      "hash": "a93d63d752da84dc"
     },
     "molecules-o-media": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/03-o-media.hbs"
+      "source": "01-molecules/objects/03-o-media.hbs",
+      "hash": "421f4029fafb0aa3"
     },
     "molecules-o-pack": {
       "page": "layout/layout-objects.md",
-      "source": "01-molecules/objects/04-o-pack.hbs"
+      "source": "01-molecules/objects/04-o-pack.hbs",
+      "hash": "8b2ca493323a2879"
     },
     "molecules-page-title": {
       "page": "content/text-components.md",
-      "source": "01-molecules/text/03-page-title.hbs"
+      "source": "01-molecules/text/03-page-title.hbs",
+      "hash": "01785dc4905fbc39"
     },
     "molecules-pager": {
       "element": "cork-pager",
       "source": "01-molecules/navigation/pager.hbs",
-      "page": "navigation/pager.md"
+      "page": "navigation/pager.md",
+      "hash": "0067e51fe9f7d178"
     },
     "molecules-pager-mini": {
       "element": "cork-pager",
       "source": "01-molecules/navigation/pager-mini.hbs",
-      "page": "navigation/pager.md"
+      "page": "navigation/pager.md",
+      "hash": "603d371666b8eeea"
     },
     "molecules-panel": {
       "page": "content/panels.md",
-      "source": "01-molecules/blocks/00-panel.hbs"
+      "source": "01-molecules/blocks/00-panel.hbs",
+      "hash": "177a7b98116f7446"
     },
     "molecules-percentage-counter": {
       "element": "cork-percentage-counter",
       "source": "01-molecules/components/29-percentage-counter.hbs",
-      "page": "content/stats-and-highlights.md"
+      "page": "content/stats-and-highlights.md",
+      "hash": "b016f05b0a0b0c9b"
     },
     "molecules-photo-card": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/components/25-photo-card.hbs"
+      "source": "01-molecules/components/25-photo-card.hbs",
+      "hash": "89bafde2a24f258f"
     },
     "molecules-poster": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/05-poster.hbs"
+      "source": "01-molecules/view-modes/05-poster.hbs",
+      "hash": "f0a413c9366bb6fb"
     },
     "molecules-pullquote": {
       "page": "content/text-components.md",
-      "source": "01-molecules/text/02-pullquote.hbs"
+      "source": "01-molecules/text/02-pullquote.hbs",
+      "hash": "1a30fe69ae415dfb"
     },
     "molecules-quick-summary": {
       "page": "content/stats-and-highlights.md",
-      "source": "01-molecules/components/22-quick-summary.hbs"
+      "source": "01-molecules/components/22-quick-summary.hbs",
+      "hash": "fbbb81f31b2d9de6"
     },
     "molecules-rss-feed": {
       "page": "content/panels.md",
-      "source": "01-molecules/blocks/01-rss-feed.hbs"
+      "source": "01-molecules/blocks/01-rss-feed.hbs",
+      "hash": "dd76e74b43c86d42"
     },
     "molecules-search-facets": {
       "page": "forms/search.md",
-      "source": "01-molecules/forms/search-facets.hbs"
+      "source": "01-molecules/forms/search-facets.hbs",
+      "hash": "ce8b4d2ce3f1bc77"
     },
     "molecules-search-filter": {
       "page": "forms/search.md",
-      "source": "01-molecules/forms/search-filter.hbs"
+      "source": "01-molecules/forms/search-filter.hbs",
+      "hash": "fe5ef9b6829f3a0c"
     },
     "molecules-search-form": {
       "element": "cork-search-form",
       "source": "01-molecules/forms/search-form.hbs",
-      "page": "forms/search.md"
+      "page": "forms/search.md",
+      "hash": "221126995e2c75b9"
     },
     "molecules-search-form-actions": {
       "page": "forms/search.md",
-      "source": "01-molecules/forms/search-form-actions.hbs"
+      "source": "01-molecules/forms/search-form-actions.hbs",
+      "hash": "543c063e48eed658"
     },
     "molecules-search-result": {
       "page": "content/text-components.md",
-      "source": "01-molecules/text/04-search-result.hbs"
+      "source": "01-molecules/text/04-search-result.hbs",
+      "hash": "847a8a2f1e65519b"
     },
     "molecules-search-selection": {
       "page": "forms/search.md",
-      "source": "01-molecules/forms/search-selection.hbs"
+      "source": "01-molecules/forms/search-selection.hbs",
+      "hash": "af2a7045f7709a68"
     },
     "molecules-search-tray": {
       "element": "cork-search-tray",
       "source": "01-molecules/components/12-search-tray.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "d9fbb92907aa920c"
     },
     "molecules-search-tray-buttons": {
       "element": "cork-search-tray",
       "source": "01-molecules/components/12-search-tray-buttons.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "442fe86e251f0624"
     },
     "molecules-sign-up-form--short": {
       "page": "forms/fields-and-choices.md",
-      "source": "01-molecules/forms/02-sign-up-form--short.hbs"
+      "source": "01-molecules/forms/02-sign-up-form--short.hbs",
+      "hash": "2bb2f30709dbdddc"
     },
     "molecules-single-comment": {
       "skip": "Drupal comments",
@@ -774,86 +958,106 @@
     },
     "molecules-site-credits": {
       "page": "navigation/footer.md",
-      "source": "01-molecules/components/10-site-credits.hbs"
+      "source": "01-molecules/components/10-site-credits.hbs",
+      "hash": "6c5c1c8d4723fdc9"
     },
     "molecules-slideshow": {
       "element": "cork-slideshow",
       "source": "01-molecules/media/02-slideshow.hbs",
-      "page": "content/media.md"
+      "page": "content/media.md",
+      "hash": "1818b1e2ea6a2260"
     },
     "molecules-social-follow": {
       "page": "navigation/social-links.md",
-      "source": "01-molecules/components/01-social-follow.hbs"
+      "source": "01-molecules/components/01-social-follow.hbs",
+      "hash": "82c9ebb6e63c0b02"
     },
     "molecules-social-share": {
       "page": "navigation/social-links.md",
-      "source": "01-molecules/components/00-social-share.hbs"
+      "source": "01-molecules/components/00-social-share.hbs",
+      "hash": "d41ea14508a469c8"
     },
     "molecules-spotlight": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/03-spotlight.hbs"
+      "source": "01-molecules/view-modes/03-spotlight.hbs",
+      "hash": "1f223ea6764dfd4f"
     },
     "molecules-tab-panel": {
       "page": "navigation/tabs.md",
-      "source": "01-molecules/components/26-tab-panel.hbs"
+      "source": "01-molecules/components/26-tab-panel.hbs",
+      "hash": "b5463347ed20b3d0"
     },
     "molecules-tabs": {
       "element": "cork-nav-tabs",
       "source": "01-molecules/navigation/tabs.hbs",
-      "page": "navigation/tabs.md"
+      "page": "navigation/tabs.md",
+      "hash": "b53026acd2668cc7"
     },
     "molecules-tags": {
       "page": "content/text-components.md",
-      "source": "01-molecules/text/01-tags.hbs"
+      "source": "01-molecules/text/01-tags.hbs",
+      "hash": "37115e75537b9cb0"
     },
     "molecules-teaser": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/01-teaser.hbs"
+      "source": "01-molecules/view-modes/01-teaser.hbs",
+      "hash": "3bfb93f2aeb1b0dd"
     },
     "molecules-teaser-article": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/01-teaser-article.hbs"
+      "source": "01-molecules/view-modes/01-teaser-article.hbs",
+      "hash": "356a3b1ce44316b7"
     },
     "molecules-teaser-event": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/01-teaser-event.hbs"
+      "source": "01-molecules/view-modes/01-teaser-event.hbs",
+      "hash": "29c4aea524d3bed5"
     },
     "molecules-teaser-person": {
       "page": "content/cards-and-teasers.md",
-      "source": "01-molecules/view-modes/01-teaser-person.hbs"
+      "source": "01-molecules/view-modes/01-teaser-person.hbs",
+      "hash": "f2f01cde3f6e617b"
     },
     "molecules-testimonial": {
       "page": "content/stats-and-highlights.md",
-      "source": "01-molecules/components/28-testimonial.hbs"
+      "source": "01-molecules/components/28-testimonial.hbs",
+      "hash": "f1f625d28df4077c"
     },
     "molecules-tile-link": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/24-tile-link.hbs"
+      "source": "01-molecules/components/24-tile-link.hbs",
+      "hash": "bb7765598efdd497"
     },
     "molecules-vertical-link": {
       "page": "content/links-and-promos.md",
-      "source": "01-molecules/components/06-vertical-link.hbs"
+      "source": "01-molecules/components/06-vertical-link.hbs",
+      "hash": "4d5f63d38a1fc5cf"
     },
     "organisms-alignable-promo-in-layout": {
       "page": "content/links-and-promos.md",
-      "source": "02-organisms/container-queries/00-alignable-promo-in-layout.hbs"
+      "source": "02-organisms/container-queries/00-alignable-promo-in-layout.hbs",
+      "hash": "1c6e1aba705092d9"
     },
     "organisms-article-body": {
       "page": "pages/article.md",
-      "source": "02-organisms/body-content/00-article-body.hbs"
+      "source": "02-organisms/body-content/00-article-body.hbs",
+      "hash": "6caf5738d688709e"
     },
     "organisms-article-list": {
       "page": "content/cards-and-teasers.md",
-      "source": "02-organisms/sections/01-article-list.hbs"
+      "source": "02-organisms/sections/01-article-list.hbs",
+      "hash": "32e8975cd90f6094"
     },
     "organisms-branding": {
       "page": "utilities/category-brand.md",
-      "source": "02-organisms/branding/branding.hbs"
+      "source": "02-organisms/branding/branding.hbs",
+      "hash": "16604421b57285a9"
     },
     "organisms-branding-text": {
       "element": "cork-branding-bar",
       "source": "02-organisms/branding/00-branding-text.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "f37c0c9faf1dc826"
     },
     "organisms-comment-thread": {
       "skip": "Drupal comments",
@@ -861,44 +1065,54 @@
     },
     "organisms-event-body": {
       "page": "pages/event.md",
-      "source": "02-organisms/body-content/01-event-body.hbs"
+      "source": "02-organisms/body-content/01-event-body.hbs",
+      "hash": "226a4fd151d73437"
     },
     "organisms-event-list": {
       "page": "content/cards-and-teasers.md",
-      "source": "02-organisms/sections/03-event-list.hbs"
+      "source": "02-organisms/sections/03-event-list.hbs",
+      "hash": "c17edafc7b665ad7"
     },
     "organisms-footer": {
       "page": "navigation/footer.md",
-      "source": "02-organisms/global/01-footer.hbs"
+      "source": "02-organisms/global/01-footer.hbs",
+      "hash": "3439a93bc2d3100f"
     },
     "organisms-header": {
       "element": "cork-header",
       "source": "02-organisms/global/00-header.hbs",
-      "page": "navigation/header-and-menus.md"
+      "page": "navigation/header-and-menus.md",
+      "hash": "2d2ea4a7c2957133"
     },
     "organisms-latest-news": {
       "page": "content/cards-and-teasers.md",
-      "source": "02-organisms/sections/00-latest-news.hbs"
+      "source": "02-organisms/sections/00-latest-news.hbs",
+      "hash": "f633e8e6a924e275"
     },
     "organisms-ls": {
       "page": "layout/sections-and-backgrounds.md",
-      "source": "02-organisms/layout-section-contrast/ls.hbs"
+      "source": "02-organisms/layout-section-contrast/ls.hbs",
+      "hash": "597c68657a40d117"
     },
     "organisms-page-title": {
       "page": "content/text-components.md",
-      "source": "02-organisms/global/02-page-title.hbs"
+      "source": "02-organisms/global/02-page-title.hbs",
+      "hash": "036188c66b543717"
     },
     "organisms-person-body": {
       "page": "pages/person.md",
-      "source": "02-organisms/body-content/02-person-body.hbs"
+      "source": "02-organisms/body-content/02-person-body.hbs",
+      "hash": "e0d613a734763044"
     },
     "organisms-poster-list": {
       "page": "content/cards-and-teasers.md",
-      "source": "02-organisms/sections/06-poster-list.hbs"
+      "source": "02-organisms/sections/06-poster-list.hbs",
+      "hash": "8dd50433fff30b72"
     },
     "organisms-priority-links": {
       "page": "content/links-and-promos.md",
-      "source": "02-organisms/sections/07-priority-links.hbs"
+      "source": "02-organisms/sections/07-priority-links.hbs",
+      "hash": "5ebc35f54b629319"
     },
     "organisms-stub-buttons": {
       "skip": "Pattern Lab filler content for other patterns",
@@ -914,111 +1128,138 @@
     },
     "pages-article": {
       "page": "pages/article.md",
-      "source": "04-pages/02-article.hbs"
+      "source": "04-pages/02-article.hbs",
+      "hash": "c6dd74aff75009bd"
     },
     "pages-articles-landing": {
       "page": "pages/articles-landing.md",
-      "source": "04-pages/03-articles-landing.hbs"
+      "source": "04-pages/03-articles-landing.hbs",
+      "hash": "ba530f73b4c22ced"
     },
     "pages-basic-page": {
       "page": "pages/basic-page.md",
-      "source": "04-pages/01-basic-page.hbs"
+      "source": "04-pages/01-basic-page.hbs",
+      "hash": "e34306f48a55a03f"
     },
     "pages-cas-login": {
       "page": "pages/cas-login.md",
-      "source": "04-pages/12-cas-login.hbs"
+      "source": "04-pages/12-cas-login.hbs",
+      "hash": "b9b5d676875a300e"
     },
     "pages-event": {
       "page": "pages/event.md",
-      "source": "04-pages/04-event.hbs"
+      "source": "04-pages/04-event.hbs",
+      "hash": "b7c26ce363027f20"
     },
     "pages-event-landing": {
       "page": "pages/event-landing.md",
-      "source": "04-pages/05-event-landing.hbs"
+      "source": "04-pages/05-event-landing.hbs",
+      "hash": "b9871f13dcba2d6a"
     },
     "pages-homepage": {
       "page": "pages/homepage.md",
-      "source": "04-pages/00-homepage.hbs"
+      "source": "04-pages/00-homepage.hbs",
+      "hash": "426583906a786b71"
     },
     "pages-person": {
       "page": "pages/person.md",
-      "source": "04-pages/07-person.hbs"
+      "source": "04-pages/07-person.hbs",
+      "hash": "6f96a18c48684a48"
     },
     "pages-person-directory": {
       "page": "pages/person-directory.md",
-      "source": "04-pages/08-person-directory.hbs"
+      "source": "04-pages/08-person-directory.hbs",
+      "hash": "87198bb4912df1f9"
     },
     "pages-photo-gallery": {
       "page": "pages/photo-gallery.md",
-      "source": "04-pages/10-photo-gallery.hbs"
+      "source": "04-pages/10-photo-gallery.hbs",
+      "hash": "8face6f7785dbb0c"
     },
     "pages-photo-gallery-landing": {
       "page": "pages/photo-gallery-landing.md",
-      "source": "04-pages/11-photo-gallery-landing.hbs"
+      "source": "04-pages/11-photo-gallery-landing.hbs",
+      "hash": "cf955bceedc320d4"
     },
     "pages-search": {
       "page": "pages/search.md",
-      "source": "04-pages/09-search.hbs"
+      "source": "04-pages/09-search.hbs",
+      "hash": "278a2d550789407e"
     },
     "pages-taxonomy-term": {
       "page": "pages/taxonomy-term.md",
-      "source": "04-pages/06-taxonomy-term.hbs"
+      "source": "04-pages/06-taxonomy-term.hbs",
+      "hash": "18ee9c7553718d36"
     },
     "templates-CAS-login": {
       "page": "pages/cas-login.md",
-      "source": "03-templates/13-CAS-login.hbs"
+      "source": "03-templates/13-CAS-login.hbs",
+      "hash": "b0aaddd758202314"
     },
     "templates-article": {
       "page": "pages/article.md",
-      "source": "03-templates/02-article.hbs"
+      "source": "03-templates/02-article.hbs",
+      "hash": "e18ea39b1644366d"
     },
     "templates-articles-landing": {
       "page": "pages/articles-landing.md",
-      "source": "03-templates/03-articles-landing.hbs"
+      "source": "03-templates/03-articles-landing.hbs",
+      "hash": "00f3da847853bfb1"
     },
     "templates-basic-page": {
       "page": "pages/basic-page.md",
-      "source": "03-templates/01-basic-page.hbs"
+      "source": "03-templates/01-basic-page.hbs",
+      "hash": "770ebe77bc28c9ad"
     },
     "templates-event": {
       "page": "pages/event.md",
-      "source": "03-templates/04-event.hbs"
+      "source": "03-templates/04-event.hbs",
+      "hash": "b98228064de35dc6"
     },
     "templates-event-landing": {
       "page": "pages/event-landing.md",
-      "source": "03-templates/05-event-landing.hbs"
+      "source": "03-templates/05-event-landing.hbs",
+      "hash": "ac357c3d9873516c"
     },
     "templates-homepage": {
       "page": "pages/homepage.md",
-      "source": "03-templates/00-homepage.hbs"
+      "source": "03-templates/00-homepage.hbs",
+      "hash": "658de94bd6523cd9"
     },
     "templates-person": {
       "page": "pages/person.md",
-      "source": "03-templates/07-person.hbs"
+      "source": "03-templates/07-person.hbs",
+      "hash": "324d8e81cd853409"
     },
     "templates-person-directory": {
       "page": "pages/person-directory.md",
-      "source": "03-templates/08-person-directory.hbs"
+      "source": "03-templates/08-person-directory.hbs",
+      "hash": "76840a1e736b8cde"
     },
     "templates-photo-gallery": {
       "page": "pages/photo-gallery.md",
-      "source": "03-templates/11-photo-gallery.hbs"
+      "source": "03-templates/11-photo-gallery.hbs",
+      "hash": "81cce633e466c721"
     },
     "templates-photo-gallery-landing": {
       "page": "pages/photo-gallery-landing.md",
-      "source": "03-templates/12-photo-gallery-landing.hbs"
+      "source": "03-templates/12-photo-gallery-landing.hbs",
+      "hash": "86b2557690b8c266"
     },
     "templates-search": {
       "page": "pages/search.md",
-      "source": "03-templates/10-search.hbs"
+      "source": "03-templates/10-search.hbs",
+      "hash": "3216090b22997e8e"
     },
     "templates-search-advanced": {
       "page": "pages/search-advanced.md",
-      "source": "03-templates/10-search-advanced.hbs"
+      "source": "03-templates/10-search-advanced.hbs",
+      "hash": "6fc5cd10c62fe3a2"
     },
     "templates-taxonomy-term": {
       "page": "pages/taxonomy-term.md",
-      "source": "03-templates/06-taxonomy-term.hbs"
+      "source": "03-templates/06-taxonomy-term.hbs",
+      "hash": "44302850003c154c"
     }
   }
 }
