@@ -29,6 +29,10 @@ The Lit reactive controllers moved from `@ucd-lib/theme-elements` to `utils/cont
 | --- | --- |
 | `MutationObserverController` | None when imported from `utils/controllers`. Its file was renamed from `mutation-observer.js` to `MutationObserverController.js`, and it is now the default export: change `import { MutationObserverController } from '.../mutation-observer.js'` to `import MutationObserverController from '@ucd-lib/cork-theme/utils/controllers/MutationObserverController.js'`, or import it from `utils/controllers` instead. |
 | `PageWidthController` | See [PageWidthController](#pagewidthcontroller). |
+| `IntersectionObserverController` | Was `intersection-observer.js`. See [IntersectionObserverController](#intersectionobservercontroller). |
+| `WaitController` | Was `wait.js`. See [WaitController](#waitcontroller). |
+
+The files are renamed after their classes (e.g. `wait.js` is now `WaitController.js`), so an import of a single file, e.g. `@ucd-lib/theme-elements/utils/controllers/wait.js`, needs the new name, or import from `@ucd-lib/cork-theme/utils/controllers` instead.
 
 ## NavController
 

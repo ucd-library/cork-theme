@@ -13,7 +13,7 @@ Breadcrumb class and markup are nearly identical:
 </ol>
 ```
 
-Except now there are decorative dots that come after (`class='breadcrumb__dots'`):
+Except campus's new design adds a row of decorative dots after the trail. Add it yourself: it's a `<div class="breadcrumbs__dots">` after the `<ol>`, not something the stylesheet adds:
 ```html
 <ol class="breadcrumbs">
   <li>

@@ -1,6 +1,6 @@
 # Cork App State
 
-Changes from updating `@ucd-lib/cork-app-state` from 3.x to 4.0, which is likely part of this upgrade. cork-app-state isn't part of cork-theme, but cork-theme's elements and controllers use its `AppStateModel` when it's registered. See its [reference](../../reference/extensions/cork-app-state/readme.md).
+Changes from updating `@ucd-lib/cork-app-state` from 3.x to 4.0. **Make it part of this upgrade.** cork-theme also accepts 3.x, so an app isn't forced to, but 4.0 is what cork-theme is built and documented against: it has the `AppComponentController`, `QueryStringController` and `ScrollController` that apps used to copy from one another, and the cork-theme docs and AI skills assume it. Upgrading later means a second pass through the same files. cork-app-state isn't part of cork-theme, but cork-theme's elements and controllers use its `AppStateModel` when it's registered. See its [reference](../../reference/extensions/cork-app-state/readme.md).
 
 ## Steps
 
@@ -98,7 +98,8 @@ New in 4.0. It replaces the `QueryStringController` that apps copied from one an
    - **`getQuery()` returns a plain object by default,** which cork models take, instead of URLSearchParams. Where the app uses the result as a string, e.g. in a fetch URL, pass `{ asURLSearchParams: true }`. `getQuery(true)` still returns an object.
    - **`pageOffset` and `maxPage()` use the URL's `perPage`,** when there is one, instead of always the `perPage` option. The page size is `pageSize`.
 
-5. Optional: set app-wide defaults once, where the app starts, instead of passing them to each controller:
+5. If the app sets `types` after constructing the controller, e.g. once it knows which filters it has, that still works: `this.ctl.qs.types = { form: 'array' }` re-reads the current URL with the new types, so a `syncState()` call after it can go. `perPage` and `keys` can be set the same way.
+6. Optional: set app-wide defaults once, where the app starts, instead of passing them to each controller:
 
    ```js
    QueryStringController.setDefaults({

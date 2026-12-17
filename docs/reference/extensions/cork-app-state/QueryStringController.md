@@ -36,8 +36,11 @@ Set app-wide defaults once with setDefaults(). Each option given to a controller
 - [Methods](#methods)
   - [static setDefaults(opts)](#static-setdefaultsopts)
   - [get types](#get-types)
+  - [set types](#set-types)
   - [get perPage](#get-perpage)
+  - [set perPage](#set-perpage)
   - [get keys](#get-keys)
+  - [set keys](#set-keys)
   - [get AppStateModel](#get-appstatemodel)
   - [get updateComplete](#get-updatecomplete)
   - [get urlQuery](#get-urlquery)
@@ -61,7 +64,7 @@ Set app-wide defaults once with setDefaults(). Each option given to a controller
   - [getQuery(opts)](#getqueryopts)
   - [setLocation()](#setlocation)
   - [syncState(e)](#syncstatee)
-- [Examples](#examples-14)
+- [Examples](#examples-15)
 
 ## Properties
 
@@ -96,17 +99,49 @@ The types for query keys: the app-wide types, with opts.types over them.
 
 **Returns:** `Object` - { key: 'array'|'boolean'|'number' }
 
+### set types
+
+Sets this controller's types (opts.types), e.g. once an element knows which filters it has, and re-reads the
+current URL with them. The app-wide types still apply underneath.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `types` | `Object` | { key: 'array'\|'boolean'\|'number' } |
+
+#### Examples
+
+```js
+this.ctl.qs.types = { subjects: 'array', year: 'number' };
+```
+
 ### get perPage
 
 The page size when the URL doesn't give one: opts.perPage, or the app-wide default.
 
 **Returns:** `Number`
 
+### set perPage
+
+Sets this controller's page size (opts.perPage), used when the URL doesn't give one, and re-renders the host.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `perPage` | `Number` | Items per page. |
+
 ### get keys
 
 The names of the query keys with special handling: the app-wide keys, with opts.keys over them.
 
 **Returns:** `Object` - { page, perPage, sort }
+
+### set keys
+
+Sets this controller's special key names (opts.keys), and re-reads the current URL with them. The app-wide
+names still apply to any key not given.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| `keys` | `Object` | { page, perPage, sort } |
 
 ### get AppStateModel
 

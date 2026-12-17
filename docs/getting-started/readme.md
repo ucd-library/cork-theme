@@ -57,4 +57,5 @@ Then ask, e.g., "make me a front end based on the cork suite", or "add a page li
 - [With a Build: Setting Up an App](build.md): a new app with cork-theme and the rest of the stack (cork-app-utils, cork-app-state, cork-icon, spa-router-middleware, cork-app-build), file by file.
 - [Images and Fonts](assets.md): where the theme's images and fonts load from, and how to set them up for your app.
 - [Icons](icons.md): How to use icons in your application.
+- [Compiling the Sass Yourself](sass.md): for the rare app that compiles cork-theme's Sass, e.g. to change campus's variables, rather than using the built stylesheets.
 - [Without a Build: Prebuilt Bundles](bundles.md): cork-theme from one script tag, with your choice of icons; and cork-suite, which also exports `lit`, cork-app-utils and cork-app-state for your own code.

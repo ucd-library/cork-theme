@@ -759,7 +759,7 @@ Replaces `ucd-theme-slim-select`. It's built on Web Awesome's select (`wa-select
    </div>
    ```
 
-3. Remove `listbox-aria-label`. The menu is named by the select's label (or the select's `aria-label`).
+3. Remove `listbox-aria-label`. The menu is named by the select's label (or the select's `aria-label`). The label must point at the select with `for` and the select's `id`: a `<label>` without `for`, or wrapped around the element, doesn't name the menu.
 4. Replace `change` listeners with `cork-select-change`, and update how they read the event: see below.
 
 ### The change event
@@ -994,6 +994,8 @@ Replaces the `cork-app-dialog-modal` element that apps copied from one another, 
 
 ### Changes
 
+- **`actionCallback` is called with the action object,** `(action, modalElement)`, not the action's value. Change `value === 'renew'` to `action.value === 'renew'`. A callback that compares the old argument stops matching, silently.
+- **To change an open modal's title, buttons or content,** call `CorkModalModel.show()` again with the new options: it replaces them, and the modal stays open. It also turns off loading. Don't set them on the element.
 - `CorkModalModel.setLoading(true)` replaces setting `loading` on the element from an `actionCallback`.
 - The close button and the Escape key send the dismiss action (or the `customDismissAction`) even when no button has the `dismiss` value. Before, the close button did nothing then.
 - An action's new `form` option makes its button submit a form in the content: e.g. `{ text: 'Save', value: 'save', form: 'book-form' }`. The action is sent once the form is valid, with its values as `e.data.formData`.

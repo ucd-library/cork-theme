@@ -43,7 +43,9 @@ export default [
 ];
 ```
 
-Or name them, e.g. in a Dockerfile after `npm ci`: `RUN npx cork-icon download fontawesome-7.0-solid ucdlib-core`.
+Or name them, e.g. in a Dockerfile after `npm ci`: `RUN npx cork-icon download fontawesome-7.0-solid ucdlib-core`. Name them, too, in a postinstall if the app's Dockerfile runs `npm install` before copying the source: `--from` can't read a file that isn't there yet, and the install fails.
+
+Apps that only send icons with the page, with `preload()` and no icon API, need the download too: `preload()` reads the same iconsets.
 
 Remove any `allowScripts` entry for `@ucd-lib/cork-icon` from the app's `package.json`.
 

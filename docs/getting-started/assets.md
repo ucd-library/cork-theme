@@ -112,4 +112,4 @@ See [Self-hosting](bundles.md#self-hosting-and-ai-agent-pages).
 
 See the [assets utils](/utils/assets) for every function and its options.
 
-An app that compiles cork-theme's Sass itself, rather than using the built stylesheets, works differently: its compiled CSS loads images from a relative `../images/` folder. See the [upgrade guide's Images and Fonts](../upgrade-guides/initial-cork-theme-upgrade/images-and-fonts.md#building-the-sass-yourself).
+An app that compiles cork-theme's Sass itself, rather than using the built stylesheets, works differently: its compiled CSS loads images from a relative `../images/` folder. See [Compiling the Sass Yourself](sass.md#images-and-fonts).

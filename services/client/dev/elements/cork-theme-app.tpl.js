@@ -43,6 +43,7 @@ function renderHeader(){
             <li><a href='/getting-started/bundles'>Without a Build</a></li>
             <li><a href='/getting-started/assets'>Images and Fonts</a></li>
             <li><a href='/getting-started/icons'>Icons</a></li>
+            <li><a href='/getting-started/sass'>Compiling the Sass</a></li>
             <li><a href='/upgrade-guides'>Upgrade Guides</a></li>
           </ul>
         </li>

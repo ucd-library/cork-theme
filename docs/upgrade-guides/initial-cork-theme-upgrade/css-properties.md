@@ -7,6 +7,8 @@
 1. Update the import path:
    - Old: `@ucd-lib/theme-sass/css-properties.css`
    - New: `@ucd-lib/cork-theme/styles/css/css-properties.css`
+
+   If the app also loads `style-ucdlib.css`, remove this import instead: `style-ucdlib.css` now includes every property (see [Stylesheets](stylesheets.md)). Keep it only where the properties are needed without the global stylesheet.
 2. Properties are now defined on `:root` instead of `html`. `:root` is more specific than `html`, so any app that overrides these properties on `html` must move those overrides to `:root`, or they will be ignored.
 3. Rename every property in [Renamed](#renamed).
 4. Replace every property in [Removed](#removed).

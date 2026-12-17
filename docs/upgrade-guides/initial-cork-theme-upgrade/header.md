@@ -71,6 +71,10 @@ For your own slotted element:
   this.dispatchEvent(new CustomEvent('cork-nav-tray-close-request', { bubbles: true, composed: true }));
   ```
 
+### Showing a component only to some users
+
+`cork-header` builds its toggles from the components it contains, and doesn't look at `hidden`: a hidden component still gets a toggle. Leave the component out of the markup instead, e.g. `` ${this.isManager ? html`<cork-quick-links>…</cork-quick-links>` : ''} ``. The header notices components added or removed later, and adds or removes their toggles.
+
 ### Attributes and properties
 
 | Old | New |
@@ -456,4 +460,18 @@ Find them with:
 grep -rnE -A10 "<ucdlib-branding-bar" src
 ```
 
-Buttons that run code rather than navigate, e.g. logging out or renewing a session, work in `cork-nav-icons` and the nav as `<button>`s; see [Nav Markup](nav-markup.md).
+Buttons that run code rather than navigate, e.g. logging out or renewing a session, work in `cork-nav-icons` and the nav as `<button>`s. A click on the rendered button reaches yours, so its listeners run (see [Nav Markup](nav-markup.md#links-and-buttons)):
+
+```js
+html`
+  <cork-header>
+    <cork-branding-bar site-name="Reference Statistics"></cork-branding-bar>
+    <cork-nav-icons>
+      <button @click=${this._onLogoutClick}><cork-icon icon="fas.right-from-bracket"></cork-icon>Log out</button>
+    </cork-nav-icons>
+    <cork-primary-nav>…</cork-primary-nav>
+  </cork-header>
+`
+```
+
+A header has one quick links tray: the first `cork-quick-links` it finds. To keep secondary links apart from another set, e.g. admin links, put one set in the main nav instead.

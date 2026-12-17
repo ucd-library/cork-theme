@@ -1,6 +1,6 @@
 # Stylesheets
 
-The compiled stylesheets moved from the root of `@ucd-lib/theme-sass` to `styles/css/` in `@ucd-lib/cork-theme`.
+The compiled stylesheets moved from the root of `@ucd-lib/theme-sass` to `styles/css/` in `@ucd-lib/cork-theme`. An app that compiled the old package's Sass itself, rather than using its CSS, should see [Compiling the Sass Yourself](../../getting-started/sass.md).
 
 ## Steps
 

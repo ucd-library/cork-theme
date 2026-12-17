@@ -31,6 +31,8 @@ grep -rhoE --exclude-dir=node_modules "<(ucd-theme|ucdlib)-[a-z-]+" . | sort | u
 
 Also note the versions of `@ucd-lib/cork-app-utils`, `cork-app-state`, `cork-icon`, `cork-app-build` and `spa-router-middleware` in `package.json`, and how the app loads its styles, fonts and images.
 
+**Does the app compile the theme's Sass?** Look for `.scss` files that `@use` or `@import` `@ucd-lib/theme-sass`, and for `sass` or `sass-loader` in `package.json` or the build config. If it does, **ask the user whether to keep a Sass build** before planning around it. Most apps are better off with cork-theme's built stylesheet and Lit modules, which need no Sass build. A Sass build is only worth keeping to change campus's Sass variables, or to build part of the stylesheet. It also loses the theme's embedded images and image properties, and its changes don't reach inside the `cork-*` elements. Say which of those the app seems to rely on, recommend one, and point to `getting-started/sass.md`. If they keep it, follow that page; if not, replace the Sass with the built stylesheet (the Stylesheets and Lit Styles topics) and remove the Sass tooling only if nothing else in the app uses it, e.g. the app's own `.scss`.
+
 Map what you found to the guide's topics, and **show the user the plan before changing anything**: the topics that apply, in order, the files each touches, and anything the guides don't cover.
 
 ## 2. Work through the topics
@@ -40,7 +42,7 @@ In the order the guide lists them. For each:
 2. Make its changes everywhere the survey found them. Use the page's search terms to be sure you got them all.
 3. Build the app (the project's dev or dist build). Fix what broke before moving on.
 
-Packages: install `@ucd-lib/cork-theme` and update the cork packages as their topics say, at the start. Remove `@ucd-lib/theme-elements` and `@ucd-lib/theme-sass` only at the end, once nothing references them.
+Packages: install `@ucd-lib/cork-theme` at the start. Bring every cork package up to the versions the guides describe, even where cork-theme would accept an older one, e.g. cork-app-state 4.0 (cork-theme also accepts 3.x): the guides, docs and skills assume them, and a later upgrade would mean a second pass through the same files. Update each other cork package in its own topic, so one change breaks at a time; if updating one breaks the build before its topic (e.g. cork-app-build's new webpack configs), do that topic next. Remove `@ucd-lib/theme-elements` and `@ucd-lib/theme-sass` only at the end, once nothing references them.
 
 Things the guides say aren't moving (e.g. `BreakPointsController`) or that have no replacement yet: follow what the guide says to use instead; if it says nothing, stop and ask the user rather than inventing a replacement.
 

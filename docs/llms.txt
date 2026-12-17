@@ -14,6 +14,7 @@
 - [Without a Build: Prebuilt Bundles](/docs/getting-started/bundles.md)
 - [Icons](/docs/getting-started/icons.md)
 - [Getting Started](/docs/getting-started/readme.md)
+- [Compiling the Sass Yourself](/docs/getting-started/sass.md)
 
 ## Styles (campus markup)
 

@@ -23,7 +23,7 @@ The exports (`baseColors`, `blueTints`, `goldTints`, `blackTints`, `categoryBran
 - Each `categoryBrands` entry has two new fields, from campus's category brand definitions:
   - `contrast`: the color to use for text on the brand color
   - `brandTextOnWhite`: whether the brand color is readable as text on white
-- New brands: `primary50`, `secondary50`, `centennialWalkGray`.
+- New brands: `primary50`, `secondary50`, `centennialWalkGray`. They appear in anything the app builds from `categoryBrands`, e.g. a color picker; filter them out if the app's users shouldn't choose them.
 
 ## Recommended
 
