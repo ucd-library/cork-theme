@@ -32,6 +32,7 @@ import './pages/cork-theme-page-controllers-single.js';
 import './pages/cork-theme-page-extensions-single.js';
 import './pages/cork-theme-page-home.js';
 import './pages/cork-theme-page-getting-started.js';
+import './pages/cork-theme-page-search.js';
 import './pages/cork-theme-page-upgrade-guides.js';
 import './pages/cork-theme-page-styles.js';
 
@@ -95,6 +96,16 @@ export default class CorkThemeApp extends Mixin(LitElement)
     // }
 
     this.page = page;
+  }
+
+  /**
+   * @description Listener for the header's search form: shows the search page, with the results for the search text. The form
+   * asks the header to close its tray.
+   * @param {CustomEvent} e - cork-search, with detail.query.
+   */
+  _onHeaderSearch(e) {
+    const q = e.detail.query.trim();
+    this.AppStateModel.setLocation(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
   }
 
   /**

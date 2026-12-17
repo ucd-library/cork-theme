@@ -5,6 +5,8 @@ import {logReqMiddleware} from '@ucd-lib/logger';
 import assetRoutes from './controllers/assets.js';
 import bundleRoutes from './controllers/bundles.js';
 import docsRoutes from './controllers/docs.js';
+import searchRoutes from './controllers/search.js';
+import searchIndex from './lib/search-index.js';
 import staticRoutes from './controllers/static.js';
 import config from './dev/lib/config.js';
 import logger from './dev/lib/logger.js';
@@ -38,10 +40,13 @@ app.use(contextMiddleware);
 app.use(assetRoutes);
 app.use(bundleRoutes);
 app.use(docsRoutes);
+app.use(searchRoutes);
 app.use('/icon', iconApiMiddleware({iconsets}));
 // after /icon, which registers the iconsets that staticRoutes() preloads
 app.use(staticRoutes());
 
 app.listen(config.app.containerPort, () => {
   config.logSummary('Server started');
+  // in the background: the site works while the docs are indexed, and without Elasticsearch
+  searchIndex.build();
 });

@@ -13,6 +13,12 @@ class Config {
       bundleVersion: (new Date()).toISOString(),
       // corkBuildVersion: corkBuild.version
     }
+
+    // The docs search index (see lib/search-index.js). Elasticsearch is internal: the compose service, not published.
+    this.elasticsearch = {
+      url: this.getEnv('ELASTICSEARCH_URL', 'http://elasticsearch:9200'),
+      index: this.getEnv('ELASTICSEARCH_INDEX', 'cork-theme-docs')
+    }
     // if ( !this.app.isDevEnv && corkBuild.tag ) {
     //   this.app.bundleVersion = corkBuild.tag;
     // }

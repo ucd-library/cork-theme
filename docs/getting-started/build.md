@@ -304,7 +304,7 @@ customElements.define('reading-room-app', ReadingRoomApp);
 
 A few things to know:
 
-- **`MainDomElementMixin`** renders the element into the page rather than a shadow root, so the global stylesheet reaches its markup. Use it for the main element and pages. Smaller, self-contained elements can use a shadow root, and import the stylesheet partials they need as Lit styles, e.g. `@ucd-lib/cork-theme/styles/js/2_base_class/_buttons.css.js`.
+- **`MainDomElementMixin`** renders the element into the page rather than a shadow root, so the global stylesheet reaches its markup. Use it for the main element and pages. Its own styles apply to the whole page, so use its tag name instead of `:host`, and start every rule with it, e.g. `reading-room-home .summary`. Smaller, self-contained elements can use a shadow root, and import the stylesheet partials they need as Lit styles, e.g. `@ucd-lib/cork-theme/styles/js/2_base_class/_buttons.css.js`.
 - **Import each element you use** by its folder, e.g. `@ucd-lib/cork-theme/elements/cork-header`, so the bundle holds only those. The [Elements](/elements) pages list them.
 - **`Registry.ready()`** goes after the models are imported, so models that use each other can find them.
 

@@ -6,6 +6,7 @@ import { highlightExtension } from '../lib/prism.js';
 
 import '@ucd-lib/cork-theme/elements/cork-markdown';
 import '../elements/components/cork-theme-code-example.js';
+import { DOC_ROUTES } from '../lib/doc-routes.js';
 
 // localStorage key for the show or hide all examples choice, so examples open (or not) on every docs page the same way
 const SHOW_EXAMPLES_KEY = 'cork-theme-docs-show-examples';
@@ -43,35 +44,6 @@ const previewRenderExtension = {
   }
 };
 
-/**
- * @description App routes for docs, as [pattern, replacement] pairs, checked in order against a doc's path from the docs root (e.g. '/reference/elements/cork-header.md').
- * Links to a doc that matches no pattern are rendered as plain text. Add a pair here when a route is added for more docs.
- * @type {Array<[RegExp, String]>}
- */
-const DOC_ROUTES = [
-  [/^\/reference\/elements\/([^/]+)\.md$/, '/elements/$1'],
-  [/^\/reference\/utils\/([^/]+)\/readme\.md$/, '/utils/$1'],
-  [/^\/reference\/utils\/controllers\/([^/]+)\.md$/, '/utils/controllers/$1'],
-  [/^\/reference\/utils\/([^/]+)\.md$/, '/utils/$1'],
-  // Getting Started guides: the section's readme.md is its index
-  [/^\/getting-started\/readme\.md$/, '/getting-started'],
-  [/^\/getting-started\/([^/]+)\.md$/, '/getting-started/$1'],
-  // Styles: the index, and each category's pages
-  [/^\/styles\/readme\.md$/, '/styles'],
-  [/^\/styles\/([^/]+)\/([^/]+)\.md$/, '/styles/$1/$2'],
-  // Upgrade guides: the list of guides, each guide's index (its readme.md), and its topics
-  [/^\/upgrade-guides\/readme\.md$/, '/upgrade-guides'],
-  [/^\/upgrade-guides\/([^/]+)\/readme\.md$/, '/upgrade-guides/$1'],
-  [/^\/upgrade-guides\/([^/]+)\/([^/]+)\.md$/, '/upgrade-guides/$1/$2'],
-  // Extensions (see package-tools docs extensions): the generated index, guides and reference pages, and cork-theme's own notes,
-  // whose readme.md is shown on the index
-  [/^\/reference\/extensions\/([^/]+)\/readme\.md$/, '/extensions/$1'],
-  // an extension's element is shown with cork-theme's, at /elements/<tag>
-  [/^\/reference\/extensions\/[^/]+\/elements\/([^/]+)\.md$/, '/elements/$1'],
-  [/^\/reference\/extensions\/([^/]+)\/(.+)\.md$/, '/extensions/$1/$2'],
-  [/^\/extensions\/([^/]+)\/readme\.md$/, '/extensions/$1'],
-  [/^\/extensions\/([^/]+)\/(.+)\.md$/, '/extensions/$1/notes/$2']
-];
 
 // cache key for _markedOptions when no options are given
 const NO_MARKED_OPTIONS = {};

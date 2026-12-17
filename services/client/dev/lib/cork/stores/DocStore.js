@@ -7,7 +7,8 @@ class DocStore extends BaseStore {
     super();
 
     this.data = {
-      get: new LruStore({name: 'doc.get'})
+      get: new LruStore({name: 'doc.get'}),
+      search: new LruStore({name: 'doc.search'})
     };
     this.events = {};
   }

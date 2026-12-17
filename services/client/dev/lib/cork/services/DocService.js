@@ -49,6 +49,42 @@ class DocService extends BaseService {
     return store.get(id);
   }
 
+  /**
+   * @description Searches the docs, with the docs search API (/api/search).
+   * @param {Object} query - The search.
+   * @param {String} query.q - The search text. Empty lists every page.
+   * @param {String[]} query.section - Only pages in these sections, e.g. ['styles'].
+   * @param {Number} query.page - Page of results, from 1.
+   * @param {Number} query.perPage - Results per page.
+   * @returns {Promise<object>} Store state object for the request. Its payload: { total, results, facets, ... }.
+   */
+  async search(query={}){
+    const params = new URLSearchParams();
+    if ( query.q ) params.set('q', query.q);
+    for ( const section of [].concat(query.section || []) ) params.append('section', section);
+    if ( query.page ) params.set('page', query.page);
+    if ( query.perPage ) params.set('perPage', query.perPage);
+    const qs = params.toString();
+
+    const ido = { action: 'search', path: qs };
+    const id = payload.getKey(ido);
+    const store = this.store.data.search;
+
+    await this.checkRequesting(
+      id, store,
+      () => this.request({
+        url : `/api/search${qs ? '?' + qs : ''}`,
+        checkCached : () => store.get(id),
+        onUpdate : resp => this.store.set(
+          payload.generate(ido, resp),
+          store
+        )
+      })
+    );
+
+    return store.get(id);
+  }
+
 }
 
 const service = new DocService();

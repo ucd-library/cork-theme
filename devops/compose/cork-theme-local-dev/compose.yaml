@@ -18,3 +18,11 @@ services:
       - /services/node_modules
     ports:
       - ${APP_HOST_PORT:-3000}:${APP_CONTAINER_PORT:-3000}
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.8
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      # don't refuse to index when a dev machine's disk is nearly full
+      cluster.routing.allocation.disk.threshold_enabled: "false"

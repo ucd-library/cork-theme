@@ -6,7 +6,7 @@ import { html, css } from 'lit';
  */
 export function styles() {
   const elementStyles = css`
-    :host {
+    cork-theme-page-upgrade-guides {
       display: block;
     }
   `;

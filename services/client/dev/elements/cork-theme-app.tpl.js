@@ -16,6 +16,7 @@ return html`
   <main class="l-main">
     <cork-pages selected=${this.page} attr-for-selected='page-id' fallback-selection='home'>
       <cork-theme-page-home page-id="home"></cork-theme-page-home>
+      <cork-theme-page-search page-id="search"></cork-theme-page-search>
       <cork-theme-page-getting-started page-id="getting-started"></cork-theme-page-getting-started>
       <cork-theme-page-upgrade-guides page-id="upgrade-guides"></cork-theme-page-upgrade-guides>
       <cork-theme-page-styles page-id="styles"></cork-theme-page-styles>
@@ -147,6 +148,11 @@ function renderHeader(){
       <a href="/extensions/cork-app-build">Cork App Build</a>
       <a href="/extensions/spa-router-middleware">SPA Middleware</a>
     </cork-quick-links>
+    <cork-search-form
+      placeholder="Search the docs"
+      label-text="Search the docs"
+      @cork-search=${e => this._onHeaderSearch(e)}>
+    </cork-search-form>
     <cork-branding-bar slogan="Cork Theme"></cork-branding-bar>
   </cork-header>
   `;

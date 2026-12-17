@@ -18,6 +18,7 @@ Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and g
 
 - [Local Development](#local-development)
   - [Starting Local Dev Environment](#starting-local-dev-environment)
+  - [Docs Search](#docs-search)
   - [Merging Campus (IET) Styles](#merging-campus-iet-styles)
     - [1. Check for updates](#1-check-for-updates)
     - [2. Read the report](#2-read-the-report)
@@ -55,7 +56,7 @@ Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and g
 
 todo: init local dev script.
 
-The local development environment is managed via a single docker compose service, which runs the web application along with all CLI scripts. First, start this service:
+The local development environment is managed via docker compose: an `app` service, which runs the web application along with all CLI scripts, and an `elasticsearch` service for the docs search (see [Docs Search](#docs-search)). First, start them:
 
 ```bash
 cd ./devops/compose/cork-theme-local-dev
@@ -68,6 +69,15 @@ Now, you can:
 - Run npm commands in the container with `./devops/cmds/run-npm.sh`, e.g. `./devops/cmds/run-npm.sh install`. Install packages this way, not on your machine: the container keeps its own `node_modules`, separate from the host's.
 
   There is a single `services/package.json` for both the published `@ucd-lib/cork-theme` package and the local tooling (docs site, CLI, build). Only packages the published code needs at runtime go in `dependencies`, since apps that install cork-theme get those too. Everything else is a dev dependency: install it with `--save-dev`, e.g. `./devops/cmds/run-npm.sh install --save-dev some-package`.
+
+### Docs Search
+
+The docs site's search (the header's search tray, the `/search` page, and `GET /api/search`) is backed by an internal Elasticsearch index of the docs.
+
+- **The index** (`services/client/lib/search-index.js`) is built when the web app starts, from every docs page that has a page on the site. It's named after a hash of the docs, so a restart with unchanged docs reuses it. After editing the docs, restart the web app to reindex.
+- **The API** (`services/client/controllers/search.js`): `GET /api/search?q=<text>&section=<value>&page=1&perPage=10`. `section` filters by a part of the docs (`getting-started`, `styles`, `elements`, `utils`, `extensions`, `upgrade-guides`), and can be repeated; the response's `facets` count every section.
+- **Without Elasticsearch,** the site works as before: the search API returns 503, and the search page says search isn't available.
+- **Production** needs an Elasticsearch service too, reachable at `http://elasticsearch:9200`, or set `ELASTICSEARCH_URL` (and `ELASTICSEARCH_INDEX` for the index's name, default `cork-theme-docs`). It only needs enough memory for a small single-node index; security can stay off as long as it isn't exposed outside the cluster.
 
 ### Merging Campus (IET) Styles
 

@@ -46,6 +46,7 @@ Everything runs in the local dev container (`cork-theme-local-dev-app-1`); see t
   - **Details go in the tags.** Behavior a property controls, including the default behavior it turns off, is described in that property's tag, not the description. The description says what the element is.
   - No `@import` tags.
 - **Elements:** follow an existing element's shape (e.g. `cork-collapse`): a static `define(tagName)` that skips if already defined, `render`/`styles` from the `.tpl.js`, campus partials imported as `css.js` modules (`@ucd-lib/cork-theme/styles/js/<dir>/_<partial>.css.js`).
+- **Light DOM elements** (`MainDomElementMixin`, e.g. the docs site's pages): their styles are added as a style tag inside the element, so `:host` doesn't match anything. Use the tag name, and start every rule with it, e.g. `cork-theme-page-search .search-result__summary`, since the styles apply to the whole page.
 - **Controllers** (`utils/controllers`) for elements used a few times on a page. For elements used many times (e.g. icons), use a shared singleton (one IntersectionObserver for all instances), not a controller per instance.
 - **No console warnings for accessibility problems**, e.g. a missing label. Support the accessible markup well, document it, and leave detection to accessibility tools.
 - **Colors:** brand CSS variables only (`var(--ucd-blue)`, `var(--black-20)`, ...), never hex values. See `docs/styles/foundations/colors.md`.
