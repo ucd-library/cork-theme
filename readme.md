@@ -425,5 +425,4 @@ Build and deploy the docs site's image. The image build will download every vers
 
 - [Upsteam SASS](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/redesign/)
 - [Patternlab](http://dev.webstyleguide.ucdavis.edu/redesign/)
-- [skills](https://www.skills.sh/)
-- [cloudflare skills example](https://github.com/cloudflare/security-audit-skill/tree/main)
+- [AI Skills](https://www.skills.sh/)

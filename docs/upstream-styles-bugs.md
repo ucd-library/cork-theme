@@ -32,6 +32,7 @@ Where the styles docs work around a bug, the entry says how.
 | When a `list--pipe` row wraps, the line before the break ends with a dangling separator | Lists | Open | Noted on [Lists](styles/content/lists.md) |
 | Category marker text (`vm-teaser__cat-marker`) isn't brand colored; only the dot is | Cards and teasers | Open | Documented on [Cards and Teasers](styles/content/cards-and-teasers.md) |
 | `category-brand--<name>` on the page title section doesn't color the title | Taxonomy term page | Open | Noted on [Taxonomy Term](styles/pages/taxonomy-term.md) |
+| When a deeper submenu opens, the parent's `nav-drill__submenu-wrapper` is only moved out of view with `transform`, so its links and toggles can still be reached with Tab and are still exposed to screen readers. This happens below 1000px, in the 2-column layout (1000–1199px) and in the 3-column layout (1200px and up). `cork-primary-nav` (NavController) has the same problem | Nav drill | Open | Not documented |
 
 ## Markup and sample data
 

@@ -1,0 +1,15 @@
+{
+  "registry" : "us-west1-docker.pkg.dev/digital-ucdavis-edu/pub",
+
+  "images" : {
+    "cork-theme" : {
+      "contextPath" : ".",
+      "dockerfile": "./services/Dockerfile",
+      "options" : {
+        "secret" : [
+          "id=google_key,env=CORK_THEME_SERVICE_ACCOUNT_KEY"
+        ]
+      }
+    }
+  }
+}

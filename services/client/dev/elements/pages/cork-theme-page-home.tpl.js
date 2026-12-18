@@ -26,6 +26,10 @@ const GET_STARTED = [
   '    <a href="/about">About</a>',
   '  </cork-primary-nav>',
   '</cork-header>',
+  '```',
+  'Pass off work to your AI Assistant with:',
+  '```bash',
+  'npx skills add ucd-library/cork-theme',
   '```'
 ].join('\n');
 

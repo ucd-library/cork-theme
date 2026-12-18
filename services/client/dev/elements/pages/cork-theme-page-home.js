@@ -41,12 +41,12 @@ export default class CorkThemePageHome extends Mixin(LitElement)
       },
       {
         title: 'Platform Agnostic',
-        description: 'Standard web components work in any app, whatever the framework or server: Lit, React, Wordpress, or a plain HTML page. Add the stylesheet and script, and the markup does the rest.',
+        description: 'Standard web components work in any app, whatever the framework or server: Lit, React, Wordpress, or a plain HTML page. Add the script, and the markup does the rest.',
         icon: 'fas.laptop-code'
       },
       {
         title: 'AI Agent Support',
-        description: 'Every element, controller and utility is documented, with examples, in reference docs generated from the source. Your AI assistant can read how things really work rather than guessing.',
+        description: 'Every element, controller, style, and utility is documented, with examples, in reference docs generated from the source. Your AI assistant can read how things really work rather than guessing.',
         icon: 'fas.robot'
       },
       {
