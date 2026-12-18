@@ -1,4 +1,4 @@
-// import corkBuild from './corkBuild.js';
+import { readBuildInfo } from '@ucd-lib/spa-router-middleware/build-info';
 import logger from './logger.js';
 
 class Config {
@@ -9,9 +9,7 @@ class Config {
       containerPort: this.getEnv('APP_CONTAINER_PORT', 3000),
       bundleName: this.getEnv('APP_BUNDLE_NAME', 'cork-theme-app.js'),
       loggerName: this.getEnv('APP_LOGGER_NAME', 'cork-theme-app'),
-      isDevEnv: this.getEnv('APP_ENV') === 'dev',
-      bundleVersion: (new Date()).toISOString(),
-      // corkBuildVersion: corkBuild.version
+      isDevEnv: this.getEnv('APP_ENV') === 'dev'
     }
 
     // The docs search index (see lib/search-index.js). Elasticsearch is internal: the compose service, not published.
@@ -19,20 +17,19 @@ class Config {
       url: this.getEnv('ELASTICSEARCH_URL', 'http://elasticsearch:9200'),
       index: this.getEnv('ELASTICSEARCH_INDEX', 'cork-theme-docs')
     }
-    // if ( !this.app.isDevEnv && corkBuild.tag ) {
-    //   this.app.bundleVersion = corkBuild.tag;
-    // }
   }
 
   /**
-   * @description Log a summary of certain config values. 
+   * @description Log a summary of certain config values, and the build (from cork-kube's build info, if the image has it).
+   * @param {String} msg - The log message. Default: 'Config Summary'.
    */
   logSummary(msg='Config Summary') {
+    const build = readBuildInfo('cork-theme');
     const details = {
       app: {
         isDevEnv: this.app.isDevEnv,
-        // corkBuildVersion: this.app.corkBuildVersion,
-        containerPort: this.app.containerPort
+        containerPort: this.app.containerPort,
+        build: build ? { version: build.tag || build.branch, commit: build.commit } : null
       }
     }
     logger.info(msg, details);

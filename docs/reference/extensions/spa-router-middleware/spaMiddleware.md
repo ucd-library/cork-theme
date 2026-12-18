@@ -23,9 +23,10 @@ Paths are relative to where the router is added, so app.use('/books', spaMiddlew
 Only GET and HEAD requests get the app; other methods go on to the next route, as if it weren't there.
 
 The HTML file is read on each request, so changes to it show without a restart. These placeholders in it are filled in:
-- {{config}}: a script setting window.APP_CONFIG to what getConfig gives, if set;
+- {{config}}: a script setting window.APP_CONFIG to what getConfig gives, and the build info, if either is set;
 - {{loader}}: the full-site loader, if loader is set (see getLoader);
-- {{key}}: for each key that template gives, its value. A template value replaces the loader too, if it has the key 'loader'.
+- {{key}}: for each key that template gives, its value. A template value replaces the loader too, if it has the key 'loader';
+- {{assetVersion}}: the asset version, if assetVersion is set. Filled in last, so it works inside template values too.
 
 Other placeholders are left as they are. In getConfig and template, req.path is relative to the route that matched, as
 with any Express middleware, so use req.originalUrl for the whole path.
@@ -46,6 +47,14 @@ with any Express middleware, so use req.originalUrl for the whole path.
 | `config.loader` | `Boolean\|String` | Fill {{loader}} with a full-site loader, shown until the app hides it: its name (see loaders), or true for the default one, 'library-logo'. An unknown name throws. |
 | `config.getConfig` | `Function` | Gives the data for {{config}}, which is written to the page as window.APP_CONFIG, e.g. the logged-in user. Called with (req, res, next) on each request: return the data (or a promise of it), or pass it to next. The data is escaped, so values with '&lt;/script>' can't end the script. |
 | `config.template` | `Function` | Gives values for other placeholders, as an object, e.g. { title: 'Books' } for {{title}}. Called with (req, res, next) on each request: return the object (or a promise of it), or pass it to next. Values are inserted as given, as HTML, so escape anything from users. |
+| `config.buildInfo` | `String\|Object` | Sends the build info cork-kube writes into the image (see readBuildInfo) to the browser, as APP_CONFIG.buildInfo: the image's name, e.g. 'cork-theme' for /cork-build-info/cork-theme.json, or an object of options. Only the named fields are sent, never the whole file, so anything else in it, now or added later, stays on the server. The file is read once, when the router is made. Without the file, e.g. in local development, APP_CONFIG.buildInfo is null. Server side, res.locals.buildInfo is the whole file, for getConfig and template. |
+| `config.buildInfo.name` | `String` | The image's name. |
+| `config.buildInfo.dir` | `String` | The folder. Default: '/cork-build-info'. |
+| `config.buildInfo.configKey` | `String` | The APP_CONFIG key. Default: 'buildInfo'. A key getConfig sets itself is kept. |
+| `config.buildInfo.fields` | `String[]` | The fields to send. Default: ['name', 'tag', 'branch', 'commit', 'commitTime']. commitTime is the file's date, which is the commit's time, not the build time. Others are sent under their names in the file. |
+| `config.assetVersion` | `Object` | A version for the app's asset URLs, for cache busting, e.g. /js/app.js?v={{assetVersion}}. It's the first of: the request time, with requestTime; a hash of files' contents (see hashFiles), taken when the router is made; the build info's commit; the time the router was made. Fills {{assetVersion}}, and is res.locals.assetVersion for getConfig and template. |
+| `config.assetVersion.files` | `String[]` | Files to hash, e.g. the app's bundle. It changes exactly when they do. |
+| `config.assetVersion.requestTime` | `Boolean` | Use the request's time instead, e.g. in development, where the bundle is rebuilt without a restart. Default: false. |
 | `config.app` | `Object` | The Express app, to add the router to it straight away, as before 1.0. Not needed with app.use. |
 
 **Returns:** `Object` - The Express router.
@@ -137,6 +146,36 @@ app.use(spaMiddleware({
   template: () => ({
     title: 'The Wodehouse Collection',
     bundle: `<script src="/js/app.js?v=${config.version}" defer></script>`
+  })
+}));
+```
+
+**Build info from cork-kube, and an asset version**
+
+```js
+const isDev = process.env.APP_ENV === 'dev';
+
+app.use(spaMiddleware({
+  htmlFile: path.join(publicDir, 'index.html'),
+  isRoot: true,
+  appRoutes: ['book', 'author'],
+  static: { dir: publicDir },
+
+  // reads /cork-build-info/reading-room.json, and sends only
+  // APP_CONFIG.buildInfo = { name, tag, branch, commit, commitTime }
+  buildInfo: 'reading-room',
+  // or, choosing the fields: buildInfo: { name: 'reading-room', fields: ['tag', 'commit'] }
+
+  // a short hash of the bundle, taken at startup. In development, the request time instead
+  assetVersion: {
+    files: [path.join(publicDir, 'js/dist/reading-room.js')],
+    requestTime: isDev
+  },
+
+  template: () => ({
+    title: 'The Wodehouse Collection',
+    // {{assetVersion}} is filled in after the template's values, so it works here
+    bundle: `<script src="/js/${isDev ? 'dev' : 'dist'}/reading-room.js?v={{assetVersion}}" defer></script>`
   })
 }));
 ```

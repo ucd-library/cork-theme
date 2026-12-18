@@ -141,6 +141,7 @@
 - [iconsets](/docs/reference/extensions/cork-icon/iconsets.md)
 - [preload](/docs/reference/extensions/cork-icon/preload.md)
 - [Cork Icon](/docs/reference/extensions/cork-icon/readme.md)
+- [buildInfo](/docs/reference/extensions/spa-router-middleware/buildInfo.md)
 - [SPA Router Middleware](/docs/reference/extensions/spa-router-middleware/guides/readme.md)
 - [loaders](/docs/reference/extensions/spa-router-middleware/loaders.md)
 - [SPA Router Middleware](/docs/reference/extensions/spa-router-middleware/readme.md)

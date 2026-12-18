@@ -75,6 +75,7 @@ Everything runs in the local dev container (`cork-theme-local-dev-app-1`); see t
 
 - **Generated:** `docs/reference/` (from JSDoc), `custom-elements.json`, `docs/llms.txt`. Don't edit them; regenerate with `docs run-all` (or `docs jsdoc <tag>`, `docs cem`).
 - **Util index pages:** a folder's intro text comes from a `@file` block at the top of its `index.js` (see the readme's [Markdown](readme.md#markdown)). An `@example` in that block replaces the import line the generator would otherwise write on the index page, e.g. in `utils/controllers/index.js`.
+- **File pages** (a split folder's file, or an extension's file) are headed by the symbol named after the file, or else its first symbol. A file of several equal functions, none named after it, needs a `@file` block, which becomes the page's intro, with a section per function (e.g. spa-router-middleware's `lib/buildInfo.js`).
 - **Written:** `docs/getting-started/`, `docs/styles/` (see the `campus-style-docs` skill), `docs/upgrade-guides/`, `docs/extensions/`.
 - **American spelling:** color, gray, center, catalog.
 - **Examples** use books and P. G. Wodehouse: "Right Ho, Jeeves", "Leave It to Psmith", Blandings Castle. Images are real photos from the Library's website (`https://library.ucdavis.edu/wp-content/uploads/...`), not made-up paths.

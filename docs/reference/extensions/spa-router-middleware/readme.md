@@ -20,5 +20,6 @@ npm install @ucd-lib/spa-router-middleware
 
 ## Reference
 
+- [buildInfo](buildInfo.md): Reads the build info that cork-kube writes into every image it builds, and versions assets for cache busting.
 - [loaders](loaders.md): The full-site loaders, by name, as HTML.
 - [spaMiddleware](spaMiddleware.md): Serves a single-page app's (SPA's) HTML file for each of its routes, so a page reload, or a link from another site, to e.g. /book/right-ho-jeeves gets the app instead of a 404.

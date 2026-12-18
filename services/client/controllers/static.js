@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * @description Makes the router that serves the client app (the SPA) for its routes, with its static assets from public/ (see
- * spa-router-middleware). Call it after iconApiMiddleware has registered the iconsets (in index.js), since the icons are
+ * spa-router-middleware), with cork-kube's build info and a versioned bundle URL. Call it after iconApiMiddleware has registered the iconsets (in index.js), since the icons are
  * preloaded once, here, and preload() only includes iconsets registered by then.
  * @returns {import('express').Router} The router.
  */
@@ -32,6 +32,11 @@ export default () => {
     },
     enable404 : false,
     loader : 'library-logo',
+    buildInfo : 'cork-theme',
+    assetVersion : {
+      files : [path.join(assetsDir, 'js/dist', config.app.bundleName)],
+      requestTime : config.app.isDevEnv
+    },
 
     getConfig : async (req, res, next) => {
       next({
@@ -41,9 +46,8 @@ export default () => {
     },
 
     template : (req, res, next) => {
-      const bundle = config.app.isDevEnv ?
-        `<script src='/js/dev/${config.app.bundleName}?v=${config.app.bundleVersion}' defer></script>` :
-        `<script src='/js/dist/${config.app.bundleName}?v=${config.app.bundleVersion}' defer></script>`;
+      const bundleDir = config.app.isDevEnv ? 'dev' : 'dist';
+      const bundle = `<script src='/js/${bundleDir}/${config.app.bundleName}?v={{assetVersion}}' defer></script>`;
       const siteIcon = `<link rel="icon" href="/img/site-icon.png">`;
       next({
         title: appTitle,

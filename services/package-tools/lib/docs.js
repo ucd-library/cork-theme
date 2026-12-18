@@ -301,6 +301,7 @@ class Docs {
     for ( const page of pages ) {
       page.symbols = [];
       for ( const file of page.files ) page.symbols.push(...await this._parseFile(file));
+      await this._readPageIntro(page);
     }
     pages = pages.filter(page => page.symbols.length);
 
@@ -391,6 +392,7 @@ class Docs {
     for ( const page of pages ) {
       page.symbols = [];
       for ( const file of page.files ) page.symbols.push(...await this._parseFile(file));
+      await this._readPageIntro(page);
     }
     this._themeLinksCache = this._buildLinks(pages);
     return this._themeLinksCache;
@@ -597,7 +599,8 @@ class Docs {
   /**
    * @description Lists what an extension's main entry exports by name, and where each comes from, by following its imports:
    * e.g. import Registry from './lib/Registry.js' with export { Registry } is { name: 'Registry', imported: 'default', file: 'lib/Registry.js' }.
-   * Handles default and named imports, export { ... } lists (with as), and export { ... } from.
+   * Handles default and named imports, export { ... } lists (with as), export { ... } from, and functions, classes and variables
+   * declared with export in the entry itself (their file is the entry's).
    * @param {Object} info - From _extensionInfo.
    * @param {Object} opts - Options.
    * @param {String} opts.file - Another entry file to read instead, e.g. './controllers/index.js' (see _packageExports).
@@ -633,6 +636,11 @@ class Docs {
         if ( spec ) out.push({ name: item.as, imported: item.from, file: spec.startsWith('.') ? relFile(spec) : null });
         else out.push({ name: item.as, imported: locals[item.from]?.imported ?? item.from, file: locals[item.from]?.file ?? null });
       }
+    }
+    // declared and exported in the entry itself, e.g. export function readBuildInfo() in a subpath entry's own file
+    const declared = /^export\s+(?:async\s+)?(?:function\*?|class|const|let|var)\s+([\w$]+)/gm;
+    for ( const [, name] of main.matchAll(declared) ) {
+      if ( !out.some(e => e.name === name) ) out.push({ name, imported: name, file: relFile(path.basename(mainPath)) });
     }
     return out;
   }
@@ -806,7 +814,7 @@ class Docs {
     out.push('## Reference', '');
     if ( !pages.length ) out.push('No documented exports yet.');
     for ( const page of pages ) {
-      const description = this._mainSymbol(page)?.doc.description || '';
+      const description = this._pageSummary(page);
       out.push(`- [${page.name}](${page.dest.slice(`extensions/${ext.slug}/`.length)}): ${this._escape(this._firstSentence(description))}`);
     }
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
@@ -835,6 +843,7 @@ class Docs {
     for ( const page of pages ) {
       page.symbols = [];
       for ( const file of page.files ) page.symbols.push(...await this._parseFile(file));
+      await this._readPageIntro(page);
     }
 
     this._links = this._buildLinks(pages);
@@ -907,6 +916,8 @@ class Docs {
         const names = [page.name, main.name].filter((name, i, all) => all.indexOf(name) === i);
         names.forEach(name => links[name] = { dest: page.dest, anchor: '' });
         addMembers(names, main, page.dest);
+      } else if ( page.intro ) {
+        links[page.name] = { dest: page.dest, anchor: '' };
       }
       if ( page.kind === 'element' ) continue;
       for ( const symbol of page.symbols ) {
@@ -940,14 +951,39 @@ class Docs {
 
   /**
    * @description A page's main symbol, which its page is headed by: an element's class, or the symbol named after a split folder file
-   * (else its first symbol that isn't a typedef). Null for a util folder page, which has no main symbol.
+   * or extension file (else its first symbol that isn't a typedef). Null for a util folder page, and for a file page with an @file intro
+   * (see _readPageIntro), which has no main symbol: each of its symbols gets its own section.
    * @param {Object} page - A page from _listPages, with its symbols.
    * @returns {Object|null}
    */
   _mainSymbol(page) {
     if ( page.kind === 'element' ) return page.symbols.find(symbol => symbol.kind === 'class') || null;
-    if ( page.kind !== 'util-file' ) return null;
+    if ( page.kind !== 'util-file' || page.intro?.lines.length ) return null;
     return page.symbols.find(symbol => symbol.name === page.name) || page.symbols.find(symbol => symbol.kind !== 'typedef') || null;
+  }
+
+  /**
+   * @description Reads a file page's @file block (see _fileIntro) into page.intro, for a split folder file or extension file. A file
+   * with several functions of equal standing, and none named after the file (e.g. spa-router-middleware's lib/buildInfo.js), uses one,
+   * so the page has an intro of its own rather than taking one function's description as the page's (see _mainSymbol).
+   * @param {Object} page - A page from _listPages or _buildExtension.
+   * @returns {Promise<Object|null>} page.intro: { lines, hasExamples, text }, or null if the page isn't a file page or has no block.
+   */
+  async _readPageIntro(page) {
+    page.intro = null;
+    if ( page.kind !== 'util-file' ) return null;
+    const intro = await this._fileIntro(page.files[0]);
+    if ( intro.lines.length ) page.intro = intro;
+    return page.intro;
+  }
+
+  /**
+   * @description The text a page is summarized by in lists, e.g. an extension's index: its main symbol's description, or its @file intro.
+   * @param {Object} page - A page, with its symbols (and intro, see _readPageIntro).
+   * @returns {String} The description, unescaped, or ''.
+   */
+  _pageSummary(page) {
+    return this._mainSymbol(page)?.doc.description || page.intro?.text || '';
   }
 
   /**
@@ -1297,7 +1333,8 @@ class Docs {
   /**
    * @description Renders a reference page.
    * - Element and split folder file pages are headed by the page name, with their main symbol's sections (see _mainSymbol) at level 2,
-   *   then any typedefs and other symbols.
+   *   then any typedefs and other symbols. A file page with an @file block (see _readPageIntro) has it as its intro, above its import
+   *   statements, and no main symbol.
    * - Util pages are headed by the capitalized page name (e.g. Assets), then an intro from the @file block in the folder's index.js, if any
    *   (see _fileIntro), and their import statements (see _importLines), unless the intro has examples. A util folder page then has a level 2 section per class,
    *   function, const, or typedef. Both get a table of contents (see _toc) above their first heading.
@@ -1327,7 +1364,7 @@ class Docs {
     if ( page.kind === 'element' ) {
       out.push(...body);
     } else {
-      const intro = page.kind === 'util' ? await this._fileIntro(path.join(UTILS_DIR, page.folder, 'index.js')) : { lines: [] };
+      const intro = page.kind === 'util' ? await this._fileIntro(path.join(UTILS_DIR, page.folder, 'index.js')) : (page.intro || { lines: [] });
       out.push(...intro.lines);
       const imports = intro.hasExamples ? [] : (page.imports || await this._importLines(page));
       if ( imports.length ) out.push('```js', ...imports, '```', '');
@@ -1353,7 +1390,7 @@ class Docs {
     const imports = intro.hasExamples ? [] : await this._importLines({ ...page, symbols: page.children.flatMap(child => child.symbols) });
     if ( imports.length ) out.push('```js', ...imports, '```', '');
     for ( const child of page.children ) {
-      const description = this._mainSymbol(child)?.doc.description || '';
+      const description = this._pageSummary(child);
       out.push(`- [${child.name}](${path.basename(child.dest)}): ${this._escape(this._firstSentence(description))}`);
     }
     return out.join('\n') + '\n';
@@ -1364,7 +1401,8 @@ class Docs {
    * its text, then any @example tags in the block, rendered as in other symbols but without an Examples heading.
    * Markdown and {@link} work as in other descriptions.
    * @param {String} file - Absolute path. A missing file is treated as having no block.
-   * @returns {Promise<Object>} lines (String[], markdown lines, empty if there's no block) and hasExamples (Boolean).
+   * @returns {Promise<Object>} lines (String[], markdown lines, empty if there's no block), hasExamples (Boolean), and text (the
+   * block's text, unescaped, or '').
    * A page skips its generated import statement when hasExamples, since the examples are expected to show the imports.
    */
   async _fileIntro(file) {
@@ -1382,9 +1420,9 @@ class Docs {
       if ( text ) out.push(this._escape(text), '');
       const examples = this._normalizeDoc(block).examples;
       out.push(...this._renderExamples(examples));
-      return { lines: out, hasExamples: examples.length > 0 };
+      return { lines: out, hasExamples: examples.length > 0, text };
     }
-    return { lines: [], hasExamples: false };
+    return { lines: [], hasExamples: false, text: '' };
   }
 
   /**
@@ -1613,7 +1651,7 @@ class Docs {
       }
       out.push(`- [${page.name}](${page.dest})`);
       page.children.forEach(child => {
-        const description = this._mainSymbol(child)?.doc.description || '';
+        const description = this._pageSummary(child);
         out.push(`  - [${child.name}](${child.dest}): ${this._escape(this._firstSentence(description))}`);
       });
     }

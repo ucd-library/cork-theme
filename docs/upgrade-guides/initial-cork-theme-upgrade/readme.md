@@ -14,7 +14,7 @@ Changes an app must make when moving from `@ucd-lib/theme-sass` and `@ucd-lib/th
 - [Nav Markup](nav-markup.md): the new markup for menus: nested `li` items, `data-nav` fields, `data-active`, and buttons.
 - [Breadcrumbs](breadcrumbs.md): a new decorative row of dots to add after each trail: `breadcrumbs__dots`
 - [Cork App State](cork-app-state.md): updating `@ucd-lib/cork-app-state` to 4.0. Do it as part of this upgrade, though cork-theme also accepts 3.x: its `app-state-update` now only fires when the app state changed, and it brings the controllers apps used to copy.
-- [SPA Router Middleware](spa-router-middleware.md): updating `@ucd-lib/spa-router-middleware` to 1.0, an ES module that now includes the full-site loader.
+- [SPA Router Middleware](spa-router-middleware.md): updating `@ucd-lib/spa-router-middleware` to 1.0, an ES module that now includes the full-site loader, and reads cork-kube's build info and versions the bundle, which apps did themselves.
 - [Cork App Build](cork-app-build.md): updating `@ucd-lib/cork-app-build` to 1.0, an ES module with new option names and a `BundleLoader` for code-split pages.
 - cork-app-utils: update to 6.7, which has no breaking changes. It adds `cork-app-modal` and `cork-app-toast`, which replace an app's own copies: see [Elements](elements.md#cork-app-modal).
 - [Cork Icon](cork-icon.md): updating `@ucd-lib/cork-icon` to 2.0, which uses cork-theme's styles, has accessible names for its icons and buttons, and leaves downloading iconsets to the app.

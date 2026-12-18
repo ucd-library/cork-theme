@@ -213,6 +213,8 @@ To add intro text to a util's page (e.g. `utils/mixins.md`), or a split folder's
 import AppStateController from './AppStateController.js';
 ```
 
+A page for a single file, i.e. a split folder's file or an extension's file, is usually headed by the symbol named after the file (e.g. `loaders` in `loaders.js`), or else its first one. If a file has several functions of equal standing, and none named after it, give it a `@file` block instead: its text becomes the page's intro, above the import line, and every function and constant gets its own section, e.g. spa-router-middleware's `lib/buildInfo.js`.
+
 The indexes, `docs/reference/readme.md` and `docs/reference/utils/controllers/readme.md`, are rebuilt every time.
 
 `docs run-all` also builds the extensions' pages (see [Extensions](#extensions)) and `docs/llms.txt`, an index of every markdown page with its URL on the docs site (served at `/llms.txt`), so a person or an AI agent can find any page from one file. Build them alone with `docs extensions` and `docs llms`.

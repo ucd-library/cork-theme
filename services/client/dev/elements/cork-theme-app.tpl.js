@@ -1,5 +1,7 @@
 import { html, css } from 'lit';
 
+import appConfig from '../lib/app-config.js';
+
 export function styles() {
   const elementStyles = css`
     cork-theme-app {
@@ -158,6 +160,23 @@ function renderHeader(){
   `;
 }
 
+/**
+ * @description Renders the footer's build lines, from the build info the server sends (APP_CONFIG.buildInfo, from cork-kube's
+ * build info file; see spa-router-middleware): when the code last changed (the commit's time), and the version (tag or branch,
+ * and commit). Nothing without build info, e.g. in an image cork-kube didn't build.
+ * @returns {TemplateResult|String}
+ */
+function renderBuildInfo(){
+  const info = appConfig.buildInfo;
+  if ( !info ) return '';
+  const commitTime = info.commitTime ? new Date(info.commitTime) : null;
+  const version = [info.tag || info.branch, info.commit ? `(${info.commit})` : ''].filter(Boolean).join(' ');
+  return html`
+    ${commitTime && !isNaN(commitTime) ? html`<li>Last site update: ${commitTime.toLocaleDateString('en-US', { dateStyle: 'long' })}</li>` : ''}
+    ${version ? html`<li>Version: ${version}</li>` : ''}
+  `;
+}
+
 function renderFooter(){
   return html`
     <footer class="footer dark-background">
@@ -217,8 +236,7 @@ function renderFooter(){
             <li><a href="https://www.universityofcalifornia.edu/">University of California</a></li>
           </ul>
           <ul class="uc-footer__list">
-            <li>Last site update: XYZ</li>
-            <li>Version: XYZ</li>
+            ${renderBuildInfo()}
             <li>Copyright © The Regents of the University of California, Davis campus. All rights reserved.</li>
           </ul>
         </div>

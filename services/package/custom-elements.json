@@ -875,154 +875,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
-          "name": "CorkFooterCollapse",
-          "slots": [
-            {
-              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). Everything else is the content.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-footer-collapse'",
-                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
-            }
-          ],
-          "events": [
-            {
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle"
-            },
-            {
-              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open"
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-footer-collapse"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-footer-collapse",
-          "declaration": {
-            "name": "CorkFooterCollapse",
-            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-flip-fact/cork-flip-fact.js",
       "declarations": [
         {
@@ -1262,6 +1114,154 @@
           "declaration": {
             "name": "CorkFlipFact",
             "module": "package/elements/cork-flip-fact/cork-flip-fact.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "package/elements/cork-footer-collapse/cork-footer-collapse.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Content for the page footer, with an optional title above it, that collapses on narrow screens like {@link cork-nav-footer }.\nUse it for footer content that isn't a menu of links. For a mobile collapse anywhere else, use {@link cork-panel-mobile-collapse }.\n\nOn screens narrower than 768px, a footer collapse with a title collapses: the title becomes a button that shows and hides the content.\nEscape closes it, from anywhere in the element. Without a title, or with a visually hidden one, it never collapses.\n\nThe content's text, link and heading colors come from campus's footer (the footer class on an ancestor), as for any footer content.",
+          "name": "CorkFooterCollapse",
+          "slots": [
+            {
+              "description": "The title and content. The title is an h1-h6, or a div/span with the data-heading attribute (see {@link HeadingController}). It's rendered in the shadow DOM, and moved out of the content into an unrendered slot. Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). Everything else is the content.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "description": "Name of the event fired when the user opens or closes the element. Subclasses override it, e.g. cork-nav-footer-toggle."
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "description": "The shadow DOM element that slides open and closed: the one with id=\"content\" in the template."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-footer-collapse'",
+                  "description": "Tag name to register. Default: 'cork-footer-collapse'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }"
+            }
+          ],
+          "events": [
+            {
+              "type": {
+                "text": "CustomEvent"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle"
+            },
+            {
+              "description": "Fired when the title's button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open"
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-footer-collapse"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-footer-collapse",
+          "declaration": {
+            "name": "CorkFooterCollapse",
+            "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
           }
         }
       ]
@@ -1878,6 +1878,234 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-nav-footer/cork-nav-footer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A footer menu: a flat list of links, with an optional title above it, for the page footer's blue background.\n\nOn screens narrower than 768px, a footer nav with a title collapses: the title becomes a button that shows and hides the links.\nEscape closes it, from anywhere in the nav. A footer nav without a title, or with a visually hidden one, never collapses.\nThe collapse is inherited from {@link cork-footer-collapse }, which is the same footer collapse with any content in place of links.\nOnly top-level items are shown: sub menus and fields are ignored.",
+          "name": "CorkNavFooter",
+          "slots": [
+            {
+              "description": "Title and links. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute, optionally wrapping a link. See {@link HeadingController}. Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). The links are a/button elements, or a ul/ol of li elements. See {@link NavController} for the markup formats.",
+              "name": "",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toggleEventName",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              },
+              "description": "Name of the event fired when the user opens or closes the nav."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-footer'",
+                  "description": "Tag name to register. Default: 'cork-nav-footer'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              },
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "navAriaLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Footer' if there's no title. Attribute: nav-aria-label.",
+              "attribute": "nav-aria-label"
+            },
+            {
+              "kind": "field",
+              "name": "nav",
+              "default": "new NavController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the links are showing on narrow screens, when the nav is collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "attribute": "open",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "noCollapse",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the nav expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "attribute": "no-collapse",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "contentEle",
+              "return": {
+                "type": {
+                  "text": "HTMLElement|null"
+                }
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when the title button or Escape opens or closes the nav on narrow screens. Not fired when open is set from code. detail.open: whether the links are now showing. Bubbles and is composed.",
+              "name": "cork-nav-footer-toggle"
+            },
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            },
+            {
+              "description": "Fired when the title's link or button is clicked, with the title in detail.heading. See {@link HeadingController}.",
+              "name": "cork-heading-click",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
+              "name": "cork-footer-collapse-toggle",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "nav-aria-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the nav. Default: the title's text, or 'Footer' if there's no title. Attribute: nav-aria-label.",
+              "fieldName": "navAriaLabel"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
+              "fieldName": "open",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            },
+            {
+              "name": "no-collapse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
+              "fieldName": "noCollapse",
+              "inheritedFrom": {
+                "name": "CorkFooterCollapse",
+                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "CorkFooterCollapse",
+            "package": "@ucd-lib/cork-theme/elements/cork-footer-collapse/cork-footer-collapse.js"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-footer"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavFooter",
+            "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-footer",
+          "declaration": {
+            "name": "CorkNavFooter",
+            "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-modal/cork-modal.js",
       "declarations": [
         {
@@ -2240,6 +2468,137 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
+          "name": "CorkNavLite",
+          "slots": [
+            {
+              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-nav-lite'",
+                  "description": "Tag name to register. Default: 'cork-nav-lite'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
+            },
+            {
+              "kind": "field",
+              "name": "copyFromPrimaryNav",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "attribute": "copy-from-primary-nav"
+            },
+            {
+              "kind": "field",
+              "name": "primaryNavMaxItems",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "attribute": "primary-nav-max-items"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "copy-from-primary-nav",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
+              "fieldName": "copyFromPrimaryNav"
+            },
+            {
+              "name": "primary-nav-max-items",
+              "type": {
+                "text": "number"
+              },
+              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
+              "fieldName": "primaryNavMaxItems"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-nav-lite"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-nav-lite",
+          "declaration": {
+            "name": "CorkNavLite",
+            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-nav-sub/cork-nav-sub.js",
       "declarations": [
         {
@@ -2373,365 +2732,6 @@
           "declaration": {
             "name": "CorkNavSub",
             "module": "package/elements/cork-nav-sub/cork-nav-sub.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-footer/cork-nav-footer.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A footer menu: a flat list of links, with an optional title above it, for the page footer's blue background.\n\nOn screens narrower than 768px, a footer nav with a title collapses: the title becomes a button that shows and hides the links.\nEscape closes it, from anywhere in the nav. A footer nav without a title, or with a visually hidden one, never collapses.\nThe collapse is inherited from {@link cork-footer-collapse }, which is the same footer collapse with any content in place of links.\nOnly top-level items are shown: sub menus and fields are ignored.",
-          "name": "CorkNavFooter",
-          "slots": [
-            {
-              "description": "Title and links. Not an actual slot, but rather parsed and rendered into the shadow DOM by controllers. The title is an h1-h6, or a div/span with the data-heading attribute, optionally wrapping a link. See {@link HeadingController}. Give it campus's u-hidden--visually class to hide it from view, but not from screen readers (visually-hidden also works). The links are a/button elements, or a ul/ol of li elements. See {@link NavController} for the markup formats.",
-              "name": "",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "toggleEventName",
-              "static": true,
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              },
-              "description": "Name of the event fired when the user opens or closes the nav."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-footer'",
-                  "description": "Tag name to register. Default: 'cork-nav-footer'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              },
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "navAriaLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Footer' if there's no title. Attribute: nav-aria-label.",
-              "attribute": "nav-aria-label"
-            },
-            {
-              "kind": "field",
-              "name": "nav",
-              "default": "new NavController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the links are showing on narrow screens, when the nav is collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "attribute": "open",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "noCollapse",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the nav expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "attribute": "no-collapse",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "contentEle",
-              "return": {
-                "type": {
-                  "text": "HTMLElement|null"
-                }
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ heading: new HeadingController(this), // Below campus's narrow breakpoint (768px), an element with a visible title collapses narrowUp: new MediaQueryController(this, mediaQueries.narrowUp) }",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when the title button or Escape opens or closes the nav on narrow screens. Not fired when open is set from code. detail.open: whether the links are now showing. Bubbles and is composed.",
-              "name": "cork-nav-footer-toggle"
-            },
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            },
-            {
-              "description": "Fired when the title's link or button is clicked, with the title in detail.heading. See {@link HeadingController}.",
-              "name": "cork-heading-click",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "type": {
-                "text": "CustomEvent"
-              },
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "description": "Fired when the title button or Escape opens or closes the content on narrow screens. Not fired when open is set from code. detail.open: whether the content is now showing. Bubbles and is composed.",
-              "name": "cork-footer-collapse-toggle",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "nav-aria-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the nav. Default: the title's text, or 'Footer' if there's no title. Attribute: nav-aria-label.",
-              "fieldName": "navAriaLabel"
-            },
-            {
-              "name": "open",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether the content is showing on narrow screens, when it's collapsed. Has no effect on wider screens, and goes back to false when the screen crosses 768px. Attribute: open (reflected).",
-              "fieldName": "open",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            },
-            {
-              "name": "no-collapse",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the content expanded on narrow screens, with a plain title. Attribute: no-collapse.",
-              "fieldName": "noCollapse",
-              "inheritedFrom": {
-                "name": "CorkFooterCollapse",
-                "module": "package/elements/cork-footer-collapse/cork-footer-collapse.js"
-              }
-            }
-          ],
-          "superclass": {
-            "name": "CorkFooterCollapse",
-            "package": "@ucd-lib/cork-theme/elements/cork-footer-collapse/cork-footer-collapse.js"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-footer"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavFooter",
-            "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-footer",
-          "declaration": {
-            "name": "CorkNavFooter",
-            "module": "package/elements/cork-nav-footer/cork-nav-footer.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "package/elements/cork-nav-lite/cork-nav-lite.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A single-level main menu, shown inline in the cork-header bar. For sites with only a few top-level links. Add it as a child of the {@link cork-header } element.\n\nThe header shows it on larger screens, in place of the menu tray toggle.\nSmaller screens use the menu tray, so the site still also needs a cork-primary-nav.\n\nThe links can be written in the element, or copied from the header's cork-primary-nav with copyFromPrimaryNav, so they're only written once.\nOnly top-level items are shown: sub menus and fields are ignored.",
-          "name": "CorkNavLite",
-          "slots": [
-            {
-              "description": "Links: a/button elements, or a ul/ol of li elements. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats. Ignored with copyFromPrimaryNav.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-nav-lite'",
-                  "description": "Tag name to register. Default: 'cork-nav-lite'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { noParseHostProperty: 'copyFromPrimaryNav' }) }"
-            },
-            {
-              "kind": "field",
-              "name": "copyFromPrimaryNav",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "attribute": "copy-from-primary-nav"
-            },
-            {
-              "kind": "field",
-              "name": "primaryNavMaxItems",
-              "privacy": "public",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "attribute": "primary-nav-max-items"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, used as the nav's aria-label. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "copy-from-primary-nav",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Copies the top-level items of the cork-primary-nav in the same cork-header, instead of reading the element's own links. Attribute: copy-from-primary-nav.",
-              "fieldName": "copyFromPrimaryNav"
-            },
-            {
-              "name": "primary-nav-max-items",
-              "type": {
-                "text": "number"
-              },
-              "description": "With copyFromPrimaryNav, the number of items to copy, from the start. Default: all. Attribute: primary-nav-max-items.",
-              "fieldName": "primaryNavMaxItems"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-nav-lite"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-nav-lite",
-          "declaration": {
-            "name": "CorkNavLite",
-            "module": "package/elements/cork-nav-lite/cork-nav-lite.js"
           }
         }
       ]
@@ -3951,6 +3951,126 @@
     },
     {
       "kind": "javascript-module",
+      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
+          "name": "CorkPrimaryNav",
+          "slots": [
+            {
+              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "onNavTrayHide",
+              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "define",
+              "static": true,
+              "parameters": [
+                {
+                  "name": "tagName",
+                  "default": "'cork-primary-nav'",
+                  "description": "Tag name to register. Default: 'cork-primary-nav'",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Registers the element as a custom element."
+            },
+            {
+              "kind": "field",
+              "name": "headerComponentLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "attribute": "header-component-label"
+            },
+            {
+              "kind": "field",
+              "name": "focusedNavItem",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "attribute": "focused-nav-item"
+            },
+            {
+              "kind": "field",
+              "name": "ctl",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
+            }
+          ],
+          "events": [
+            {
+              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
+              "name": "cork-nav-item-click"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "header-component-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "'Main Menu'",
+              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
+              "fieldName": "headerComponentLabel"
+            },
+            {
+              "name": "focused-nav-item",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
+              "fieldName": "focusedNavItem"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "customElement": true,
+          "tagName": "cork-primary-nav"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "default",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "cork-primary-nav",
+          "declaration": {
+            "name": "CorkPrimaryNav",
+            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "package/elements/cork-quick-links/cork-quick-links.js",
       "declarations": [
         {
@@ -4611,126 +4731,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-primary-nav/cork-primary-nav.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The site's main menu. Add it as a child of the {@link cork-header } element, which opens it in its nav tray.",
-          "name": "CorkPrimaryNav",
-          "slots": [
-            {
-              "description": "Menu: a ul/ol of li elements, nested for sub menus. Not an actual slot, but rather parsed and rendered into the shadow DOM by {@link NavController}. See its examples for the markup formats.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "method",
-              "name": "onNavTrayHide",
-              "description": "Called by cork-header when its nav tray hides this element. Collapses any open submenus,\nso the menu reopens collapsed."
-            },
-            {
-              "kind": "method",
-              "name": "define",
-              "static": true,
-              "parameters": [
-                {
-                  "name": "tagName",
-                  "default": "'cork-primary-nav'",
-                  "description": "Tag name to register. Default: 'cork-primary-nav'",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Registers the element as a custom element."
-            },
-            {
-              "kind": "field",
-              "name": "headerComponentLabel",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "attribute": "header-component-label"
-            },
-            {
-              "kind": "field",
-              "name": "focusedNavItem",
-              "privacy": "public",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "attribute": "focused-nav-item"
-            },
-            {
-              "kind": "field",
-              "name": "ctl",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ nav: new NavController(this, { closeSubmenusOnEscape: true, setChildHeight: true }) }"
-            }
-          ],
-          "events": [
-            {
-              "description": "Fired when a rendered link or button is clicked, with the clicked item in detail.navItem. See {@link NavController}.",
-              "name": "cork-nav-item-click"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "header-component-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Main Menu'",
-              "description": "Label for the menu, e.g. in the header's nav tray. Default: 'Main Menu'. Attribute: header-component-label.",
-              "fieldName": "headerComponentLabel"
-            },
-            {
-              "name": "focused-nav-item",
-              "type": {
-                "text": "number[]"
-              },
-              "default": "[]",
-              "description": "navPosition of the focused item, e.g. [1, 0]. Attribute: focused-nav-item, comma-separated (e.g. \"1,0\").",
-              "fieldName": "focusedNavItem"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true,
-          "tagName": "cork-primary-nav"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "default",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "cork-primary-nav",
-          "declaration": {
-            "name": "CorkPrimaryNav",
-            "module": "package/elements/cork-primary-nav/cork-primary-nav.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "package/elements/cork-search-common/cork-search-common.js",
       "declarations": [
         {
@@ -5248,43 +5248,51 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-slideshow/cork-slideshow.js",
+      "path": "package/elements/cork-select/cork-select.js",
       "declarations": [
         {
           "kind": "class",
-          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
-          "name": "CorkSlideshow",
+          "description": "A select menu with campus's styles, built on Web Awesome's select (wa-select), from a native select element.\nMultiple selects show their choices as tags. Option groups (optgroup) are shown as headings, with dividers between them.\n\nWeb Awesome is an optional peer dependency of this package: apps that use cork-select must install it, with npm install",
+          "name": "CorkSelect",
           "slots": [
             {
-              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
+              "description": "A select element. Its multiple, disabled and required attributes are used. Not shown itself.",
               "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "carouselEle",
+              "name": "value",
+              "return": {
+                "type": {
+                  "text": "string|string[]"
+                }
+              },
+              "parameters": [
+                {
+                  "description": "A value, or values with multiple.",
+                  "name": "value",
+                  "type": {
+                    "text": "string|string[]"
+                  }
+                }
+              ],
+              "type": {
+                "text": "string|string[]"
+              },
+              "description": "The selected value, or values with multiple: the values of the select's selected options. Default: ''. Set it to change the selection, which also sets the select's options, e.g. from a Lit property binding."
+            },
+            {
+              "kind": "field",
+              "name": "waSelect",
               "return": {
                 "type": {
                   "text": "HTMLElement|null"
                 }
               },
               "readonly": true,
-              "description": "The shadow DOM carousel."
-            },
-            {
-              "kind": "method",
-              "name": "goToSlide",
-              "parameters": [
-                {
-                  "name": "index",
-                  "description": "The slide's index.",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "Moves the slideshow to a slide."
+              "description": "The shadow DOM wa-select."
             },
             {
               "kind": "method",
@@ -5293,8 +5301,8 @@
               "parameters": [
                 {
                   "name": "tagName",
-                  "default": "'cork-slideshow'",
-                  "description": "Tag name to register. Default: 'cork-slideshow'",
+                  "default": "'cork-select'",
+                  "description": "Tag name to register. Default: 'cork-select'",
                   "type": {
                     "text": "string"
                   }
@@ -5304,37 +5312,36 @@
             },
             {
               "kind": "field",
-              "name": "thumbnails",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "attribute": "thumbnails"
-            },
-            {
-              "kind": "field",
-              "name": "aspectRatio",
+              "name": "placeholder",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "attribute": "aspect-ratio"
+              "default": "''",
+              "description": "Shown when nothing is selected. Default: the text of the select's empty option, if it has one. Attribute: placeholder.",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
-              "name": "contain",
+              "name": "withClear",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "attribute": "contain",
-              "reflects": true
+              "description": "Shows a button that clears the selection. Attribute: with-clear.",
+              "attribute": "with-clear"
+            },
+            {
+              "kind": "field",
+              "name": "maxOptionsVisible",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "With multiple, how many tags to show before \"+n\". 0 shows them all. Default: 3. Attribute: max-options-visible.",
+              "attribute": "max-options-visible"
             },
             {
               "kind": "field",
@@ -5342,45 +5349,45 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, attributes: true, characterData: true}, this._onMutation ) }"
             }
           ],
           "events": [
             {
-              "name": "cork-slideshow-change",
+              "name": "cork-select-change",
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
+              "description": "Fired when the user changes the selection. Bubbles and is composed. detail.value: the selected value, '' if none; with multiple, an array of the selected values. detail.selectedOptions: the selected options, always an array (empty if none), each { value, text, data }, where data is the option's data- attributes (its dataset)."
             }
           ],
           "attributes": [
             {
-              "name": "thumbnails",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
-              "fieldName": "thumbnails"
-            },
-            {
-              "name": "aspect-ratio",
+              "name": "placeholder",
               "type": {
                 "text": "string"
               },
-              "default": "'16/9'",
-              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
-              "fieldName": "aspectRatio"
+              "default": "''",
+              "description": "Shown when nothing is selected. Default: the text of the select's empty option, if it has one. Attribute: placeholder.",
+              "fieldName": "placeholder"
             },
             {
-              "name": "contain",
+              "name": "with-clear",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
-              "fieldName": "contain"
+              "description": "Shows a button that clears the selection. Attribute: with-clear.",
+              "fieldName": "withClear"
+            },
+            {
+              "name": "max-options-visible",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "With multiple, how many tags to show before \"+n\". 0 shows them all. Default: 3. Attribute: max-options-visible.",
+              "fieldName": "maxOptionsVisible"
             }
           ],
           "superclass": {
@@ -5388,7 +5395,7 @@
             "package": "lit"
           },
           "customElement": true,
-          "tagName": "cork-slideshow"
+          "tagName": "cork-select"
         }
       ],
       "exports": [
@@ -5396,16 +5403,16 @@
           "kind": "js",
           "name": "default",
           "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+            "name": "CorkSelect",
+            "module": "package/elements/cork-select/cork-select.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "cork-slideshow",
+          "name": "cork-select",
           "declaration": {
-            "name": "CorkSlideshow",
-            "module": "package/elements/cork-slideshow/cork-slideshow.js"
+            "name": "CorkSelect",
+            "module": "package/elements/cork-select/cork-select.js"
           }
         }
       ]
@@ -5720,51 +5727,43 @@
     },
     {
       "kind": "javascript-module",
-      "path": "package/elements/cork-select/cork-select.js",
+      "path": "package/elements/cork-slideshow/cork-slideshow.js",
       "declarations": [
         {
           "kind": "class",
-          "description": "A select menu with campus's styles, built on Web Awesome's select (wa-select), from a native select element.\nMultiple selects show their choices as tags. Option groups (optgroup) are shown as headings, with dividers between them.\n\nWeb Awesome is an optional peer dependency of this package: apps that use cork-select must install it, with npm install",
-          "name": "CorkSelect",
+          "description": "A slideshow of images, with optional titles and captions, and an optional strip of thumbnails that jump to a slide.\nIt has previous and next buttons, dots, mouse dragging and touch swiping, and loops from the last slide to the first.\n\nBuilt on Web Awesome's carousel (wa-carousel), which this package lists as an optional peer dependency:\napps that use cork-slideshow must install it themselves, with npm install",
+          "name": "CorkSlideshow",
           "slots": [
             {
-              "description": "A select element. Its multiple, disabled and required attributes are used. Not shown itself.",
+              "description": "The slides: figure elements, each with an img, an optional data-title attribute, and an optional figcaption; or img elements. Not shown themselves: the element shows copies. An image's data-thumb-src (or its figure's) is used for its thumbnail, instead of its src.",
               "name": ""
             }
           ],
           "members": [
             {
               "kind": "field",
-              "name": "value",
-              "return": {
-                "type": {
-                  "text": "string|string[]"
-                }
-              },
-              "parameters": [
-                {
-                  "description": "A value, or values with multiple.",
-                  "name": "value",
-                  "type": {
-                    "text": "string|string[]"
-                  }
-                }
-              ],
-              "type": {
-                "text": "string|string[]"
-              },
-              "description": "The selected value, or values with multiple: the values of the select's selected options. Default: ''. Set it to change the selection, which also sets the select's options, e.g. from a Lit property binding."
-            },
-            {
-              "kind": "field",
-              "name": "waSelect",
+              "name": "carouselEle",
               "return": {
                 "type": {
                   "text": "HTMLElement|null"
                 }
               },
               "readonly": true,
-              "description": "The shadow DOM wa-select."
+              "description": "The shadow DOM carousel."
+            },
+            {
+              "kind": "method",
+              "name": "goToSlide",
+              "parameters": [
+                {
+                  "name": "index",
+                  "description": "The slide's index.",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves the slideshow to a slide."
             },
             {
               "kind": "method",
@@ -5773,8 +5772,8 @@
               "parameters": [
                 {
                   "name": "tagName",
-                  "default": "'cork-select'",
-                  "description": "Tag name to register. Default: 'cork-select'",
+                  "default": "'cork-slideshow'",
+                  "description": "Tag name to register. Default: 'cork-slideshow'",
                   "type": {
                     "text": "string"
                   }
@@ -5784,36 +5783,37 @@
             },
             {
               "kind": "field",
-              "name": "placeholder",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Shown when nothing is selected. Default: the text of the select's empty option, if it has one. Attribute: placeholder.",
-              "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "withClear",
+              "name": "thumbnails",
               "privacy": "public",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Shows a button that clears the selection. Attribute: with-clear.",
-              "attribute": "with-clear"
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "attribute": "thumbnails"
             },
             {
               "kind": "field",
-              "name": "maxOptionsVisible",
+              "name": "aspectRatio",
               "privacy": "public",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "3",
-              "description": "With multiple, how many tags to show before \"+n\". 0 shows them all. Default: 3. Attribute: max-options-visible.",
-              "attribute": "max-options-visible"
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "attribute": "aspect-ratio"
+            },
+            {
+              "kind": "field",
+              "name": "contain",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "attribute": "contain",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -5821,45 +5821,45 @@
               "type": {
                 "text": "object"
               },
-              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, attributes: true, characterData: true}, this._onMutation ) }"
+              "default": "{ mutationObserver: new MutationObserverController( this, {childList: true, subtree: true, characterData: true, attributes: true}, this._onChildListMutation ) }"
             }
           ],
           "events": [
             {
-              "name": "cork-select-change",
+              "name": "cork-slideshow-change",
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "Fired when the user changes the selection. Bubbles and is composed. detail.value: the selected value, '' if none; with multiple, an array of the selected values. detail.selectedOptions: the selected options, always an array (empty if none), each { value, text, data }, where data is the option's data- attributes (its dataset)."
+              "description": "Fired when the slideshow moves to another slide. detail.index: the new slide's index. Bubbles and is composed."
             }
           ],
           "attributes": [
             {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Shown when nothing is selected. Default: the text of the select's empty option, if it has one. Attribute: placeholder.",
-              "fieldName": "placeholder"
-            },
-            {
-              "name": "with-clear",
+              "name": "thumbnails",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Shows a button that clears the selection. Attribute: with-clear.",
-              "fieldName": "withClear"
+              "description": "Shows a strip of thumbnails below the slideshow, which jump to their slide. Hidden on small screens, as campus does. Attribute: thumbnails.",
+              "fieldName": "thumbnails"
             },
             {
-              "name": "max-options-visible",
+              "name": "aspect-ratio",
               "type": {
-                "text": "number"
+                "text": "string"
               },
-              "default": "3",
-              "description": "With multiple, how many tags to show before \"+n\". 0 shows them all. Default: 3. Attribute: max-options-visible.",
-              "fieldName": "maxOptionsVisible"
+              "default": "'16/9'",
+              "description": "The slides' shape, as a CSS aspect ratio, e.g. '4/3'. The thumbnails use it too. Default: '16/9'. Attribute: aspect-ratio.",
+              "fieldName": "aspectRatio"
+            },
+            {
+              "name": "contain",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows each whole image, with black bars if its shape doesn't match, rather than cropping it to fill the slide.",
+              "fieldName": "contain"
             }
           ],
           "superclass": {
@@ -5867,7 +5867,7 @@
             "package": "lit"
           },
           "customElement": true,
-          "tagName": "cork-select"
+          "tagName": "cork-slideshow"
         }
       ],
       "exports": [
@@ -5875,16 +5875,16 @@
           "kind": "js",
           "name": "default",
           "declaration": {
-            "name": "CorkSelect",
-            "module": "package/elements/cork-select/cork-select.js"
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "cork-select",
+          "name": "cork-slideshow",
           "declaration": {
-            "name": "CorkSelect",
-            "module": "package/elements/cork-select/cork-select.js"
+            "name": "CorkSlideshow",
+            "module": "package/elements/cork-slideshow/cork-slideshow.js"
           }
         }
       ]

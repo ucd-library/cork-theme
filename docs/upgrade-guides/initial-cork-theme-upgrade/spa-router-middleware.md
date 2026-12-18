@@ -8,7 +8,8 @@ Changes from updating `@ucd-lib/spa-router-middleware` from 0.x to 1.0, which is
 2. If the server uses `require()`, change it to an import (see below).
 3. Replace the app's copy of the loader with the package's (see below).
 4. Optionally, add it with `app.use` (see below).
-5. Check the behaviour changes below.
+5. Replace the app's own reading of cork-kube's build info, and its bundle version, with the package's options (see below).
+6. Check the Lbehavior changes below.
 
 ## ES module
 
@@ -65,7 +66,51 @@ Apps copied a `loader.html.js` module between them, passed it to `template()` an
    document.querySelector('#cork-site-loader')?.remove();
    ```
 
-## Behaviour changes
+## Build info and asset versions
+
+cork-kube writes a JSON file into every image it builds, at `/cork-build-info/<image-name>.json`: the commit, tag, branch and so on. Apps read it themselves, each a little differently, e.g. a `corkBuild.js` class, or a few lines in `config.js`. They use it to show a version, and as the bundle's `?v=` for cache busting, falling back to the server's start time.
+
+spa-router-middleware now does both. See [Build info and asset versions](../../reference/extensions/spa-router-middleware/guides/readme.md#build-info-and-asset-versions) in its readme.
+
+Using the tag or branch as the bundle version is also a bug worth fixing: a branch name, e.g. `main`, stays the same from build to build, so browsers can keep an old bundle. `assetVersion` hashes the bundle instead, so the version changes exactly when the bundle does.
+
+The file's `date` is the **commit's** time, not the build time. The file has no build time.
+
+1. Find the app's code:
+
+   ```
+   grep -rnE "cork-build-info|corkBuild|bundleVersion" --include=*.js .
+   ```
+
+2. Add the options, with the image's name (the file's name, without `.json`) and the production bundle:
+
+   ```js
+   const isDev = config.app.isDevEnv;
+
+   app.use(spaMiddleware({
+     htmlFile,
+     appRoutes,
+     // APP_CONFIG.buildInfo: { name, tag, branch, commit, commitTime }, or null without the file
+     buildInfo: 'reading-room',
+     // a hash of the bundle; in dev, the request time, since the watch rebuilds it without a restart
+     assetVersion: {
+       files: [path.join(publicDir, 'js/dist/reading-room.js')],
+       requestTime: isDev
+     },
+     template: () => ({
+       // {{assetVersion}} works inside template values
+       bundle: `<script src="/js/${isDev ? 'dev' : 'dist'}/reading-room.js?v={{assetVersion}}" defer></script>`
+     })
+   }));
+   ```
+
+3. Remove the app's bundle version, e.g. `bundleVersion` in `config.js`, and its use in `template`.
+4. If the browser showed the version, e.g. from a `version` the app put in `getConfig`, use `APP_CONFIG.buildInfo` instead, e.g. `` `${buildInfo.tag || buildInfo.branch} (${buildInfo.commit})` ``, and remove the app's key.
+5. If the server uses the build info elsewhere, e.g. in its startup log, use `readBuildInfo('reading-room')`, imported from `@ucd-lib/spa-router-middleware/build-info`, which returns the whole file, or null. Then delete the app's `corkBuild.js` or its equivalent.
+
+Only the fields named in `buildInfo.fields` are sent to the browser: by default `name`, `tag`, `branch`, `commit` and `commitTime`. `commitTime` is the file's `date`. The rest of the file, e.g. `imageTag`, stays on the server. Send other fields only if they're safe to make public.
+
+## LBehavior changes
 
 - **Only GET and HEAD requests get the app.** Other methods on an app route, e.g. a POST to `/search`, go on to the next route instead of getting the HTML. Register any route that handles them as before.
 - **`{{config}}` is escaped.** `<`, `>` and `&` in the JSON are written as `\u` escapes, so a value with `</script>` can't end the script. `APP_CONFIG` has the same values in the browser.
