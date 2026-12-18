@@ -423,6 +423,16 @@ Both commands use the version in `services/package.json`, unless you give one (`
 
 Build and deploy the docs site's image. The image build will download every version's bundles from the bucket. That step is commented out in `services/Dockerfile` until the deploy is set up: see the comment there for the build secret it needs.
 
+[devops/compose/cork-theme-prod/compose.yaml](devops/compose/cork-theme-prod/compose.yaml) runs the released image with its Elasticsearch service (see [Docs Search](#docs-search)). Update its image tag to the new version, then:
+
+```bash
+cd devops/compose/cork-theme-prod
+touch .env   # compose requires it; it can stay empty
+docker compose pull && docker compose up -d
+```
+
+The app runs in production mode: the dist bundle, versioned by its hash. The image doesn't build the dist bundle yet: `npm run client-build-dist` is commented out in `services/Dockerfile` until the extensions it needs are released. Uncomment it before deploying.
+
 ## References
 
 - [Upsteam SASS](https://bitbucket.org/ietwebdev/sitefarm-pattern-lab-one/src/redesign/)

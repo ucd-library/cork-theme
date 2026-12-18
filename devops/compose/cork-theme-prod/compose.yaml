@@ -1,0 +1,27 @@
+x-variables:
+  main-image: &main-image us-west1-docker.pkg.dev/digital-ucdavis-edu/pub/cork-theme:v1.0.0
+  logging: &logging
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "2"
+services:
+  app:
+    image: *main-image
+    env_file:
+      - .env
+    ports:
+      - ${APP_HOST_PORT:-3000}:${APP_CONTAINER_PORT:-3000}
+    depends_on:
+      - elasticsearch
+    restart: always
+    logging: *logging
+    command: ["npm", "run", "start-client"]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.8
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    restart: always
+    logging: *logging
