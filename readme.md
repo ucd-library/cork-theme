@@ -54,9 +54,15 @@ Working on it with an AI agent? [AGENTS.md](AGENTS.md) has the conventions and g
 
 ### Starting Local Dev Environment
 
-todo: init local dev script.
+The first time, you'll need Docker, cork-kube, and gcloud signed in with access to the `digital-ucdavis-edu` project. Then run:
 
-The local development environment is managed via docker compose: an `app` service, which runs the web application along with all CLI scripts, and an `elasticsearch` service for the docs search (see [Docs Search](#docs-search)). First, start them:
+```bash
+./devops/cmds/init-local-dev.sh
+```
+
+It builds the local dev image (from `main`, or pass a version), gets the bucket key into `secrets/`, creates an empty `.env` for compose, starts the containers, and builds the client bundle once. It's safe to run again.
+
+The local development environment is managed via docker compose: an `app` service, which runs the web application along with all CLI scripts, and an `elasticsearch` service for the docs search (see [Docs Search](#docs-search)). After the first time, start them with:
 
 ```bash
 cd ./devops/compose/cork-theme-local-dev
